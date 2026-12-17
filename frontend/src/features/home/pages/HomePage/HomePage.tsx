@@ -23,6 +23,7 @@ import {
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import Mascot from '../../../../components/ui/Mascot/Mascot';
+import HomeMissionSummary from '../../components/HomeMissionSummary/HomeMissionSummary';
 import './HomePage.css';
 
 interface Feeling {
@@ -47,24 +48,6 @@ const feelings: Feeling[] = [
     { label: 'Confuso', icon: FiHelpCircle },
     { label: 'Tranquilo', icon: FiSun },
     { label: 'Indiferente', icon: FiMeh },
-];
-
-const missions = [
-    {
-        title: 'Beba água regularmente',
-        description: 'Lembre-se de se hidratar durante o dia.',
-        xp: 20,
-    },
-    {
-        title: 'Faça uma pausa para respirar',
-        description: 'Reserve alguns minutos para você.',
-        xp: 30,
-    },
-    {
-        title: 'Movimente seu corpo',
-        description: 'Uma pequena caminhada já conta!',
-        xp: 40,
-    },
 ];
 
 function getGreeting() {
@@ -204,32 +187,7 @@ export default function HomePage() {
                         </div>
                     </section>
 
-                    <section className="home-missions">
-                        <div className="home-section-heading">
-                            <span className="home-section-icon">
-                                <FiStar aria-hidden="true" />
-                            </span>
-                            <h2>Missões de hoje</h2>
-                        </div>
-
-                        <p className="home-section-description">
-                            Pequenas atitudes, grandes mudanças.
-                        </p>
-
-                        <div className="mission-list">
-                            {missions.map((mission, index) => (
-                                <article className="mission-item" key={mission.title}>
-                                    <span className="mission-number">{index + 1}</span>
-
-                                    <div className="mission-content">
-                                        <strong>{mission.title}</strong>
-                                        <small>{mission.description}</small>
-                                        <span className="mission-xp">+{mission.xp} XP</span>
-                                    </div>
-                                </article>
-                            ))}
-                        </div>
-                    </section>
+                    <HomeMissionSummary />
                 </aside>
             </div>
 
