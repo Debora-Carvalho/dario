@@ -10,6 +10,7 @@ import DailyMissionsPage from '../features/missions/pages/DailyMissionsPage/Dail
 import MeditationPage from '../features/meditation/pages/MeditationPage/MeditationPage';
 import MeditationSessionPage from '../features/meditation/pages/MeditationSessionPage/MeditationSessionPage';
 import MapPage from '../features/map/pages/MapPage/MapPage';
+import EventsPage from '../features/events/pages/EventsPage/EventsPage';
 
 import PageTransitionProvider from '../contexts/PageTransitionProvider';
 
@@ -27,6 +28,7 @@ export default function AppRoutes() {
                         <Route path={paths.meditation} element={<MeditationPage />} />
                         <Route path={paths.meditationSession} element={<MeditationSessionPage />} />
                         <Route path={paths.map} element={<MapPage />} />
+                        <Route path={paths.events} element={<EventsPage />} />
                     </Route>
 
                     <Route path={paths.register} element={<RegisterPage />} />
