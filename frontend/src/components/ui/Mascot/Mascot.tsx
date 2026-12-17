@@ -16,18 +16,58 @@ interface MascotMovement {
 
 const INITIAL_MOVEMENT: MascotMovement = { x: 0, y: 0 };
 
-const MESSAGES: Record<MascotStatus, string> = {
-    complete: 'Yup! Você cumpriu todas as missões de hoje :)',
-    partial: 'Hmm... ainda faltam missões para completar.',
-    none: 'Me ajude... complete as lições!',
+const STATUS_MESSAGES: Record<MascotStatus, string[]> = {
+    complete: [
+        'Yup! Você cumpriu todas as missões de hoje :)',
+        'Que orgulho! Você está cuidando muito bem de si.',
+        'E ai, novidades?',
+        'Você está construindo hábitos incríveis!',
+    ],
+    partial: [
+        'Hmm... ainda temos algumas missões pela frente.',
+        'Cada pequena atitude já faz diferença!',
+        'Vamos continuar? Você está indo bem!',
+        'Não precisa fazer tudo de uma vez. Um passo por vez!',
+        'E ai, novidades?',
+    ],
+    none: [
+        'Que tal começar com uma pequena missão?',
+        'Estou aqui para acompanhar sua jornada!',
+        'Toda mudança começa com um primeiro passo.',
+        'E ai, novidades?',
+    ],
 };
+
+const HEALTH_TIPS = [
+    'Beber água ao longo do dia ajuda a manter seu corpo hidratado.',
+    'Pequenas pausas durante o dia também são importantes!',
+    'Tente incluir frutas e verduras nas suas refeições.',
+    'Uma boa noite de sono ajuda seu corpo a se recuperar.',
+    'Movimentar o corpo, mesmo por alguns minutos, já conta!',
+    'Respire fundo. Alguns instantes de pausa fazem bem.',
+    'Evite passar muito tempo sentado sem se movimentar.',
+    'Cuidar da saúde mental também faz parte do autocuidado.',
+    'Reserve alguns minutos do dia para fazer algo de que gosta.',
+    'Manter uma rotina de sono regular pode ajudar no seu descanso.',
+    'Lembre-se de respeitar seus limites e seu próprio ritmo.',
+    'Uma caminhada leve pode ser uma ótima forma de movimentar o corpo.',
+];
+
+function getRandomMessage(messages: string[], previousMessage?: string) {
+    const availableMessages = messages.filter((message) => message !== previousMessage);
+
+    const options = availableMessages.length > 0 ? availableMessages : messages;
+
+    return options[Math.floor(Math.random() * options.length)];
+}
 
 export default function Mascot({ status = 'complete' }: MascotProps) {
     const [movement, setMovement] = useState<MascotMovement>(INITIAL_MOVEMENT);
-
     const [showThought, setShowThought] = useState(true);
+    const [message, setMessage] = useState(() => getRandomMessage(STATUS_MESSAGES[status]));
 
     useEffect(() => {
+        let previousMessage = message;
         let hideTimeout: ReturnType<typeof setTimeout>;
 
         const initialTimeout = setTimeout(() => {
@@ -35,6 +75,13 @@ export default function Mascot({ status = 'complete' }: MascotProps) {
         }, 5000);
 
         const interval = setInterval(() => {
+            const nextMessages = [...STATUS_MESSAGES[status], ...HEALTH_TIPS];
+
+            const nextMessage = getRandomMessage(nextMessages, previousMessage);
+
+            previousMessage = nextMessage;
+
+            setMessage(nextMessage);
             setShowThought(true);
 
             hideTimeout = setTimeout(() => {
@@ -89,7 +136,7 @@ export default function Mascot({ status = 'complete' }: MascotProps) {
         >
             {showThought && (
                 <div className="mascot-thought" role="status" aria-live="polite">
-                    <span>{MESSAGES[status]}</span>
+                    <span>{message}</span>
                 </div>
             )}
 

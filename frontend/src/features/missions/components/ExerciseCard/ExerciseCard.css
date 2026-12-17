@@ -96,7 +96,7 @@
     height: 38px;
     flex-shrink: 0;
     border: none;
-    border-radius: 50%;
+    border-radius: 25%;
     background: var(--color-background-nav);
     color: var(--color-text-nav);
     cursor: pointer;

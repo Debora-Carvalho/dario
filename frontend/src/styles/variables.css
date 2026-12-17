@@ -11,8 +11,9 @@
     --color-text: #263329;
     --color-text-secondary: #62695f;
     --color-text-card: #263329;
+    --color-text-action: #355b3e;
     --color-primary: #355b3e;
-    --color-primary-hover: #294a32;
+    --color-primary-hover: #f5a623;
     --color-secondary: #d9b98c;
     --color-border: #c9b99e;
     --color-focus: #39866b;
@@ -33,8 +34,9 @@
     --color-text: #f7f2e8;
     --color-text-secondary: #c5d0c2;
     --color-text-card: #263329;
+    --color-text-action: #c07e14;
     --color-primary: #a9c58b;
-    --color-primary-hover: #bdd6a2;
+    --color-primary-hover: #f5a623;
     --color-secondary: #d9b98c;
     --color-border: #526653;
     --color-focus: #bdd6a2;

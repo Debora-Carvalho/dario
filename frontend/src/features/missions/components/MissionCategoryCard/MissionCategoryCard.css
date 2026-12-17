@@ -61,7 +61,7 @@
     align-items: center;
     gap: 7px;
     margin-top: auto;
-    color: var(--color-primary);
+    color: var(--color-text-action);
     font-size: 0.9rem;
     font-weight: 800;
 }
