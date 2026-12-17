@@ -33,7 +33,7 @@ const missionCategories = [
         image: meditatingDoodle,
         imageAlt: 'Ilustração de uma pessoa meditando',
         action: 'Encontre seu momento',
-        to: '#',
+        to: paths.meditation,
     },
 ];
 

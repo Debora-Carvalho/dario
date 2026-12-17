@@ -3,6 +3,8 @@ const paths = {
     map: '/mapa',
     missions: '/missoes',
     dailyMissions: '/missoes/diarias',
+    meditation: '/meditacao',
+    meditationSession: '/meditacao/:sessionId',
     register: '/cadastro',
     login: '/login',
 };
