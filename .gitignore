@@ -87,3 +87,4 @@ coverage/
 *.dump
 *.backup
 *.bak.sql
+node_modules/
