@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type PointerEvent } from 'react';
 
 import './Mascot.css';
+import MascotEyes from './MascotEyes';
 
 export type MascotStatus = 'complete' | 'partial' | 'none';
 
@@ -137,19 +138,7 @@ export default function Mascot({ status = 'complete' }: MascotProps) {
                 </svg>
 
                 <div className="mascot-face">
-                    <div className="mascot-eyes">
-                        <div className="mascot-eye">
-                            <div className="mascot-pupil">
-                                <span className="mascot-eye-highlight" />
-                            </div>
-                        </div>
-
-                        <div className="mascot-eye">
-                            <div className="mascot-pupil">
-                                <span className="mascot-eye-highlight" />
-                            </div>
-                        </div>
-                    </div>
+                    <MascotEyes />
 
                     <div className="mascot-mouth" />
                 </div>

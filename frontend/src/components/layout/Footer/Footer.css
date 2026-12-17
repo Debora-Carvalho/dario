@@ -41,7 +41,7 @@
 
 .footer-brand p {
     margin: 0;
-    color: var(--color-text-secondary);
+    color: var(--color-text-nav);
     font-family: var(--font-body);
     font-size: 11px;
     line-height: 1.5;
@@ -58,7 +58,7 @@
 }
 
 .footer-navigation a {
-    color: var(--color-text-secondary);
+    color: var(--color-text-nav);
     font-family: var(--font-body);
     font-size: 12px;
     font-weight: 600;
@@ -70,8 +70,6 @@
     color: var(--color-primary);
 }
 
-/* Direitos autorais */
-
 .footer-copyright {
     display: flex;
     flex-direction: column;
@@ -82,7 +80,7 @@
 
 .footer-copyright p {
     margin: 0;
-    color: var(--color-text-secondary);
+    color: var(--color-text-nav);
     font-family: var(--font-body);
     font-size: 10px;
     line-height: 1.5;

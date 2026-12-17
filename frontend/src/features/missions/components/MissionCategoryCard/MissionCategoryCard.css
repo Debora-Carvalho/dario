@@ -1,0 +1,94 @@
+.mission-category-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: #f3e7d5;
+    border-radius: 24px;
+    text-decoration: none;
+    transition: transform 250ms ease;
+}
+
+.mission-category-card:hover {
+    transform: translateY(-5px);
+}
+
+.mission-category-card:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 5px;
+}
+
+.mission-category-card-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 220px;
+    padding: 20px 24px 0;
+}
+
+.mission-category-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mission-category-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 26px 26px;
+}
+
+.mission-category-card-content h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.mission-category-card-content p {
+    margin: 10px 0 20px;
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+.mission-category-card-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.mission-category-card-action svg {
+    width: 17px;
+    height: 17px;
+    transition: transform 200ms ease;
+}
+
+.mission-category-card:hover .mission-category-card-action svg {
+    transform: translate(3px, -3px);
+}
+
+@media (max-width: 600px) {
+    .mission-category-card-image {
+        height: 190px;
+    }
+
+    .mission-category-card-content {
+        padding: 18px 20px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mission-category-card,
+    .mission-category-card-action svg {
+        transition: none;
+    }
+}
