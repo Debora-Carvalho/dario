@@ -4,6 +4,7 @@ import sprintingDoodle from '../../../../assets/illustrations/light/SprintingDoo
 import doogieDoodle from '../../../../assets/illustrations/light/DoogieDoodle.svg';
 import meditatingDoodle from '../../../../assets/illustrations/light/MeditatingDoodle.svg';
 
+import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import MissionCategoryCard from '../../components/MissionCategoryCard/MissionCategoryCard';
 import paths from '../../../../routes/paths';
 
@@ -38,6 +39,8 @@ const missionCategories = [
 ];
 
 export default function MissionsPage() {
+    useDocumentTitle('Missões');
+
     return (
         <section className="missions-page">
             <header className="missions-header">

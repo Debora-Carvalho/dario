@@ -4,6 +4,7 @@ import MeditationCard from '../../components/MeditationCard/MeditationCard';
 import { meditationSessions } from '../../data/meditationSessions';
 
 import { useNavigate } from 'react-router-dom';
+import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import paths from '../../../../routes/paths';
 
 import './MeditationPage.css';
@@ -17,6 +18,8 @@ const sessionIcons = {
 
 export default function MeditationPage() {
     const navigate = useNavigate();
+
+    useDocumentTitle('Meditação guiada');
 
     function handleSessionSelect(sessionId: string) {
         void navigate(paths.meditationSession.replace(':sessionId', sessionId));

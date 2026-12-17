@@ -19,6 +19,7 @@ import {
     type DailyMissionStatus,
 } from '../../data/dailyMissions';
 
+import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import './DailyMissionsPage.css';
 
 const CATEGORY_ICONS: Record<DailyMissionCategory, React.ReactNode> = {
@@ -80,6 +81,8 @@ export default function DailyMissionsPage() {
         day: 'numeric',
         month: 'long',
     }).format(new Date());
+
+    useDocumentTitle('Missões diárias');
 
     return (
         <section className="daily-missions-page">

@@ -9,6 +9,7 @@ import MeditationAudioPlayer from '../../components/MeditationAudioPlayer/Medita
 
 import { meditationSessions } from '../../data/meditationSessions';
 
+import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useBreathingCycle from '../../../../hooks/useBreathingCycle';
 import useMeditationTimer from '../../../../hooks/useMeditationTimer';
 
@@ -34,6 +35,8 @@ export default function MeditationSessionPage() {
     );
 
     const { phase, instruction, phaseDuration } = useBreathingCycle(isInactive || isFinished);
+
+    useDocumentTitle('Sessão de Meditação');
 
     function handleStart() {
         setIsStarted(true);

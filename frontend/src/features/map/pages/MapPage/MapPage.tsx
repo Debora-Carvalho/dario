@@ -11,6 +11,8 @@ import {
 
 import './MapPage.css';
 
+import useDocumentTitle from '../../../../hooks/useDocumentTitle';
+
 type CategoryFilter = 'all' | MapPlaceCategory;
 
 const categories = [
@@ -80,6 +82,8 @@ export default function MapPage() {
 
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+
+    useDocumentTitle('Mapa');
 
     async function loadPlaces() {
         try {
