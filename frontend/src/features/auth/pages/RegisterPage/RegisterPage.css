@@ -32,13 +32,18 @@
     background-color: var(--color-background);
 }
 
-.register-brand,
+.register-brand img,
 .register-brand-mobile {
-    font-family: var(--font-heading);
-    font-size: 32px;
-    font-weight: 600;
-    color: var(--color-primary);
-    letter-spacing: 1px;
+    display: block;
+    width: 150px;
+    height: auto;
+    max-height: 65px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.register-brand-mobile {
+    display: none;
 }
 
 .register-illustration-content {
@@ -299,6 +304,11 @@
         display: none;
     }
 
+    .register-brand-mobile {
+        display: block;
+        width: 125px;
+        max-height: 55px;
+    }
     .register-illustration-content {
         gap: 0;
     }

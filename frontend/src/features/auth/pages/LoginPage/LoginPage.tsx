@@ -7,6 +7,7 @@ import Button from '../../../../components/ui/Button/Button';
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 
 import ReadingSideDoodle from '../../../../assets/illustrations/light/ReadingSideDoodle.svg';
+import logoDario from '../../../../assets/logo/logo-light.png';
 
 import './LoginPage.css';
 
@@ -27,7 +28,7 @@ export default function LoginPage() {
                 <section className="login-form-section">
                     <div className="login-form-container">
                         <header className="login-header">
-                            <span className="login-brand">DARIO</span>
+                            <img src={logoDario} alt="DARIO" className="login-brand" />
 
                             <h1>Que bom te ver por aqui!</h1>
 

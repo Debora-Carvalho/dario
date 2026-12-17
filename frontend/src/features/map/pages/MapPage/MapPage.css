@@ -1,0 +1,697 @@
+/* ========================================
+   ESTRUTURA GERAL
+======================================== */
+
+.map-page {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);
+    gap: 24px;
+
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 700px;
+
+    padding: 28px clamp(20px, 4vw, 64px);
+
+    background: var(--color-background);
+    overflow: hidden;
+}
+
+/* ========================================
+   PAINEL LATERAL
+======================================== */
+
+.map-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    min-height: 0;
+    padding: 28px 22px;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+
+    overflow-y: auto;
+    z-index: 2;
+}
+
+.map-sidebar-header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.map-eyebrow {
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.map-sidebar-header h1 {
+    color: var(--color-text);
+    font-size: clamp(1.7rem, 2vw, 2.1rem);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.map-sidebar-header p {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* ========================================
+   BARRA DE PESQUISA
+======================================== */
+
+.map-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 52px;
+    padding: 0 16px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    background: var(--color-background);
+    color: var(--color-text-secondary);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.map-search:focus-within {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 18%, transparent);
+}
+
+.map-search svg {
+    flex-shrink: 0;
+    font-size: 1.1rem;
+}
+
+.map-search input {
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--color-text);
+
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.map-search input::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 0.8;
+}
+
+/* ========================================
+   CATEGORIAS
+======================================== */
+
+.map-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.map-categories h2 {
+    color: var(--color-text);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.map-category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.map-category {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    padding: 16px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+
+    background: var(--color-background);
+    text-align: left;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.map-category:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.map-category.active {
+    border: 2px solid var(--color-primary);
+    background: var(--color-surface);
+}
+
+.map-category:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.map-category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 12px;
+    font-size: 1.25rem;
+}
+
+.map-category.all .map-category-icon {
+    color: #477b58;
+    background: #e2eedf;
+}
+
+.map-category.health .map-category-icon {
+    color: #477b58;
+    background: #e2eedf;
+}
+
+.map-category.wellbeing .map-category-icon {
+    color: #a47b37;
+    background: #f5ebd5;
+}
+
+.map-category.events .map-category-icon {
+    color: #55799a;
+    background: #e2edf5;
+}
+
+.map-category-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.map-category-info h3 {
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.map-category-info p {
+    color: var(--color-text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.map-category-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+
+    border-radius: 20px;
+
+    background: var(--color-background);
+    color: var(--color-text-secondary);
+
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.map-category.active .map-category-count {
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+/* ========================================
+   LISTA DE LOCAIS
+======================================== */
+
+.map-place-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    min-height: 0;
+}
+
+.map-place-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.map-place-heading h2 {
+    color: var(--color-text);
+    font-size: 1.02rem;
+    font-weight: 800;
+}
+
+.map-place-heading > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+
+    border-radius: 20px;
+
+    background: var(--color-background);
+    color: var(--color-primary);
+
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.map-place-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    max-height: 260px;
+    overflow-y: auto;
+
+    padding-right: 4px;
+}
+
+.map-place-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    background: var(--color-background);
+    text-align: left;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.map-place-item:hover,
+.map-place-item.selected {
+    border-color: var(--color-primary);
+    background: var(--color-surface);
+}
+
+.map-place-item:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.map-place-dot {
+    flex-shrink: 0;
+
+    width: 11px;
+    height: 11px;
+
+    margin-top: 5px;
+
+    border-radius: 50%;
+}
+
+.map-place-dot.health {
+    background: #477b58;
+}
+
+.map-place-dot.wellbeing {
+    background: #b68a42;
+}
+
+.map-place-dot.events {
+    background: #55799a;
+}
+
+.map-place-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.map-place-details strong {
+    color: var(--color-text);
+    font-size: 0.84rem;
+    line-height: 1.4;
+}
+
+.map-place-details small {
+    color: var(--color-text-secondary);
+    font-size: 0.74rem;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.map-list-message {
+    padding: 14px;
+
+    border-radius: 10px;
+
+    background: var(--color-background);
+    color: var(--color-text-secondary);
+
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+/* ========================================
+   CONTAGEM DE RESULTADOS
+======================================== */
+
+.map-results {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+}
+
+.map-results-number {
+    color: var(--color-primary);
+    font-weight: 800;
+}
+
+/* ========================================
+   RODAPÉ DO PAINEL
+======================================== */
+
+.map-sidebar-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-top: auto;
+    padding: 16px;
+
+    border-radius: 12px;
+
+    background: var(--color-background);
+    color: var(--color-text-secondary);
+}
+
+.map-sidebar-footer svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+    color: var(--color-primary);
+    font-size: 1.1rem;
+}
+
+.map-sidebar-footer p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+/* ========================================
+   ÁREA DO MAPA
+======================================== */
+
+.map-content {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+}
+
+.map-container {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+
+    background: var(--color-surface);
+}
+
+.leaflet-map {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+
+    z-index: 1;
+}
+
+/* ========================================
+   CARREGAMENTO E ERROS
+======================================== */
+
+.map-feedback {
+    position: absolute;
+    inset: 0;
+
+    z-index: 500;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 24px;
+
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+
+    text-align: center;
+}
+
+.map-error button {
+    padding: 11px 20px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--color-primary);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.map-error button:hover {
+    background: var(--color-primary-hover);
+}
+
+/* ========================================
+   POPUPS DOS MARCADORES
+======================================== */
+
+.map-popup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 170px;
+    max-width: 240px;
+
+    padding: 4px;
+}
+
+.map-popup-category {
+    width: fit-content;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+.map-popup-category.health {
+    background: #e2eedf;
+    color: #355b3e;
+}
+
+.map-popup-category.wellbeing {
+    background: #f5ebd5;
+    color: #856323;
+}
+
+.map-popup-category.events {
+    background: #e2edf5;
+    color: #3e6382;
+}
+
+.map-popup h3 {
+    color: #263329;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.map-popup p {
+    color: #62695f;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.map-popup-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+
+    color: #62695f;
+    font-size: 0.75rem;
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 1100px) {
+    .map-page {
+        grid-template-columns: minmax(280px, 330px) minmax(0, 1fr);
+        gap: 16px;
+        padding: 22px 24px;
+    }
+
+    .map-sidebar {
+        padding: 24px 18px;
+    }
+}
+
+/* ========================================
+   DISPOSITIVOS MÓVEIS
+======================================== */
+
+@media (max-width: 700px) {
+    .map-page {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        height: auto;
+        min-height: auto;
+
+        padding: 18px 16px 24px;
+
+        overflow: visible;
+    }
+
+    .map-sidebar {
+        gap: 24px;
+
+        padding: 24px 18px;
+
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+
+        overflow: visible;
+    }
+
+    .map-sidebar-header h1 {
+        max-width: 400px;
+    }
+
+    .map-category-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .map-place-list {
+        max-height: 240px;
+    }
+
+    .map-sidebar-footer {
+        margin-top: 0;
+    }
+
+    .map-content {
+        height: 480px;
+        padding: 0;
+    }
+
+    .map-container,
+    .leaflet-map {
+        min-height: 460px;
+    }
+}
+
+/* ========================================
+   CELULARES PEQUENOS
+======================================== */
+
+@media (max-width: 380px) {
+    .map-page {
+        padding: 14px 12px 20px;
+    }
+
+    .map-sidebar {
+        padding: 20px 14px;
+    }
+
+    .map-content {
+        height: 420px;
+    }
+
+    .map-container,
+    .leaflet-map {
+        min-height: 400px;
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .map-category,
+    .map-place-item,
+    .map-search {
+        transition: none;
+    }
+}

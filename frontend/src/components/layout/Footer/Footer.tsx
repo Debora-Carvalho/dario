@@ -9,6 +9,8 @@ const footerLinks = [
     { label: 'Missões', path: '/missoes' },
     { label: 'Mapa', path: '/mapa' },
     { label: 'Eventos', path: '/eventos' },
+    { label: 'Termos e Condições de uso', path: '/termos-condicoes' },
+    { label: 'Política de Privacidade', path: '/politica-privacidade' },
 ];
 
 export default function Footer() {
@@ -19,8 +21,6 @@ export default function Footer() {
                     <Link to="/" aria-label="DARIO - Página inicial">
                         <img src={logoDario} alt="DARIO" />
                     </Link>
-
-                    <p>Pequenos passos, grandes mudanças.</p>
                 </div>
 
                 <nav className="footer-navigation" aria-label="Navegação do rodapé">

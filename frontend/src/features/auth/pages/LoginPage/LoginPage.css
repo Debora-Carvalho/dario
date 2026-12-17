@@ -38,13 +38,13 @@
 }
 
 .login-brand {
-    display: inline-block;
+    display: block;
+    width: 150px;
+    height: auto;
+    max-height: 65px;
+    object-fit: contain;
+    object-position: left center;
     margin-bottom: 48px;
-    color: var(--color-primary);
-    font-family: var(--font-heading);
-    font-size: 32px;
-    font-weight: 600;
-    letter-spacing: 1px;
 }
 
 .login-eyebrow {
@@ -247,8 +247,9 @@
     }
 
     .login-brand {
+        width: 130px;
+        max-height: 55px;
         margin-bottom: 32px;
-        font-size: 28px;
     }
 
     .login-header h1 {

@@ -24,6 +24,7 @@ import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useLocation from '../../../../hooks/useLocation';
 
 import illustration from '../../../../assets/illustrations/light/SwingingDoodle.svg';
+import logoDario from '../../../../assets/logo/logo-light.png';
 
 import './RegisterPage.css';
 
@@ -203,7 +204,7 @@ export default function RegisterPage() {
             <div className="register-layout">
                 <section className="register-illustration">
                     <div className="register-brand">
-                        <span>DARIO</span>
+                        <img src={logoDario} alt="DARIO" />
                     </div>
 
                     <div className="register-illustration-content">
@@ -221,7 +222,7 @@ export default function RegisterPage() {
                 <section className="register-form-section">
                     <div className="register-form-container">
                         <div className="register-top">
-                            <span className="register-brand-mobile">DARIO</span>
+                            <img src={logoDario} alt="DARIO" className="register-brand-mobile" />
 
                             <p>
                                 Já tem uma conta? <a href="/login">Entrar</a>
