@@ -112,6 +112,12 @@
     background: var(--color-background-nav);
 }
 
+.header-profile-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
 .header-avatar {
     width: 44px;
     height: 44px;

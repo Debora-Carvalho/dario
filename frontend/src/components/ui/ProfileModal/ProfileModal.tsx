@@ -1,0 +1,88 @@
+import { useEffect, useRef } from 'react';
+import { FiEdit2, FiLogOut, FiUser, FiX } from 'react-icons/fi';
+
+import './ProfileModal.css';
+
+interface ProfileModalProps {
+    name: string;
+    email: string;
+    photo?: string | null;
+    onClose: () => void;
+    onEditProfile: () => void;
+    onLogout: () => void;
+}
+
+export default function ProfileModal({
+    name,
+    email,
+    photo,
+    onClose,
+    onEditProfile,
+    onLogout,
+}: ProfileModalProps) {
+    const modalRef = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        function handleOutsideClick(event: MouseEvent) {
+            if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
+                onClose();
+            }
+        }
+
+        function handleKeyDown(event: KeyboardEvent) {
+            if (event.key === 'Escape') {
+                onClose();
+            }
+        }
+
+        document.addEventListener('mousedown', handleOutsideClick);
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.removeEventListener('mousedown', handleOutsideClick);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [onClose]);
+
+    return (
+        <section ref={modalRef} className="profile-modal" role="dialog" aria-label="Menu do perfil">
+            <div className="profile-modal-header">
+                <div className="profile-modal-user">
+                    <div className="profile-modal-avatar">
+                        {photo ? (
+                            <img src={photo} alt={`Foto de perfil de ${name}`} />
+                        ) : (
+                            <FiUser aria-hidden="true" />
+                        )}
+                    </div>
+
+                    <div className="profile-modal-user-info">
+                        <h2>{name}</h2>
+                        <p>{email}</p>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    className="profile-modal-close"
+                    onClick={onClose}
+                    aria-label="Fechar menu"
+                >
+                    <FiX aria-hidden="true" />
+                </button>
+            </div>
+
+            <div className="profile-modal-actions">
+                <button type="button" className="profile-modal-action" onClick={onEditProfile}>
+                    <FiEdit2 aria-hidden="true" />
+                    <span>Editar perfil</span>
+                </button>
+
+                <button type="button" className="profile-modal-action logout" onClick={onLogout}>
+                    <FiLogOut aria-hidden="true" />
+                    <span>Sair da conta</span>
+                </button>
+            </div>
+        </section>
+    );
+}

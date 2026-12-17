@@ -12,6 +12,12 @@ import {
     FiX,
 } from 'react-icons/fi';
 
+import { useNavigate } from 'react-router-dom';
+
+import ProfileModal from '../../ui/ProfileModal/ProfileModal';
+import { mockUser } from '../../../features/auth/data/mockUser';
+import paths from '../../../routes/paths';
+
 import { TbHelp } from 'react-icons/tb';
 
 import { useTheme } from '../../../hooks/useTheme';
@@ -33,6 +39,13 @@ export default function Header() {
     const { theme, toggleTheme } = useTheme();
 
     const closeMenu = () => setMenuOpen(false);
+
+    const [profileOpen, setProfileOpen] = useState(false);
+    const navigate = useNavigate();
+
+    function handleLogout() {
+        void navigate(paths.login);
+    }
 
     return (
         <header className="app-header">
@@ -104,14 +117,32 @@ export default function Header() {
                         <TbHelp aria-hidden="true" />
                     </Link>
 
-                    <Link
-                        to="/perfil"
-                        className="header-avatar"
-                        aria-label="Acessar perfil"
-                        title="Meu perfil"
-                    >
-                        <FiUser aria-hidden="true" />
-                    </Link>
+                    <div className="header-profile-container">
+                        <button
+                            type="button"
+                            className="header-avatar"
+                            onClick={() => setProfileOpen((previous) => !previous)}
+                            aria-label="Abrir perfil"
+                            aria-expanded={profileOpen}
+                        >
+                            {mockUser.photo ? (
+                                <img src={mockUser.photo} alt="" />
+                            ) : (
+                                <FiUser aria-hidden="true" />
+                            )}
+                        </button>
+
+                        {profileOpen && (
+                            <ProfileModal
+                                name={mockUser.name}
+                                email={mockUser.email}
+                                photo={mockUser.photo}
+                                onClose={() => setProfileOpen(false)}
+                                onEditProfile={() => setProfileOpen(false)}
+                                onLogout={handleLogout}
+                            />
+                        )}
+                    </div>
                 </div>
             </div>
         </header>
