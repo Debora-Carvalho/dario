@@ -22,6 +22,7 @@ import {
 import type { EventFilter, EventFormData, UserEvent } from '../../types/events.types';
 
 import './EventsPage.css';
+import { FiPlus } from 'react-icons/fi';
 
 export default function EventsPage() {
     useDocumentTitle('Eventos');
@@ -192,7 +193,7 @@ export default function EventsPage() {
                     className="events-create-button"
                     onClick={() => openCreateModal()}
                 >
-                    <span>+</span>
+                    <FiPlus aria-hidden="true" />
                     Adicionar evento
                 </button>
             </header>

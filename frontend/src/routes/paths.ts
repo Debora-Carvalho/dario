@@ -9,6 +9,8 @@ const paths = {
     events: '/eventos',
     register: '/cadastro',
     login: '/login',
+    terms: '/termos-condicoes',
+    privacy: '/politica-privacidade',
 };
 
 export default paths;

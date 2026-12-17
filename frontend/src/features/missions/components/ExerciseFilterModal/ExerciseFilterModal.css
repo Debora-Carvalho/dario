@@ -1,0 +1,156 @@
+.exercise-filter-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgb(0 0 0 / 55%);
+    backdrop-filter: blur(4px);
+}
+
+.exercise-filter-modal {
+    width: 100%;
+    max-width: 460px;
+    padding: 25px;
+    border-radius: 20px;
+    background: var(--color-surface);
+    box-shadow: 0 15px 50px rgb(0 0 0 / 20%);
+}
+
+.exercise-filter-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.exercise-filter-header > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.exercise-filter-header span {
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.exercise-filter-header h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 22px;
+}
+
+.exercise-filter-header > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-background-nav);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.exercise-filter-header > button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.exercise-filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.exercise-filter-options > button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: var(--color-background);
+    color: var(--color-text-secondary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.exercise-filter-options > button:hover {
+    background: var(--color-background-nav);
+}
+
+.exercise-filter-options > button.selected {
+    background: var(--color-background-nav);
+    color: var(--color-primary);
+}
+
+.exercise-filter-options > button > svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.exercise-filter-options .exercise-filter-check {
+    margin-left: auto;
+}
+
+.exercise-filter-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.exercise-filter-footer button {
+    min-height: 42px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.exercise-filter-clear {
+    background: var(--color-background-nav);
+    color: var(--color-text);
+}
+
+.exercise-filter-apply {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.exercise-filter-apply:hover {
+    background: var(--color-primary-hover);
+}
+
+.exercise-filter-header > button:focus-visible,
+.exercise-filter-options > button:focus-visible,
+.exercise-filter-footer button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+@media (max-width: 500px) {
+    .exercise-filter-modal {
+        padding: 20px;
+    }
+}
