@@ -4,7 +4,6 @@ import {
     FiActivity,
     FiAlertCircle,
     FiBattery,
-    FiCheckCircle,
     FiChevronRight,
     FiCloud,
     FiFrown,
@@ -23,6 +22,7 @@ import {
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import Mascot from '../../../../components/ui/Mascot/Mascot';
+import HomeResults from '../../components/HomeResults/HomeResults';
 import HomeMissionSummary from '../../components/HomeMissionSummary/HomeMissionSummary';
 import './HomePage.css';
 
@@ -154,38 +154,7 @@ export default function HomePage() {
 
                 {/* COLUNA DIREITA */}
                 <aside className="home-right-column">
-                    <section className="home-insights">
-                        <div className="home-section-heading">
-                            <span className="home-section-icon">
-                                <FiActivity aria-hidden="true" />
-                            </span>
-                            <h2>Seus insights</h2>
-                        </div>
-
-                        <p className="home-section-description">
-                            Acompanhe suas pequenas conquistas.
-                        </p>
-
-                        <div className="insight-item">
-                            <span className="insight-icon">
-                                <FiZap aria-hidden="true" />
-                            </span>
-                            <div>
-                                <strong>120 XP</strong>
-                                <small>Experiência acumulada</small>
-                            </div>
-                        </div>
-
-                        <div className="insight-item">
-                            <span className="insight-icon">
-                                <FiCheckCircle aria-hidden="true" />
-                            </span>
-                            <div>
-                                <strong>3 missões</strong>
-                                <small>Concluídas nesta semana</small>
-                            </div>
-                        </div>
-                    </section>
+                    <HomeResults />
 
                     <HomeMissionSummary />
                 </aside>
