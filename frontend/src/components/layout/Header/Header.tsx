@@ -1,10 +1,23 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { FiCalendar, FiHome, FiMap, FiMenu, FiMoon, FiTarget, FiUser, FiX } from 'react-icons/fi';
+import {
+    FiCalendar,
+    FiHome,
+    FiMap,
+    FiMenu,
+    FiMoon,
+    FiSun,
+    FiTarget,
+    FiUser,
+    FiX,
+} from 'react-icons/fi';
 
 import { TbHelp } from 'react-icons/tb';
 
-import logoDario from '../../../assets/logo/logo-light.png';
+import { useTheme } from '../../../hooks/useTheme';
+
+import logoDarioLight from '../../../assets/logo/logo-light.png';
+import logoDarioDark from '../../../assets/logo/logo-dark.png';
 
 import './Header.css';
 
@@ -17,6 +30,7 @@ const navigationItems = [
 
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const { theme, toggleTheme } = useTheme();
 
     const closeMenu = () => setMenuOpen(false);
 
@@ -29,7 +43,7 @@ export default function Header() {
                     onClick={closeMenu}
                     aria-label="DARIO - Página inicial"
                 >
-                    <img src={logoDario} alt="DARIO" />
+                    <img src={theme === 'light' ? logoDarioLight : logoDarioDark} alt="DARIO" />
                 </Link>
 
                 <button
@@ -70,10 +84,15 @@ export default function Header() {
                     <button
                         type="button"
                         className="header-icon-button header-theme-button"
-                        aria-label="Alternar tema"
-                        title="Alternar tema"
+                        onClick={toggleTheme}
+                        aria-label={theme === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro'}
+                        title={theme === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro'}
                     >
-                        <FiMoon aria-hidden="true" />
+                        {theme === 'light' ? (
+                            <FiMoon aria-hidden="true" />
+                        ) : (
+                            <FiSun aria-hidden="true" />
+                        )}
                     </button>
 
                     <Link

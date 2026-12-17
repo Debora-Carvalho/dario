@@ -1,0 +1,316 @@
+.exercise-card {
+    width: 100%;
+    background: var(--color-surface);
+    border-radius: 18px;
+    padding: 22px;
+    transition: background 0.2s ease;
+}
+
+.exercise-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.exercise-card-main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.exercise-card-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.exercise-card-title h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.exercise-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.exercise-difficulty {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.exercise-difficulty.beginner {
+    background: #dcebd8;
+    color: #355b3e;
+}
+
+.exercise-difficulty.intermediate {
+    background: #f5e7c9;
+    color: #8a6428;
+}
+
+.exercise-difficulty.advanced {
+    background: #f3d9d5;
+    color: #9a443b;
+}
+
+.exercise-card-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.exercise-card-summary span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+.exercise-card-summary svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.exercise-expand-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-background-nav);
+    color: var(--color-text-nav);
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.exercise-expand-button:hover {
+    background: var(--color-secondary);
+}
+
+.exercise-expand-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+.exercise-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 22px;
+    margin-top: 22px;
+    border-top: 1px solid var(--color-border);
+}
+
+.exercise-description {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.exercise-information {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.exercise-information-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.exercise-information-item > svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: var(--color-primary);
+    margin-top: 2px;
+}
+
+.exercise-information-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.exercise-information-item span {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+.exercise-information-item strong {
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.exercise-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.exercise-video-button,
+.exercise-edit-button,
+.exercise-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.exercise-video-button {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.exercise-video-button:hover {
+    background: var(--color-primary-hover);
+}
+
+.exercise-owner-actions {
+    display: flex;
+    gap: 9px;
+    margin-left: auto;
+}
+
+.exercise-edit-button {
+    background: var(--color-background-nav);
+    color: var(--color-text);
+}
+
+.exercise-edit-button:hover {
+    background: var(--color-secondary);
+}
+
+.exercise-delete-button {
+    background: transparent;
+    color: #bd5147;
+}
+
+.exercise-delete-button:hover {
+    background: rgb(189 81 71 / 10%);
+}
+
+.exercise-video-button svg,
+.exercise-edit-button svg,
+.exercise-delete-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.exercise-expand-button:focus-visible,
+.exercise-video-button:focus-visible,
+.exercise-edit-button:focus-visible,
+.exercise-delete-button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.exercise-category svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.exercise-category.alongamento {
+    background: #e4eddd;
+    color: #426747;
+}
+
+.exercise-category.fortalecimento {
+    background: #f3e5ce;
+    color: #92672e;
+}
+
+.exercise-category.cardio {
+    background: #f5dfd9;
+    color: #a65343;
+}
+
+.exercise-category.mobilidade {
+    background: #e2e8f1;
+    color: #526b91;
+}
+
+@media (max-width: 600px) {
+    .exercise-card {
+        padding: 17px;
+    }
+
+    .exercise-card-title {
+        align-items: flex-start;
+    }
+
+    .exercise-card-title h2 {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .exercise-card-summary {
+        gap: 10px;
+    }
+
+    .exercise-card-summary span {
+        font-size: 12px;
+    }
+
+    .exercise-information {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .exercise-card-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .exercise-video-button {
+        width: 100%;
+    }
+
+    .exercise-owner-actions {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .exercise-owner-actions button {
+        flex: 1;
+    }
+}

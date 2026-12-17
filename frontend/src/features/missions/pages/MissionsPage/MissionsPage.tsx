@@ -25,7 +25,7 @@ const missionCategories = [
         image: doogieDoodle,
         imageAlt: 'Ilustração de uma pessoa e um cachorro',
         action: 'Vamos nos movimentar',
-        to: '#',
+        to: paths.homeExercises,
     },
     {
         id: 'meditation',

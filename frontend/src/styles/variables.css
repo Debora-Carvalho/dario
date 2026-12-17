@@ -10,12 +10,14 @@
     --color-surface: #fff8ec;
     --color-text: #263329;
     --color-text-secondary: #62695f;
+    --color-text-card: #263329;
     --color-primary: #355b3e;
     --color-primary-hover: #294a32;
     --color-secondary: #d9b98c;
     --color-border: #c9b99e;
     --color-focus: #39866b;
     --color-background-nav: #1f3123;
+    --color-border-nav: #1f3123;
     --color-text-nav: #f7f2e8;
 }
 
@@ -30,13 +32,15 @@
     --color-surface: #2b4030;
     --color-text: #f7f2e8;
     --color-text-secondary: #c5d0c2;
+    --color-text-card: #263329;
     --color-primary: #a9c58b;
     --color-primary-hover: #bdd6a2;
     --color-secondary: #d9b98c;
     --color-border: #526653;
     --color-focus: #bdd6a2;
     --color-background-nav: #1f3123;
-    --color-text-nav: #f7f2e8;
+    --color-border-nav: #f0dfc1;
+    --color-text-nav: #f0dfc1;
 }
 
 /* ========================================

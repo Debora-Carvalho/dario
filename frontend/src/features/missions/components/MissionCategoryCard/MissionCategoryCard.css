@@ -43,7 +43,7 @@
 
 .mission-category-card-content h2 {
     margin: 0;
-    color: var(--color-text);
+    color: var(--color-text-card);
     font-family: var(--font-heading);
     font-size: 1.35rem;
     font-weight: 800;
@@ -51,7 +51,7 @@
 
 .mission-category-card-content p {
     margin: 10px 0 20px;
-    color: var(--color-text-secondary);
+    color: var(--color-text-card);
     font-size: 0.92rem;
     line-height: 1.65;
 }

@@ -4,6 +4,7 @@
     background: var(--color-background-nav);
     border: none;
     border-radius: 28px 28px 0 0;
+    border: 1px solid var(--color-border-nav);
 }
 
 .footer-container {
@@ -15,8 +16,6 @@
     max-width: 1440px;
     margin: 0 auto;
 }
-
-/* Logo e slogan */
 
 .footer-brand {
     display: flex;

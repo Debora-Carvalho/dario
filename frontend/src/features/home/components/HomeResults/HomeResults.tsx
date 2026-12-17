@@ -1,6 +1,9 @@
 import { FiAward, FiCheckCircle, FiTrendingUp } from 'react-icons/fi';
 
-import rollerSkatingDoodle from '../../../../assets/illustrations/light/RollerSkatingDoodle.svg';
+import { useTheme } from '../../../../hooks/useTheme';
+
+import rollerSkatingDoodleLight from '../../../../assets/illustrations/light/RollerSkatingDoodle.svg';
+import rollerSkatingDoodleDark from '../../../../assets/illustrations/dark/RollerSkatingDoodle.svg';
 
 import './HomeResults.css';
 
@@ -26,11 +29,16 @@ const results = [
 ];
 
 export default function HomeResults() {
+    const { theme } = useTheme();
+
     return (
         <section className="home-results">
             <div className="home-results-content">
                 <div className="home-results-illustration">
-                    <img src={rollerSkatingDoodle} alt="Pessoa andando de patins" />
+                    <img
+                        src={theme === 'light' ? rollerSkatingDoodleLight : rollerSkatingDoodleDark}
+                        alt="Pessoa andando de patins"
+                    />
                 </div>
 
                 <div className="home-results-cards">
