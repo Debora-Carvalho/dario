@@ -138,7 +138,10 @@ export default function Header() {
                                 email={mockUser.email}
                                 photo={mockUser.photo}
                                 onClose={() => setProfileOpen(false)}
-                                onEditProfile={() => setProfileOpen(false)}
+                                onEditProfile={() => {
+                                    setProfileOpen(false);
+                                    navigate(paths.profileEdit);
+                                }}
                                 onLogout={handleLogout}
                             />
                         )}

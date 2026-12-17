@@ -9,6 +9,8 @@ const paths = {
     events: '/eventos',
     register: '/cadastro',
     login: '/login',
+    profile: '/perfil',
+    profileEdit: '/perfil/editar',
     terms: '/termos-condicoes',
     privacy: '/politica-privacidade',
 };

@@ -4,6 +4,7 @@ import MainLayout from '../components/layout/MainLayout/MainLayout';
 
 import RegisterPage from '../features/auth/pages/RegisterPage/RegisterPage';
 import LoginPage from '../features/auth/pages/LoginPage/LoginPage';
+import EditProfilePage from '../features/profile/pages/EditProfilePage/EditProfilePage';
 import HomePage from '../features/home/pages/HomePage/HomePage';
 import MissionsPage from '../features/missions/pages/MissionsPage/MissionsPage';
 import DailyMissionsPage from '../features/missions/pages/DailyMissionsPage/DailyMissionsPage';
@@ -38,6 +39,7 @@ export default function AppRoutes() {
 
                     <Route path={paths.register} element={<RegisterPage />} />
                     <Route path={paths.login} element={<LoginPage />} />
+                    <Route path={paths.profileEdit} element={<EditProfilePage />} />
 
                     <Route path={paths.terms} element={<TermsPage />} />
                     <Route path={paths.privacy} element={<PrivacyPage />} />
