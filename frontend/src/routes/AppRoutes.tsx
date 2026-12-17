@@ -13,7 +13,7 @@ import MeditationPage from '../features/meditation/pages/MeditationPage/Meditati
 import MeditationSessionPage from '../features/meditation/pages/MeditationSessionPage/MeditationSessionPage';
 import MapPage from '../features/map/pages/MapPage/MapPage';
 import EventsPage from '../features/events/pages/EventsPage/EventsPage';
-
+import HelpPage from '../features/policies/pages/HelpPage/HelpPage';
 import TermsPage from '../features/policies/pages/TermsPage/TermsPage';
 import PrivacyPage from '../features/policies/pages/PrivacyPage/PrivacyPage';
 
@@ -41,6 +41,7 @@ export default function AppRoutes() {
                     <Route path={paths.login} element={<LoginPage />} />
                     <Route path={paths.profileEdit} element={<EditProfilePage />} />
 
+                    <Route path={paths.help} element={<HelpPage />} />
                     <Route path={paths.terms} element={<TermsPage />} />
                     <Route path={paths.privacy} element={<PrivacyPage />} />
                 </Routes>

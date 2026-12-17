@@ -11,6 +11,7 @@ const paths = {
     login: '/login',
     profile: '/perfil',
     profileEdit: '/perfil/editar',
+    help: '/ajuda',
     terms: '/termos-condicoes',
     privacy: '/politica-privacidade',
 };

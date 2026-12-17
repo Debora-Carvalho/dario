@@ -1,8 +1,6 @@
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import PoliciesLayout from '../../components/PoliciesLayout/PoliciesLayout';
 
-import './PrivacyPage.css';
-
 const sections = [
     { id: 'introducao', title: 'Introdução' },
     { id: 'dados-coletados', title: 'Dados tratados' },

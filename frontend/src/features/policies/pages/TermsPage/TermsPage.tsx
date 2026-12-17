@@ -1,8 +1,6 @@
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import PoliciesLayout from '../../components/PoliciesLayout/PoliciesLayout';
 
-import './TermsPage.css';
-
 const sections = [
     { id: 'sobre-o-dario', title: 'Sobre o DARIO' },
     { id: 'cadastro-e-conta', title: 'Cadastro e conta' },
