@@ -7,8 +7,9 @@ import LoginPage from '../features/auth/pages/LoginPage/LoginPage';
 import HomePage from '../features/home/pages/HomePage/HomePage';
 import MissionsPage from '../features/missions/pages/MissionsPage/MissionsPage';
 import DailyMissionsPage from '../features/missions/pages/DailyMissionsPage/DailyMissionsPage';
-import MapPage from '../features/map/pages/MapPage/MapPage';
 import MeditationPage from '../features/meditation/pages/MeditationPage/MeditationPage';
+import MeditationSessionPage from '../features/meditation/pages/MeditationSessionPage/MeditationSessionPage';
+import MapPage from '../features/map/pages/MapPage/MapPage';
 
 import PageTransitionProvider from '../contexts/PageTransitionProvider';
 
@@ -23,8 +24,9 @@ export default function AppRoutes() {
                         <Route path={paths.home} element={<HomePage />} />
                         <Route path={paths.missions} element={<MissionsPage />} />
                         <Route path={paths.dailyMissions} element={<DailyMissionsPage />} />
-                        <Route path={paths.map} element={<MapPage />} />
                         <Route path={paths.meditation} element={<MeditationPage />} />
+                        <Route path={paths.meditationSession} element={<MeditationSessionPage />} />
+                        <Route path={paths.map} element={<MapPage />} />
                     </Route>
 
                     <Route path={paths.register} element={<RegisterPage />} />

@@ -1,0 +1,196 @@
+.meditation-session-page {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 75vh;
+
+    margin: 0 auto;
+    padding: 30px clamp(20px, 4vw, 48px) 50px;
+}
+
+.meditation-session-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.meditation-back-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 14px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: transparent;
+    color: var(--color-text-secondary);
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.meditation-back-button:hover {
+    color: var(--color-primary);
+    background-color: var(--color-background-nav);
+}
+
+.meditation-session-duration {
+    padding: 9px 16px;
+
+    border-radius: 30px;
+
+    background-color: var(--color-background-nav);
+    color: var(--color-primary);
+
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.meditation-session-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 30px;
+}
+
+.meditation-session-heading {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.meditation-session-heading h1 {
+    margin: 8px 0 10px;
+
+    color: var(--color-text);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+}
+
+.meditation-session-heading p {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.meditation-session-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    margin-top: 20px;
+}
+
+.meditation-control-button {
+    min-width: 150px;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 14px;
+
+    font: inherit;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.meditation-control-button:hover {
+    transform: translateY(-2px);
+}
+
+.meditation-control-button:focus-visible,
+.meditation-back-button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.meditation-control-button.primary {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.meditation-control-button.secondary {
+    background-color: var(--color-background-nav);
+    color: var(--color-text-secondary);
+}
+
+.meditation-session-reminder {
+    margin-top: 30px;
+
+    color: var(--color-text-secondary);
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+.meditation-session-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    padding: 80px 20px;
+
+    text-align: center;
+}
+
+.meditation-session-error h1 {
+    color: var(--color-text);
+}
+
+.meditation-session-error p {
+    color: var(--color-text-secondary);
+}
+
+.meditation-session-error button {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .meditation-session-page {
+        padding-top: 20px;
+    }
+
+    .meditation-session-content {
+        padding-top: 36px;
+    }
+
+    .meditation-session-controls {
+        width: 100%;
+    }
+
+    .meditation-control-button {
+        flex: 1;
+        min-width: 130px;
+    }
+}

@@ -1,0 +1,139 @@
+.breathing-circle-container {
+    width: 100%;
+    min-height: 420px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.breathing-circle {
+    --circle-scale: 1;
+
+    width: min(290px, 65vw);
+    aspect-ratio: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    border-radius: 50%;
+
+    background: radial-gradient(circle, #a9c58b 0%, #78b77a 55%, #56845c 100%);
+
+    box-shadow:
+        0 0 35px rgb(120 183 122 / 25%),
+        0 0 80px rgb(120 183 122 / 18%),
+        inset 0 0 35px rgb(255 255 255 / 20%);
+
+    transform: scale(var(--circle-scale));
+
+    transition:
+        transform var(--phase-duration, 4s) ease-in-out,
+        box-shadow var(--phase-duration, 4s) ease-in-out,
+        filter var(--phase-duration, 4s) ease-in-out;
+}
+
+.breathing-circle::before,
+.breathing-circle::after {
+    content: '';
+
+    position: absolute;
+    inset: -18px;
+
+    border: 1px solid rgb(120 183 122 / 25%);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.breathing-circle::after {
+    inset: -36px;
+    opacity: 0.5;
+}
+
+.breathing-circle.inhale {
+    --circle-scale: 1.16;
+
+    box-shadow:
+        0 0 45px rgb(120 183 122 / 40%),
+        0 0 100px rgb(120 183 122 / 28%),
+        inset 0 0 45px rgb(255 255 255 / 30%);
+
+    filter: brightness(1.08);
+}
+
+.breathing-circle.hold {
+    --circle-scale: 1.16;
+}
+
+.breathing-circle.exhale {
+    --circle-scale: 0.9;
+
+    box-shadow:
+        0 0 20px rgb(120 183 122 / 15%),
+        0 0 50px rgb(120 183 122 / 10%),
+        inset 0 0 25px rgb(255 255 255 / 15%);
+
+    filter: brightness(0.92);
+}
+
+.breathing-circle-inner {
+    width: 78%;
+    aspect-ratio: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 50%;
+
+    background: rgb(255 255 255 / 10%);
+    backdrop-filter: blur(3px);
+}
+
+.breathing-circle-instruction {
+    color: #fff;
+
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 800;
+
+    text-align: center;
+    letter-spacing: 0.5px;
+
+    text-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+}
+
+.breathing-circle-container.paused .breathing-circle {
+    transition: none;
+    filter: grayscale(0.15) brightness(0.85);
+}
+
+.breathing-circle-container.paused .breathing-circle-instruction {
+    font-size: 1.5rem;
+}
+
+@media (max-width: 600px) {
+    .breathing-circle-container {
+        min-height: 340px;
+    }
+
+    .breathing-circle {
+        width: min(250px, 68vw);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .breathing-circle,
+    .breathing-circle.hold {
+        transition: none;
+    }
+}
