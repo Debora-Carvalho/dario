@@ -1,0 +1,81 @@
+.personal-info-step {
+    width: 100%;
+}
+
+.personal-info-step__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+.personal-info-step__select-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.personal-info-step__select-group label {
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.personal-info-step__select-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 58px;
+    padding: 0 16px;
+    gap: 12px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.personal-info-step__select-wrapper:focus-within {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 20%, transparent);
+}
+
+.personal-info-step__select-wrapper select {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    appearance: none;
+    color: var(--color-text);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.personal-info-step__select-wrapper select:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.personal-info-step__select-wrapper option {
+    color: #263329;
+    background-color: #fff8ec;
+}
+
+.personal-info-step__select-icon,
+.personal-info-step__select-arrow {
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+    font-size: 20px;
+}
+
+.personal-info-step__select-arrow {
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    .personal-info-step__fields {
+        gap: 18px;
+    }
+}

@@ -1,0 +1,158 @@
+.app-footer {
+    width: 100%;
+    padding: 30px 5%;
+    background: var(--color-background-nav);
+    border: none;
+    border-radius: 28px 28px 0 0;
+}
+
+.footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* Logo e slogan */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.footer-brand a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.footer-brand img {
+    display: block;
+    width: 120px;
+    height: auto;
+    max-height: 50px;
+    object-fit: contain;
+}
+
+.footer-brand p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Navegação */
+
+.footer-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.footer-navigation a {
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-navigation a:hover {
+    color: var(--color-primary);
+}
+
+/* Direitos autorais */
+
+.footer-copyright {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    gap: 5px;
+}
+
+.footer-copyright p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: right;
+}
+
+/* Acessibilidade */
+
+.footer-navigation a:focus-visible,
+.footer-brand a:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Tablets */
+
+@media (max-width: 900px) {
+    .footer-container {
+        gap: 20px;
+    }
+
+    .footer-navigation {
+        gap: 15px;
+    }
+
+    .footer-brand img {
+        width: 105px;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 650px) {
+    .app-footer {
+        padding: 28px 6% 22px;
+        border-radius: 22px 22px 0 0;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .footer-brand {
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-navigation {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .footer-copyright {
+        align-items: center;
+    }
+
+    .footer-copyright p {
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .footer-navigation {
+        gap: 13px;
+    }
+
+    .footer-navigation a {
+        font-size: 11px;
+    }
+}
