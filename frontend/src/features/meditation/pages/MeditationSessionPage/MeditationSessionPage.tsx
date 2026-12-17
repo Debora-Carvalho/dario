@@ -5,6 +5,7 @@ import { FiArrowLeft, FiPause, FiPlay, FiX } from 'react-icons/fi';
 
 import BreathingCircle from '../../components/BreathingCircle/BreathingCircle';
 import MeditationTimer from '../../components/MeditationTimer/MeditationTimer';
+import MeditationAudioPlayer from '../../components/MeditationAudioPlayer/MeditationAudioPlayer';
 
 import { meditationSessions } from '../../data/meditationSessions';
 
@@ -98,41 +99,53 @@ export default function MeditationSessionPage() {
                     </p>
                 </div>
 
-                <MeditationTimer time={formattedTime} />
+                <div className="meditation-session-main">
+                    <div className="meditation-session-center">
+                        <MeditationTimer time={formattedTime} />
 
-                <BreathingCircle
-                    instruction={instruction}
-                    phase={phase}
-                    phaseDuration={phaseDuration}
-                    isPaused={isInactive || isFinished}
-                    isReady={!isStarted}
-                />
+                        <BreathingCircle
+                            instruction={instruction}
+                            phase={phase}
+                            phaseDuration={phaseDuration}
+                            isPaused={isInactive || isFinished}
+                            isReady={!isStarted}
+                        />
 
-                <div className="meditation-session-controls">
-                    {!isFinished && (
-                        <button
-                            type="button"
-                            className="meditation-control-button primary"
-                            onClick={
-                                !isStarted ? handleStart : isPaused ? handleResume : handlePause
-                            }
-                        >
-                            {!isStarted || isPaused ? <FiPlay /> : <FiPause />}
+                        <div className="meditation-session-controls">
+                            {!isFinished && (
+                                <button
+                                    type="button"
+                                    className="meditation-control-button primary"
+                                    onClick={
+                                        !isStarted
+                                            ? handleStart
+                                            : isPaused
+                                              ? handleResume
+                                              : handlePause
+                                    }
+                                >
+                                    {!isStarted || isPaused ? <FiPlay /> : <FiPause />}
 
-                            <span>
-                                {!isStarted ? 'Iniciar' : isPaused ? 'Continuar' : 'Pausar'}
-                            </span>
-                        </button>
-                    )}
+                                    <span>
+                                        {!isStarted ? 'Iniciar' : isPaused ? 'Continuar' : 'Pausar'}
+                                    </span>
+                                </button>
+                            )}
 
-                    <button
-                        type="button"
-                        className="meditation-control-button secondary"
-                        onClick={handleEndSession}
-                    >
-                        <FiX />
-                        <span>{isFinished ? 'Voltar às sessões' : 'Encerrar'}</span>
-                    </button>
+                            <button
+                                type="button"
+                                className="meditation-control-button secondary"
+                                onClick={handleEndSession}
+                            >
+                                <FiX />
+                                <span>{isFinished ? 'Voltar às sessões' : 'Encerrar'}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <aside className="meditation-session-audio">
+                        <MeditationAudioPlayer isPlaying={isStarted && !isPaused && !isFinished} />
+                    </aside>
                 </div>
             </div>
         </section>

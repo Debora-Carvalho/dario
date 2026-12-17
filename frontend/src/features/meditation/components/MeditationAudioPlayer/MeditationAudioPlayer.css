@@ -1,0 +1,95 @@
+.meditation-audio-player {
+    width: min(100%, 380px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background-color: var(--color-surface);
+}
+
+.meditation-audio-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.meditation-audio-heading svg {
+    font-size: 19px;
+    color: var(--color-primary);
+}
+
+.meditation-audio-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.meditation-audio-selection label,
+.meditation-audio-volume label {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.meditation-audio-selection select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.meditation-audio-selection select:focus-visible,
+.meditation-audio-volume input:focus-visible,
+.meditation-audio-retry:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.meditation-audio-volume {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.meditation-audio-volume label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.meditation-audio-volume label svg {
+    font-size: 17px;
+}
+
+.meditation-audio-volume input {
+    width: 100%;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.meditation-audio-retry {
+    align-self: flex-start;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-primary);
+    color: white;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .meditation-audio-player {
+        padding: 16px;
+    }
+}

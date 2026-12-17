@@ -17,7 +17,7 @@ interface MascotMovement {
 const INITIAL_MOVEMENT: MascotMovement = { x: 0, y: 0 };
 
 const MESSAGES: Record<MascotStatus, string> = {
-    complete: 'Você cumpriu todas as missões de hoje. Agradeço por me manter saudável :)',
+    complete: 'Yup! Você cumpriu todas as missões de hoje :)',
     partial: 'Hmm... ainda faltam missões para completar.',
     none: 'Me ajude... complete as lições!',
 };

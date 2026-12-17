@@ -81,6 +81,34 @@
     line-height: 1.6;
 }
 
+/* Área central e player lateral */
+
+.meditation-session-main {
+    position: relative;
+
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.meditation-session-center {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.meditation-session-audio {
+    position: absolute;
+    left: -220px;
+    bottom: 20px;
+
+    width: 270px;
+    z-index: 2;
+}
+
+/* Controles */
+
 .meditation-session-controls {
     display: flex;
     align-items: center;
@@ -134,13 +162,7 @@
     color: var(--color-text-secondary);
 }
 
-.meditation-session-reminder {
-    margin-top: 30px;
-
-    color: var(--color-text-secondary);
-    font-size: 0.88rem;
-    text-align: center;
-}
+/* Estado de erro */
 
 .meditation-session-error {
     display: flex;
@@ -175,6 +197,22 @@
 
     cursor: pointer;
 }
+
+/* Tablets */
+
+@media (max-width: 900px) {
+    .meditation-session-audio {
+        position: static;
+        width: min(100%, 380px);
+        margin: 25px auto 0;
+    }
+
+    .meditation-session-main {
+        flex-direction: column;
+    }
+}
+
+/* Celulares */
 
 @media (max-width: 600px) {
     .meditation-session-page {

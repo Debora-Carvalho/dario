@@ -165,11 +165,8 @@ export default function HomePage() {
                     </button>
                 </aside>
 
-                {/* COLUNA CENTRAL: MASCOTE */}
                 <section className="home-mascot-column" aria-label="Mascote DARIO">
                     <Mascot />
-
-                    <p className="mascot-message">Cada pequeno cuidado faz diferença!</p>
                 </section>
 
                 {/* COLUNA DIREITA */}
