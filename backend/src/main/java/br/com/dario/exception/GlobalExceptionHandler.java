@@ -34,6 +34,12 @@ public class GlobalExceptionHandler {
     return criarResposta(HttpStatus.BAD_REQUEST, mensagem);
   }
 
+  @ExceptionHandler(IllegalArgumentException.class)
+  public ResponseEntity<Map<String, Object>> tratarArgumentoInvalido(
+      IllegalArgumentException exception) {
+    return criarResposta(HttpStatus.BAD_REQUEST, exception.getMessage());
+  }
+
   private ResponseEntity<Map<String, Object>> criarResposta(HttpStatus status, String mensagem) {
     Map<String, Object> resposta =
         Map.of(
