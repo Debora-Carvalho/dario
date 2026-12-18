@@ -14,6 +14,8 @@ public interface UsuarioMissaoRepository extends JpaRepository<UsuarioMissao, In
   Optional<UsuarioMissao> findByUsuarioIdAndMissaoIdAndDataAtribuicao(
       UUID usuarioId, Integer missaoId, LocalDate dataAtribuicao);
 
+  Optional<UsuarioMissao> findByIdAndUsuarioId(Integer id, UUID usuarioId);
+
   boolean existsByUsuarioIdAndDataAtribuicaoAndMissaoId(
       UUID usuarioId, LocalDate dataAtribuicao, Integer missaoId);
 

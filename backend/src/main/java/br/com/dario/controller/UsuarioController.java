@@ -33,7 +33,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/usuarios")
 @Tag(
     name = "Usuários",
-    description = "Operações de cadastro, consulta, atualização e exclusão de usuários do DARIO.")
+    description = "Operações de cadastro, consulta, atualização e exclusão de usuários.")
 public class UsuarioController {
 
   private final UsuarioService usuarioService;
@@ -48,7 +48,7 @@ public class UsuarioController {
       summary = "Cadastrar usuário",
       description =
           """
-          Cadastra um novo usuário na plataforma DARIO.
+          Cadastra um novo usuário na plataforma.
           O e-mail deve ser único e a senha será armazenada utilizando hash BCrypt.
           Novos usuários são cadastrados como usuários comuns, sem privilégios administrativos.
           """)
