@@ -18,6 +18,7 @@ import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -113,6 +114,7 @@ public class UsuarioController {
   }
 
   @GetMapping
+  @PreAuthorize("hasRole('ADMIN')")
   @Operation(
       summary = "Listar usuários",
       description = "Retorna a lista de todos os usuários cadastrados na plataforma.")
@@ -150,6 +152,7 @@ public class UsuarioController {
   }
 
   @GetMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(
       summary = "Buscar usuário por ID",
       description = "Localiza um usuário pelo seu identificador UUID.")
@@ -174,6 +177,7 @@ public class UsuarioController {
   }
 
   @PutMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(
       summary = "Atualizar usuário",
       description =
@@ -229,6 +233,7 @@ public class UsuarioController {
   }
 
   @PatchMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(
       summary = "Atualizar parcialmente usuário",
       description =
@@ -324,6 +329,7 @@ public class UsuarioController {
   }
 
   @DeleteMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @ResponseStatus(HttpStatus.NO_CONTENT)
   @Operation(
       summary = "Excluir usuário",

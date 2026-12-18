@@ -10,7 +10,7 @@ import br.com.dario.model.Usuario;
 import br.com.dario.repository.UsuarioRepository;
 import java.util.List;
 import java.util.UUID;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,11 +18,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class UsuarioService {
 
   private final UsuarioRepository usuarioRepository;
-  private final BCryptPasswordEncoder passwordEncoder;
+  private final PasswordEncoder passwordEncoder;
 
-  public UsuarioService(UsuarioRepository usuarioRepository) {
+  public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
     this.usuarioRepository = usuarioRepository;
-    this.passwordEncoder = new BCryptPasswordEncoder();
+    this.passwordEncoder = passwordEncoder;
   }
 
   @Transactional
@@ -85,7 +85,6 @@ public class UsuarioService {
 
   @Transactional
   public UsuarioResponse atualizarParcial(UUID id, AtualizarUsuarioParcialRequest request) {
-
     Usuario usuario = buscarUsuario(id);
 
     if (request.isNomeEnviado()) {
@@ -116,6 +115,14 @@ public class UsuarioService {
 
     if (request.isCidadeEnviada()) {
       usuario.setCidade(request.getCidade());
+    }
+
+    if (request.isLatitudeEnviada()) {
+      usuario.setLatitude(request.getLatitude());
+    }
+
+    if (request.isLongitudeEnviada()) {
+      usuario.setLongitude(request.getLongitude());
     }
 
     if (request.isGeneroEnviado()) {

@@ -15,6 +15,7 @@ import java.util.UUID;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -29,6 +30,7 @@ public class EventoController {
   }
 
   @PostMapping
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(summary = "Cadastrar evento")
   public ResponseEntity<EventoResponse> criar(
       @PathVariable UUID usuarioId, @Valid @RequestBody CriarEventoRequest request) {
@@ -39,6 +41,7 @@ public class EventoController {
   }
 
   @GetMapping
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(summary = "Listar eventos do usuário")
   public ResponseEntity<List<EventoResponse>> listarPorUsuario(@PathVariable UUID usuarioId) {
 
@@ -53,6 +56,7 @@ public class EventoController {
   }
 
   @GetMapping("/periodo")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(summary = "Listar eventos por período")
   public ResponseEntity<List<EventoResponse>> listarPorPeriodo(
       @PathVariable UUID usuarioId,
@@ -63,6 +67,7 @@ public class EventoController {
   }
 
   @GetMapping("/categoria/{categoria}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(summary = "Listar eventos por categoria")
   public ResponseEntity<List<EventoResponse>> listarPorCategoria(
       @PathVariable UUID usuarioId, @PathVariable CategoriaEvento categoria) {
@@ -71,6 +76,7 @@ public class EventoController {
   }
 
   @GetMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(summary = "Buscar evento por ID")
   public ResponseEntity<EventoResponse> buscarPorId(
       @PathVariable UUID usuarioId, @PathVariable Integer id) {
@@ -79,6 +85,7 @@ public class EventoController {
   }
 
   @PutMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(summary = "Atualizar evento")
   public ResponseEntity<EventoResponse> atualizar(
       @PathVariable UUID usuarioId,
@@ -89,6 +96,7 @@ public class EventoController {
   }
 
   @PatchMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(summary = "Atualizar parcialmente um evento")
   public ResponseEntity<EventoResponse> atualizarParcialmente(
       @PathVariable UUID usuarioId,
@@ -99,6 +107,7 @@ public class EventoController {
   }
 
   @DeleteMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(summary = "Excluir evento")
   public ResponseEntity<Void> excluir(@PathVariable UUID usuarioId, @PathVariable Integer id) {
 

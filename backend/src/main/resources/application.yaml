@@ -30,6 +30,9 @@ server:
   port: 8080
 
 dario:
+  jwt:
+    secret: ${JWT_SECRET}
+
   mapa:
     overpass:
       url: ${OVERPASS_URL:https://overpass.private.coffee/api/interpreter}

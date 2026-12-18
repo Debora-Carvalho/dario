@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -38,6 +39,7 @@ public class ExercicioController {
   }
 
   @PostMapping
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(
       summary = "Cadastrar exercício",
       description = "Cadastra um novo exercício associado ao usuário informado.")
@@ -55,6 +57,7 @@ public class ExercicioController {
   }
 
   @GetMapping
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(
       summary = "Listar exercícios disponíveis",
       description = "Retorna os exercícios públicos e os exercícios próprios do usuário.")
@@ -65,6 +68,7 @@ public class ExercicioController {
   }
 
   @GetMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p1, authentication)")
   @Operation(
       summary = "Buscar exercício por ID",
       description = "Retorna os detalhes de um exercício público ou pertencente ao usuário.")
@@ -79,6 +83,7 @@ public class ExercicioController {
   }
 
   @PutMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p1, authentication)")
   @Operation(
       summary = "Atualizar exercício",
       description = "Substitui os dados editáveis de um exercício pertencente ao usuário.")
@@ -96,6 +101,7 @@ public class ExercicioController {
   }
 
   @PatchMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p1, authentication)")
   @Operation(
       summary = "Atualizar exercício parcialmente",
       description = "Atualiza somente os campos informados na requisição.")
@@ -113,6 +119,7 @@ public class ExercicioController {
   }
 
   @DeleteMapping("/{id}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p1, authentication)")
   @Operation(
       summary = "Desativar exercício",
       description = "Realiza a exclusão lógica do exercício, preservando seu registro no banco.")

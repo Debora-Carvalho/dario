@@ -19,6 +19,7 @@ import java.util.UUID;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -41,6 +42,7 @@ public class UsuarioMeditacaoController {
   }
 
   @PostMapping
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(
       summary = "Registrar meditação realizada",
       description =
@@ -58,14 +60,14 @@ public class UsuarioMeditacaoController {
                     @ExampleObject(
                         value =
                             """
-                                {
-                                  "id": 1,
-                                  "meditacaoId": 2,
-                                  "titulo": "Comece bem o dia",
-                                  "duracaoMinutos": 5,
-                                  "dataRealizacao": "2026-12-18"
-                                }
-                                """))),
+                            {
+                              "id": 1,
+                              "meditacaoId": 2,
+                              "titulo": "Comece bem o dia",
+                              "duracaoMinutos": 5,
+                              "dataRealizacao": "2026-12-18"
+                            }
+                            """))),
     @ApiResponse(
         responseCode = "400",
         description = "ID da meditação inválido ou meditação inativa."),
@@ -88,10 +90,10 @@ public class UsuarioMeditacaoController {
                           @ExampleObject(
                               value =
                                   """
-                                    {
-                                      "meditacaoId": 2
-                                    }
-                                    """)))
+                                  {
+                                    "meditacaoId": 2
+                                  }
+                                  """)))
           @Valid
           @RequestBody
           RegistrarMeditacaoRequest request) {
@@ -103,6 +105,7 @@ public class UsuarioMeditacaoController {
   }
 
   @GetMapping
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(
       summary = "Consultar histórico de meditações",
       description = "Retorna todas as meditações realizadas pelo usuário.")
@@ -130,6 +133,7 @@ public class UsuarioMeditacaoController {
   }
 
   @GetMapping("/data/{data}")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(
       summary = "Consultar meditações por data",
       description = "Retorna todas as realizações do usuário em uma data específica.")
@@ -165,6 +169,7 @@ public class UsuarioMeditacaoController {
   }
 
   @GetMapping("/periodo")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(
       summary = "Consultar meditações por período",
       description =
@@ -208,6 +213,7 @@ public class UsuarioMeditacaoController {
   }
 
   @GetMapping("/total")
+  @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(
       summary = "Contar meditações realizadas",
       description = "Retorna a quantidade total de sessões concluídas pelo usuário.")
