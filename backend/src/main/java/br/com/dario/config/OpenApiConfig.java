@@ -1,0 +1,23 @@
+package br.com.dario.config;
+
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Contact;
+import io.swagger.v3.oas.models.info.Info;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class OpenApiConfig {
+
+  @Bean
+  public OpenAPI darioOpenAPI() {
+    return new OpenAPI()
+        .info(
+            new Info()
+                .title("DARIO API")
+                .description(
+                    "API da plataforma DARIO - Gamificação para incentivo a hábitos saudáveis.")
+                .version("1.0.0")
+                .contact(new Contact().name("Débora Carvalho")));
+  }
+}
