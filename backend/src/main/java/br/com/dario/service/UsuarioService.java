@@ -41,6 +41,8 @@ public class UsuarioService {
     usuario.setCep(request.cep());
     usuario.setEstado(request.estado());
     usuario.setCidade(request.cidade());
+    usuario.setLatitude(request.latitude());
+    usuario.setLongitude(request.longitude());
     usuario.setGenero(request.genero());
     usuario.setAvatarId(request.avatarId());
 
@@ -73,6 +75,8 @@ public class UsuarioService {
     usuario.setCep(request.cep());
     usuario.setEstado(request.estado());
     usuario.setCidade(request.cidade());
+    usuario.setLatitude(request.latitude());
+    usuario.setLongitude(request.longitude());
     usuario.setGenero(request.genero());
     usuario.setAvatarId(request.avatarId());
 
@@ -146,6 +150,8 @@ public class UsuarioService {
         usuario.getCep(),
         usuario.getEstado(),
         usuario.getCidade(),
+        usuario.getLatitude(),
+        usuario.getLongitude(),
         usuario.getGenero(),
         usuario.getAvatarId(),
         usuario.isAdmin(),

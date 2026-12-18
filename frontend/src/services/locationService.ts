@@ -1,14 +1,17 @@
-const VIACEP_URL = 'https://viacep.com.br/ws';
+const BRASIL_API_URL = 'https://brasilapi.com.br/api/cep/v2';
+
+// const VIACEP_URL = 'https://viacep.com.br/ws';
 const IBGE_URL = 'https://servicodados.ibge.gov.br/api/v1/localidades';
 
-export interface ViaCepResponse {
+export interface CepResponse {
     cep: string;
     logradouro: string;
     bairro: string;
     localidade: string;
     uf: string;
-    ibge: string;
-    erro?: boolean;
+    ibge?: string;
+    latitude?: number;
+    longitude?: number;
 }
 
 export interface State {
@@ -22,26 +25,36 @@ export interface Municipality {
     nome: string;
 }
 
-export async function getAddressByCep(cep: string): Promise<ViaCepResponse> {
+export async function getAddressByCep(cep: string): Promise<CepResponse> {
     const cleanCep = cep.replace(/\D/g, '');
 
     if (cleanCep.length !== 8) {
         throw new Error('O CEP deve conter 8 números.');
     }
 
-    const response = await fetch(`${VIACEP_URL}/${cleanCep}/json/`);
+    const response = await fetch(`${BRASIL_API_URL}/${cleanCep}`);
+
+    if (response.status === 404) {
+        throw new Error('CEP não encontrado.');
+    }
 
     if (!response.ok) {
         throw new Error('Não foi possível consultar o CEP.');
     }
 
-    const data: ViaCepResponse = await response.json();
+    const data = await response.json();
 
-    if (data.erro) {
-        throw new Error('CEP não encontrado.');
-    }
+    const coordinates = data.location?.coordinates;
 
-    return data;
+    return {
+        cep: data.cep,
+        logradouro: data.street ?? '',
+        bairro: data.neighborhood ?? '',
+        localidade: data.city,
+        uf: data.state,
+        latitude: coordinates?.latitude ? Number(coordinates.latitude) : undefined,
+        longitude: coordinates?.longitude ? Number(coordinates.longitude) : undefined,
+    };
 }
 
 export async function getStates(): Promise<State[]> {

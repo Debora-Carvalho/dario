@@ -11,6 +11,8 @@ public record UsuarioResponse(
     String cep,
     String estado,
     String cidade,
+    Double latitude,
+    Double longitude,
     String genero,
     String avatarId,
     boolean isAdmin,

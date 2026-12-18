@@ -20,5 +20,16 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
+  cache:
+    type: caffeine
+    cache-names: locais-mapa
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=30m
+
 server:
   port: 8080
+
+dario:
+  mapa:
+    overpass:
+      url: ${OVERPASS_URL:https://overpass.private.coffee/api/interpreter}

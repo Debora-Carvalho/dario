@@ -512,7 +512,7 @@ export default function RegisterPage() {
 
                         <p className="register-terms">
                             Ao continuar, você declara que leu nossa{' '}
-                            <a href="/privacidade">Política de Privacidade</a>.
+                            <a href="/politica-privacidade">Política de Privacidade</a>.
                         </p>
                     </div>
                 </section>

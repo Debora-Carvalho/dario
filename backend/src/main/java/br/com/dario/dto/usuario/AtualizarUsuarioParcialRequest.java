@@ -67,6 +67,22 @@ public class AtualizarUsuarioParcialRequest {
 
   private boolean avatarIdEnviado;
 
+  @Schema(
+      description = "Latitude aproximada do endereço. Envie null para remover o valor.",
+      example = "-23.5505",
+      nullable = true)
+  private Double latitude;
+
+  private boolean latitudeEnviada;
+
+  @Schema(
+      description = "Longitude aproximada do endereço. Envie null para remover o valor.",
+      example = "-46.6333",
+      nullable = true)
+  private Double longitude;
+
+  private boolean longitudeEnviada;
+
   @JsonProperty("nome")
   public void setNome(String nome) {
     this.nome = nome;
@@ -113,6 +129,18 @@ public class AtualizarUsuarioParcialRequest {
   public void setAvatarId(String avatarId) {
     this.avatarId = avatarId;
     this.avatarIdEnviado = true;
+  }
+
+  @JsonProperty("latitude")
+  public void setLatitude(Double latitude) {
+    this.latitude = latitude;
+    this.latitudeEnviada = true;
+  }
+
+  @JsonProperty("longitude")
+  public void setLongitude(Double longitude) {
+    this.longitude = longitude;
+    this.longitudeEnviada = true;
   }
 
   public String getNome() {
@@ -179,6 +207,22 @@ public class AtualizarUsuarioParcialRequest {
     return avatarIdEnviado;
   }
 
+  public Double getLatitude() {
+    return latitude;
+  }
+
+  public boolean isLatitudeEnviada() {
+    return latitudeEnviada;
+  }
+
+  public Double getLongitude() {
+    return longitude;
+  }
+
+  public boolean isLongitudeEnviada() {
+    return longitudeEnviada;
+  }
+
   @AssertTrue(message = "O nome deve ser informado e não pode estar vazio.")
   public boolean isNomeValido() {
     return !nomeEnviado || (nome != null && !nome.isBlank() && nome.length() <= 120);
@@ -223,5 +267,15 @@ public class AtualizarUsuarioParcialRequest {
   @AssertTrue(message = "O identificador do avatar deve possuir no máximo 50 caracteres.")
   public boolean isAvatarIdValido() {
     return avatarId == null || avatarId.length() <= 50;
+  }
+
+  @AssertTrue(message = "A latitude deve estar entre -90 e 90.")
+  public boolean isLatitudeValida() {
+    return latitude == null || (latitude >= -90 && latitude <= 90);
+  }
+
+  @AssertTrue(message = "A longitude deve estar entre -180 e 180.")
+  public boolean isLongitudeValida() {
+    return longitude == null || (longitude >= -180 && longitude <= 180);
   }
 }

@@ -1,5 +1,6 @@
 package br.com.dario.exception;
 
+import jakarta.validation.ConstraintViolationException;
 import java.time.LocalDateTime;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
@@ -49,5 +50,12 @@ public class GlobalExceptionHandler {
             "dataHora", LocalDateTime.now());
 
     return ResponseEntity.status(status).body(resposta);
+  }
+
+  @ExceptionHandler(ConstraintViolationException.class)
+  public ResponseEntity<Map<String, Object>> tratarViolacaoDeRestricao(
+      ConstraintViolationException exception) {
+
+    return criarResposta(HttpStatus.BAD_REQUEST, "Parâmetros inválidos: " + exception.getMessage());
   }
 }

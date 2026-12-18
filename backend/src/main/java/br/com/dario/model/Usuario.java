@@ -37,6 +37,12 @@ public class Usuario {
   @Column(length = 120)
   private String cidade;
 
+  @Column(name = "latitude")
+  private Double latitude;
+
+  @Column(name = "longitude")
+  private Double longitude;
+
   @Column(length = 30)
   private String genero;
 

@@ -6,19 +6,19 @@ import {
     getMunicipalities,
     type State,
     type Municipality,
-    type ViaCepResponse,
+    type CepResponse,
 } from '../services/locationService';
 
 interface UseLocationReturn {
     states: State[];
     municipalities: Municipality[];
-    address: ViaCepResponse | null;
+    address: CepResponse | null;
     loadingStates: boolean;
     loadingMunicipalities: boolean;
     loadingCep: boolean;
     error: string;
     loadMunicipalities: (uf: string) => Promise<void>;
-    searchCep: (cep: string) => Promise<ViaCepResponse | null>;
+    searchCep: (cep: string) => Promise<CepResponse | null>;
     clearAddress: () => void;
     clearError: () => void;
 }
@@ -26,7 +26,7 @@ interface UseLocationReturn {
 export default function useLocation(): UseLocationReturn {
     const [states, setStates] = useState<State[]>([]);
     const [municipalities, setMunicipalities] = useState<Municipality[]>([]);
-    const [address, setAddress] = useState<ViaCepResponse | null>(null);
+    const [address, setAddress] = useState<CepResponse | null>(null);
 
     const [loadingStates, setLoadingStates] = useState(false);
     const [loadingMunicipalities, setLoadingMunicipalities] = useState(false);
