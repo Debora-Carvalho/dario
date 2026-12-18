@@ -1,8 +1,12 @@
 # Regras de Negócio - Projeto DARIO
 
-## RN01 — Identificação dos registros
+## Regra RN01 — Identificação dos registros
 
-Todas as tabelas do banco de dados deverão utilizar identificadores numéricos do tipo `INT`, gerados automaticamente pelo banco de dados. As chaves estrangeiras deverão utilizar o mesmo tipo de dado da chave primária referenciada.
+- A tabela usuario utilizará UUID como chave primária.
+- Todas as demais tabelas utilizarão INT como chave primária, com geração automática.
+- Chaves estrangeiras deverão utilizar o mesmo tipo da chave primária referenciada.
+- Portanto, tabelas que possuírem relacionamento com usuario utilizarão UUID no campo usuario_id.
+- Relacionamentos com outras entidades utilizarão INT.
 
 ## RN02 — Cadastro de usuários
 
