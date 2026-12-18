@@ -1,4 +1,3 @@
-import type { FormEvent } from 'react';
 import {
     FiArrowRight,
     FiCalendar,
@@ -11,18 +10,11 @@ import {
     FiMapPin,
     FiPlus,
     FiTrash2,
-    FiX,
 } from 'react-icons/fi';
 
-import { categories, formatDate, formatMonth, parseDate, weekdays } from '../data/eventsData';
+import { formatDate, formatMonth, parseDate, weekdays } from '../data/eventsData';
 
-import type {
-    EventCategory,
-    EventFilter,
-    EventFormData,
-    HealthCampaign,
-    UserEvent,
-} from '../types/events.types';
+import type { EventFilter, HealthCampaign, UserEvent } from '../types/events.types';
 
 interface CampaignIndicatorProps {
     color: string;
@@ -389,190 +381,5 @@ export function UpcomingEvents({ events, onEdit }: UpcomingEventsProps) {
                 </div>
             )}
         </section>
-    );
-}
-
-interface EventModalProps {
-    isOpen: boolean;
-    editingEventId: string | null;
-    formData: EventFormData;
-    onChange: (data: EventFormData) => void;
-    onClose: () => void;
-    onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-}
-
-export function EventModal({
-    isOpen,
-    editingEventId,
-    formData,
-    onChange,
-    onClose,
-    onSubmit,
-}: EventModalProps) {
-    if (!isOpen) {
-        return null;
-    }
-
-    function updateField<K extends keyof EventFormData>(field: K, value: EventFormData[K]) {
-        onChange({
-            ...formData,
-            [field]: value,
-        });
-    }
-
-    return (
-        <div
-            className="event-modal-overlay"
-            onMouseDown={(event) => {
-                if (event.target === event.currentTarget) {
-                    onClose();
-                }
-            }}
-        >
-            <section
-                className="event-modal"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="event-modal-title"
-            >
-                <div className="event-modal-header">
-                    <div>
-                        <span className="events-eyebrow">SUA AGENDA</span>
-
-                        <h2 id="event-modal-title">
-                            {editingEventId ? 'Editar evento' : 'Novo evento'}
-                        </h2>
-                    </div>
-
-                    <button type="button" aria-label="Fechar" onClick={onClose}>
-                        <FiX />
-                    </button>
-                </div>
-
-                <form onSubmit={onSubmit}>
-                    <label htmlFor="event-title">Nome do evento</label>
-
-                    <input
-                        id="event-title"
-                        type="text"
-                        placeholder="Ex.: Consulta com cardiologista"
-                        value={formData.title}
-                        onChange={(event) => updateField('title', event.target.value)}
-                        required
-                    />
-
-                    <label htmlFor="event-description">Descrição</label>
-
-                    <textarea
-                        id="event-description"
-                        placeholder="Adicione detalhes sobre seu compromisso..."
-                        value={formData.description}
-                        onChange={(event) => updateField('description', event.target.value)}
-                        rows={3}
-                    />
-
-                    <label htmlFor="event-category">Categoria</label>
-
-                    <select
-                        id="event-category"
-                        value={formData.category}
-                        onChange={(event) =>
-                            updateField('category', event.target.value as EventCategory)
-                        }
-                    >
-                        {categories.map((category) => (
-                            <option value={category} key={category}>
-                                {category}
-                            </option>
-                        ))}
-                    </select>
-
-                    <div className="event-form-row">
-                        <div>
-                            <label htmlFor="event-date">Data</label>
-
-                            <input
-                                id="event-date"
-                                type="date"
-                                value={formData.date}
-                                onChange={(event) => updateField('date', event.target.value)}
-                                required
-                            />
-                        </div>
-
-                        <div>
-                            <label htmlFor="event-time">Horário</label>
-
-                            <input
-                                id="event-time"
-                                type="time"
-                                value={formData.time}
-                                onChange={(event) => updateField('time', event.target.value)}
-                            />
-                        </div>
-                    </div>
-
-                    <label htmlFor="event-location">Local</label>
-
-                    <input
-                        id="event-location"
-                        type="text"
-                        placeholder="Ex.: UBS do meu bairro"
-                        value={formData.location}
-                        onChange={(event) => updateField('location', event.target.value)}
-                    />
-
-                    <fieldset className="event-visibility-field">
-                        <legend>Visibilidade do evento</legend>
-
-                        <div className="event-visibility-options">
-                            <label>
-                                <input
-                                    type="radio"
-                                    name="visibility"
-                                    value="PRIVATE"
-                                    checked={formData.visibility === 'PRIVATE'}
-                                    onChange={() => updateField('visibility', 'PRIVATE')}
-                                />
-
-                                <FiLock />
-
-                                <span>
-                                    <strong>Privado</strong>
-                                    <small>Visível somente para você.</small>
-                                </span>
-                            </label>
-
-                            <label>
-                                <input
-                                    type="radio"
-                                    name="visibility"
-                                    value="PUBLIC"
-                                    checked={formData.visibility === 'PUBLIC'}
-                                    onChange={() => updateField('visibility', 'PUBLIC')}
-                                />
-
-                                <FiGlobe />
-
-                                <span>
-                                    <strong>Público</strong>
-                                    <small>Identificado como evento público.</small>
-                                </span>
-                            </label>
-                        </div>
-                    </fieldset>
-
-                    <div className="event-modal-actions">
-                        <button type="button" className="event-cancel-button" onClick={onClose}>
-                            Cancelar
-                        </button>
-
-                        <button type="submit" className="event-save-button">
-                            {editingEventId ? 'Salvar alterações' : 'Criar evento'}
-                        </button>
-                    </div>
-                </form>
-            </section>
-        </div>
     );
 }

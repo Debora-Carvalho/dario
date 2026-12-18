@@ -1,15 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { FiPlus } from 'react-icons/fi';
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 
 import {
     CampaignsSection,
-    EventModal,
     EventsCalendar,
     EventsFilters,
     SelectedDayPanel,
     UpcomingEvents,
 } from '../../components/EventsPageSections';
+
+import EventFormModal from '../../components/EventFormModal/EventFormModal';
 
 import {
     campaigns,
@@ -22,7 +24,6 @@ import {
 import type { EventFilter, EventFormData, UserEvent } from '../../types/events.types';
 
 import './EventsPage.css';
-import { FiPlus } from 'react-icons/fi';
 
 export default function EventsPage() {
     useDocumentTitle('Eventos');
@@ -128,7 +129,7 @@ export default function EventsPage() {
         setEditingEventId(null);
     }
 
-    function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
         if (!formData.title.trim() || !formData.date) {
@@ -227,7 +228,7 @@ export default function EventsPage() {
 
             <UpcomingEvents events={upcomingEvents} onEdit={openEditModal} />
 
-            <EventModal
+            <EventFormModal
                 isOpen={isModalOpen}
                 editingEventId={editingEventId}
                 formData={formData}

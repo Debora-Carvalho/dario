@@ -1,5 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { FiX } from 'react-icons/fi';
+import { FiX, FiGlobe, FiLock } from 'react-icons/fi';
+
+import Button from '../../../../components/ui/Button/Button';
+import Input from '../../../../components/ui/Input/Input';
 
 import type {
     Exercise,
@@ -17,6 +20,18 @@ interface ExerciseFormModalProps {
     onSave: (exercise: Exercise) => void;
 }
 
+interface ExerciseFormData {
+    title: string;
+    description: string;
+    category: ExerciseCategory;
+    duration: string;
+    difficulty: ExerciseDifficulty;
+    materials: string;
+    selectedRegions: BodyRegion[];
+    videoUrl: string;
+    visibility: ExerciseVisibility;
+}
+
 const categories: ExerciseCategory[] = ['Alongamento', 'Fortalecimento', 'Cardio', 'Mobilidade'];
 
 const difficulties: ExerciseDifficulty[] = ['Iniciante', 'Intermediário', 'Avançado'];
@@ -32,40 +47,26 @@ const bodyRegions: BodyRegion[] = [
     'Corpo inteiro',
 ];
 
-export default function ExerciseFormModal({ exercise, onClose, onSave }: ExerciseFormModalProps) {
-    const [title, setTitle] = useState('');
-    const [description, setDescription] = useState('');
-    const [category, setCategory] = useState<ExerciseCategory>('Alongamento');
-    const [duration, setDuration] = useState('10');
-    const [difficulty, setDifficulty] = useState<ExerciseDifficulty>('Iniciante');
-    const [materials, setMaterials] = useState('');
-    const [selectedRegions, setSelectedRegions] = useState<BodyRegion[]>([]);
-    const [videoUrl, setVideoUrl] = useState('');
-    const [visibility, setVisibility] = useState<ExerciseVisibility>('PUBLIC');
+function getInitialFormData(exercise: Exercise | null): ExerciseFormData {
+    return {
+        title: exercise?.title ?? '',
+        description: exercise?.description ?? '',
+        category: exercise?.category ?? 'Alongamento',
+        duration: String(exercise?.duration ?? 10),
+        difficulty: exercise?.difficulty ?? 'Iniciante',
+        materials: exercise?.materials.join(', ') ?? '',
+        selectedRegions: exercise?.bodyRegions ?? [],
+        videoUrl: exercise?.videoUrl ?? '',
+        visibility: exercise?.visibility ?? 'PUBLIC',
+    };
+}
 
-    useEffect(() => {
-        if (exercise) {
-            setTitle(exercise.title);
-            setDescription(exercise.description);
-            setCategory(exercise.category);
-            setDuration(String(exercise.duration));
-            setDifficulty(exercise.difficulty);
-            setMaterials(exercise.materials.join(', '));
-            setSelectedRegions(exercise.bodyRegions);
-            setVideoUrl(exercise.videoUrl);
-            setVisibility(exercise.visibility);
-        } else {
-            setTitle('');
-            setDescription('');
-            setCategory('Alongamento');
-            setDuration('10');
-            setDifficulty('Iniciante');
-            setMaterials('');
-            setSelectedRegions([]);
-            setVideoUrl('');
-            setVisibility('PUBLIC');
-        }
-    }, [exercise]);
+export default function ExerciseFormModal(props: ExerciseFormModalProps) {
+    return <ExerciseFormModalContent key={props.exercise?.id ?? 'new-exercise'} {...props} />;
+}
+
+function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormModalProps) {
+    const [formData, setFormData] = useState<ExerciseFormData>(() => getInitialFormData(exercise));
 
     useEffect(() => {
         function handleKeyDown(event: KeyboardEvent) {
@@ -81,12 +82,20 @@ export default function ExerciseFormModal({ exercise, onClose, onSave }: Exercis
         };
     }, [onClose]);
 
+    function updateField<K extends keyof ExerciseFormData>(field: K, value: ExerciseFormData[K]) {
+        setFormData((previous) => ({
+            ...previous,
+            [field]: value,
+        }));
+    }
+
     function toggleRegion(region: BodyRegion) {
-        setSelectedRegions((previous) =>
-            previous.includes(region)
-                ? previous.filter((item) => item !== region)
-                : [...previous, region]
-        );
+        setFormData((previous) => ({
+            ...previous,
+            selectedRegions: previous.selectedRegions.includes(region)
+                ? previous.selectedRegions.filter((item) => item !== region)
+                : [...previous.selectedRegions, region],
+        }));
     }
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -94,18 +103,18 @@ export default function ExerciseFormModal({ exercise, onClose, onSave }: Exercis
 
         const newExercise: Exercise = {
             id: exercise?.id ?? crypto.randomUUID(),
-            title: title.trim(),
-            description: description.trim(),
-            category,
-            duration: Number(duration),
-            difficulty,
-            materials: materials
+            title: formData.title.trim(),
+            description: formData.description.trim(),
+            category: formData.category,
+            duration: Number(formData.duration),
+            difficulty: formData.difficulty,
+            materials: formData.materials
                 .split(',')
                 .map((item) => item.trim())
                 .filter(Boolean),
-            bodyRegions: selectedRegions,
-            videoUrl: videoUrl.trim(),
-            visibility,
+            bodyRegions: formData.selectedRegions,
+            videoUrl: formData.videoUrl.trim(),
+            visibility: formData.visibility,
             createdBy: exercise?.createdBy ?? 'current-user',
             createdAt: exercise?.createdAt ?? new Date().toISOString().slice(0, 10),
         };
@@ -132,39 +141,39 @@ export default function ExerciseFormModal({ exercise, onClose, onSave }: Exercis
                 <header className="exercise-form-header">
                     <div>
                         <span>{exercise ? 'SEU EXERCÍCIO' : 'NOVO EXERCÍCIO'}</span>
+
                         <h2 id="exercise-form-title">
                             {exercise ? 'Editar exercício' : 'Adicionar exercício'}
                         </h2>
                     </div>
 
-                    <button
-                        type="button"
+                    <Button
+                        variant="ghost"
                         className="exercise-form-close"
                         onClick={onClose}
+                        icon={<FiX aria-hidden="true" />}
                         aria-label="Fechar formulário"
                     >
-                        <FiX aria-hidden="true" />
-                    </button>
+                        Fechar
+                    </Button>
                 </header>
 
                 <form onSubmit={handleSubmit} className="exercise-form">
-                    <label>
-                        Nome do exercício
-                        <input
-                            type="text"
-                            value={title}
-                            onChange={(event) => setTitle(event.target.value)}
-                            placeholder="Ex.: Alongamento de pernas"
-                            maxLength={100}
-                            required
-                        />
-                    </label>
+                    <Input
+                        label="Nome do exercício"
+                        type="text"
+                        value={formData.title}
+                        onChange={(event) => updateField('title', event.target.value)}
+                        placeholder="Ex.: Alongamento de pernas"
+                        maxLength={100}
+                        required
+                    />
 
-                    <label>
+                    <label className="exercise-form-textarea">
                         Descrição
                         <textarea
-                            value={description}
-                            onChange={(event) => setDescription(event.target.value)}
+                            value={formData.description}
+                            onChange={(event) => updateField('description', event.target.value)}
                             placeholder="Descreva como realizar o exercício."
                             rows={3}
                             maxLength={500}
@@ -176,9 +185,9 @@ export default function ExerciseFormModal({ exercise, onClose, onSave }: Exercis
                         <label>
                             Categoria
                             <select
-                                value={category}
+                                value={formData.category}
                                 onChange={(event) =>
-                                    setCategory(event.target.value as ExerciseCategory)
+                                    updateField('category', event.target.value as ExerciseCategory)
                                 }
                             >
                                 {categories.map((item) => (
@@ -189,24 +198,25 @@ export default function ExerciseFormModal({ exercise, onClose, onSave }: Exercis
                             </select>
                         </label>
 
-                        <label>
-                            Duração média (minutos)
-                            <input
-                                type="number"
-                                min="1"
-                                max="240"
-                                value={duration}
-                                onChange={(event) => setDuration(event.target.value)}
-                                required
-                            />
-                        </label>
+                        <Input
+                            label="Duração média (minutos)"
+                            type="number"
+                            min="1"
+                            max="240"
+                            value={formData.duration}
+                            onChange={(event) => updateField('duration', event.target.value)}
+                            required
+                        />
 
                         <label>
                             Dificuldade
                             <select
-                                value={difficulty}
+                                value={formData.difficulty}
                                 onChange={(event) =>
-                                    setDifficulty(event.target.value as ExerciseDifficulty)
+                                    updateField(
+                                        'difficulty',
+                                        event.target.value as ExerciseDifficulty
+                                    )
                                 }
                             >
                                 {difficulties.map((item) => (
@@ -218,18 +228,17 @@ export default function ExerciseFormModal({ exercise, onClose, onSave }: Exercis
                         </label>
                     </div>
 
-                    <label>
-                        Materiais necessários
-                        <input
-                            type="text"
-                            value={materials}
-                            onChange={(event) => setMaterials(event.target.value)}
-                            placeholder="Ex.: Colchonete, cadeira"
-                        />
-                        <span className="exercise-form-hint">
-                            Separe os materiais por vírgula. Deixe vazio se não precisar de nenhum.
-                        </span>
-                    </label>
+                    <Input
+                        label="Materiais necessários"
+                        type="text"
+                        value={formData.materials}
+                        onChange={(event) => updateField('materials', event.target.value)}
+                        placeholder="Ex.: Colchonete, cadeira"
+                    />
+
+                    <span className="exercise-form-hint">
+                        Separe os materiais por vírgula. Deixe vazio se não precisar de nenhum.
+                    </span>
 
                     <fieldset className="exercise-form-regions">
                         <legend>Partes do corpo trabalhadas</legend>
@@ -239,7 +248,7 @@ export default function ExerciseFormModal({ exercise, onClose, onSave }: Exercis
                                 <label key={region}>
                                     <input
                                         type="checkbox"
-                                        checked={selectedRegions.includes(region)}
+                                        checked={formData.selectedRegions.includes(region)}
                                         onChange={() => toggleRegion(region)}
                                     />
                                     {region}
@@ -247,66 +256,93 @@ export default function ExerciseFormModal({ exercise, onClose, onSave }: Exercis
                             ))}
                         </div>
 
-                        {selectedRegions.length === 0 && (
+                        {formData.selectedRegions.length === 0 && (
                             <span className="exercise-form-hint">
                                 Selecione pelo menos uma região.
                             </span>
                         )}
                     </fieldset>
 
-                    <label>
-                        Link de demonstração no YouTube
-                        <input
-                            type="url"
-                            value={videoUrl}
-                            onChange={(event) => setVideoUrl(event.target.value)}
-                            placeholder="https://www.youtube.com/watch?v=..."
-                        />
-                        <span className="exercise-form-hint">
-                            Campo opcional. Utilize um link de vídeo do YouTube.
-                        </span>
-                    </label>
+                    <Input
+                        label="Link de demonstração no YouTube"
+                        type="url"
+                        value={formData.videoUrl}
+                        onChange={(event) => updateField('videoUrl', event.target.value)}
+                        placeholder="https://www.youtube.com/watch?v=..."
+                    />
+
+                    <span className="exercise-form-hint">
+                        Campo opcional. Utilize um link de vídeo do YouTube.
+                    </span>
 
                     <fieldset className="exercise-form-visibility">
                         <legend>Visibilidade do exercício</legend>
 
-                        <label>
-                            <input
-                                type="radio"
-                                name="exercise-visibility"
-                                value="PUBLIC"
-                                checked={visibility === 'PUBLIC'}
-                                onChange={() => setVisibility('PUBLIC')}
-                            />
-                            Público
-                            <span>Outros usuários poderão encontrar este exercício.</span>
-                        </label>
+                        <div className="exercise-form-visibility-options">
+                            <label
+                                className={
+                                    formData.visibility === 'PUBLIC'
+                                        ? 'exercise-visibility-option selected'
+                                        : 'exercise-visibility-option'
+                                }
+                            >
+                                <input
+                                    type="radio"
+                                    name="exercise-visibility"
+                                    value="PUBLIC"
+                                    checked={formData.visibility === 'PUBLIC'}
+                                    onChange={() => updateField('visibility', 'PUBLIC')}
+                                />
 
-                        <label>
-                            <input
-                                type="radio"
-                                name="exercise-visibility"
-                                value="PRIVATE"
-                                checked={visibility === 'PRIVATE'}
-                                onChange={() => setVisibility('PRIVATE')}
-                            />
-                            Privado
-                            <span>Somente você poderá visualizar este exercício.</span>
-                        </label>
+                                <FiGlobe aria-hidden="true" />
+
+                                <strong>Público</strong>
+
+                                <span>Outros usuários poderão encontrar este exercício.</span>
+                            </label>
+
+                            <label
+                                className={
+                                    formData.visibility === 'PRIVATE'
+                                        ? 'exercise-visibility-option selected'
+                                        : 'exercise-visibility-option'
+                                }
+                            >
+                                <input
+                                    type="radio"
+                                    name="exercise-visibility"
+                                    value="PRIVATE"
+                                    checked={formData.visibility === 'PRIVATE'}
+                                    onChange={() => updateField('visibility', 'PRIVATE')}
+                                />
+
+                                <FiLock aria-hidden="true" />
+
+                                <strong>Privado</strong>
+
+                                <span>Somente você poderá visualizar este exercício.</span>
+                            </label>
+                        </div>
                     </fieldset>
 
                     <div className="exercise-form-actions">
-                        <button type="button" className="exercise-form-cancel" onClick={onClose}>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            className="exercise-form-cancel"
+                            onClick={onClose}
+                        >
                             Cancelar
-                        </button>
+                        </Button>
 
-                        <button
+                        <Button
                             type="submit"
+                            variant="primary"
                             className="exercise-form-submit"
-                            disabled={selectedRegions.length === 0}
+                            disabled={formData.selectedRegions.length === 0}
                         >
                             {exercise ? 'Salvar alterações' : 'Adicionar exercício'}
-                        </button>
+                        </Button>
                     </div>
                 </form>
             </section>
