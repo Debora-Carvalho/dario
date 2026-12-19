@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS uq_sessao_educativa_xp;
