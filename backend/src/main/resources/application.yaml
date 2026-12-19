@@ -37,3 +37,6 @@ dario:
   mapa:
     overpass:
       url: ${OVERPASS_URL:https://overpass.private.coffee/api/interpreter}
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
