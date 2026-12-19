@@ -8,6 +8,7 @@ import static org.mockito.Mockito.*;
 import br.com.dario.dto.missao.AtualizarStatusMissaoRequest;
 import br.com.dario.dto.missao.UsuarioMissaoResponse;
 import br.com.dario.enums.CategoriaMissao;
+import br.com.dario.enums.OrigemXp;
 import br.com.dario.enums.StatusMissao;
 import br.com.dario.exception.RecursoNaoEncontradoException;
 import br.com.dario.model.Missao;
@@ -39,6 +40,8 @@ class UsuarioMissaoServiceTest {
 
   @Mock private UsuarioRepository usuarioRepository;
 
+  @Mock private MovimentacaoXpService movimentacaoXpService;
+
   @InjectMocks private UsuarioMissaoService usuarioMissaoService;
 
   private UUID usuarioId;
@@ -62,7 +65,6 @@ class UsuarioMissaoServiceTest {
   }
 
   private UsuarioMissao criarAtribuicao(Integer id, Missao missao, StatusMissao status) {
-
     UsuarioMissao atribuicao = new UsuarioMissao(usuario, missao);
 
     atribuicao.setId(id);
@@ -180,7 +182,7 @@ class UsuarioMissaoServiceTest {
   }
 
   @Test
-  void deveAtualizarStatusDaMissao() {
+  void deveAtualizarStatusDaMissaoEConcederXp() {
     Missao missao = criarMissao(1, CategoriaMissao.EXERCICIO);
 
     UsuarioMissao atribuicao = criarAtribuicao(1, missao, StatusMissao.PENDENTE);
@@ -199,6 +201,53 @@ class UsuarioMissaoServiceTest {
     assertEquals(1, response.id());
 
     verify(usuarioMissaoRepository).save(atribuicao);
+
+    verify(movimentacaoXpService).registrar(usuario, OrigemXp.MISSAO, 1, 50);
+  }
+
+  @Test
+  void naoDeveConcederXpQuandoMissaoForIgnorada() {
+    Missao missao = criarMissao(1, CategoriaMissao.EXERCICIO);
+
+    UsuarioMissao atribuicao = criarAtribuicao(1, missao, StatusMissao.PENDENTE);
+
+    AtualizarStatusMissaoRequest request = new AtualizarStatusMissaoRequest(StatusMissao.IGNORADA);
+
+    when(usuarioMissaoRepository.findByIdAndUsuarioId(1, usuarioId))
+        .thenReturn(Optional.of(atribuicao));
+
+    when(usuarioMissaoRepository.save(any(UsuarioMissao.class)))
+        .thenAnswer(invocation -> invocation.getArgument(0));
+
+    UsuarioMissaoResponse response = usuarioMissaoService.atualizarStatus(usuarioId, 1, request);
+
+    assertEquals(StatusMissao.IGNORADA, response.status());
+
+    verify(usuarioMissaoRepository).save(atribuicao);
+    verifyNoInteractions(movimentacaoXpService);
+  }
+
+  @Test
+  void naoDeveConcederXpQuandoMissaoForParcialmenteRealizada() {
+    Missao missao = criarMissao(1, CategoriaMissao.EXERCICIO);
+
+    UsuarioMissao atribuicao = criarAtribuicao(1, missao, StatusMissao.PENDENTE);
+
+    AtualizarStatusMissaoRequest request =
+        new AtualizarStatusMissaoRequest(StatusMissao.PARCIALMENTE_REALIZADA);
+
+    when(usuarioMissaoRepository.findByIdAndUsuarioId(1, usuarioId))
+        .thenReturn(Optional.of(atribuicao));
+
+    when(usuarioMissaoRepository.save(any(UsuarioMissao.class)))
+        .thenAnswer(invocation -> invocation.getArgument(0));
+
+    UsuarioMissaoResponse response = usuarioMissaoService.atualizarStatus(usuarioId, 1, request);
+
+    assertEquals(StatusMissao.PARCIALMENTE_REALIZADA, response.status());
+
+    verify(usuarioMissaoRepository).save(atribuicao);
+    verifyNoInteractions(movimentacaoXpService);
   }
 
   @Test
@@ -217,6 +266,7 @@ class UsuarioMissaoServiceTest {
         () -> usuarioMissaoService.atualizarStatus(usuarioId, 1, request));
 
     verify(usuarioMissaoRepository, never()).save(any(UsuarioMissao.class));
+    verifyNoInteractions(movimentacaoXpService);
   }
 
   @Test
@@ -230,5 +280,6 @@ class UsuarioMissaoServiceTest {
         () -> usuarioMissaoService.atualizarStatus(usuarioId, 1, request));
 
     verify(usuarioMissaoRepository, never()).save(any(UsuarioMissao.class));
+    verifyNoInteractions(movimentacaoXpService);
   }
 }

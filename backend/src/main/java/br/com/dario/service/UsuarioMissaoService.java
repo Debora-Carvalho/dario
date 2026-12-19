@@ -3,6 +3,7 @@ package br.com.dario.service;
 import br.com.dario.dto.missao.AtualizarStatusMissaoRequest;
 import br.com.dario.dto.missao.UsuarioMissaoResponse;
 import br.com.dario.enums.CategoriaMissao;
+import br.com.dario.enums.OrigemXp;
 import br.com.dario.enums.StatusMissao;
 import br.com.dario.exception.RecursoNaoEncontradoException;
 import br.com.dario.model.Missao;
@@ -16,6 +17,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,18 +28,21 @@ public class UsuarioMissaoService {
   private final UsuarioMissaoRepository usuarioMissaoRepository;
   private final MissaoRepository missaoRepository;
   private final UsuarioRepository usuarioRepository;
+  private final MovimentacaoXpService movimentacaoXpService;
 
   public UsuarioMissaoService(
       UsuarioMissaoRepository usuarioMissaoRepository,
       MissaoRepository missaoRepository,
-      UsuarioRepository usuarioRepository) {
+      UsuarioRepository usuarioRepository,
+      MovimentacaoXpService movimentacaoXpService) {
     this.usuarioMissaoRepository = usuarioMissaoRepository;
     this.missaoRepository = missaoRepository;
     this.usuarioRepository = usuarioRepository;
+    this.movimentacaoXpService = movimentacaoXpService;
   }
 
   @Transactional
-  public List<UsuarioMissaoResponse> buscarMissoesDoDia(java.util.UUID usuarioId) {
+  public List<UsuarioMissaoResponse> buscarMissoesDoDia(UUID usuarioId) {
     LocalDate hoje = LocalDate.now();
 
     Usuario usuario =
@@ -88,7 +93,8 @@ public class UsuarioMissaoService {
 
   @Transactional
   public UsuarioMissaoResponse atualizarStatus(
-      java.util.UUID usuarioId, Integer atribuicaoId, AtualizarStatusMissaoRequest request) {
+      UUID usuarioId, Integer atribuicaoId, AtualizarStatusMissaoRequest request) {
+
     UsuarioMissao usuarioMissao =
         usuarioMissaoRepository
             .findByIdAndUsuarioId(atribuicaoId, usuarioId)
@@ -102,6 +108,14 @@ public class UsuarioMissaoService {
     usuarioMissao.setStatus(request.status());
 
     UsuarioMissao atualizada = usuarioMissaoRepository.save(usuarioMissao);
+
+    if (request.status() == StatusMissao.CONCLUIDA) {
+      movimentacaoXpService.registrar(
+          atualizada.getUsuario(),
+          OrigemXp.MISSAO,
+          atualizada.getId(),
+          atualizada.getMissao().getXp());
+    }
 
     return UsuarioMissaoResponse.fromEntity(atualizada);
   }

@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -149,6 +150,74 @@ public class UsuarioController {
   })
   public List<UsuarioResponse> listarTodos() {
     return usuarioService.listarTodos();
+  }
+
+  @GetMapping("/me")
+  @Operation(
+      summary = "Consultar meu perfil",
+      description = "Retorna os dados do usuário autenticado, identificado pelo token JWT.")
+  @ApiResponses({
+    @ApiResponse(
+        responseCode = "200",
+        description = "Perfil retornado com sucesso.",
+        content = @Content(schema = @Schema(implementation = UsuarioResponse.class))),
+    @ApiResponse(responseCode = "401", description = "Usuário não autenticado."),
+    @ApiResponse(responseCode = "404", description = "Usuário não encontrado.")
+  })
+  public UsuarioResponse buscarMeuPerfil(Authentication authentication) {
+    UUID usuarioId = UUID.fromString(authentication.getName());
+    return usuarioService.buscarPorId(usuarioId);
+  }
+
+  @PutMapping("/me")
+  @Operation(
+      summary = "Atualizar meu perfil",
+      description =
+          """
+          Atualiza todos os campos editáveis do perfil do usuário autenticado.
+          Todos os campos obrigatórios devem ser enviados.
+          A senha e o nível de acesso administrativo não são alterados por esta operação.
+          """)
+  @ApiResponses({
+    @ApiResponse(
+        responseCode = "200",
+        description = "Perfil atualizado com sucesso.",
+        content = @Content(schema = @Schema(implementation = UsuarioResponse.class))),
+    @ApiResponse(responseCode = "400", description = "Dados enviados inválidos."),
+    @ApiResponse(responseCode = "401", description = "Usuário não autenticado."),
+    @ApiResponse(responseCode = "404", description = "Usuário não encontrado."),
+    @ApiResponse(responseCode = "409", description = "O e-mail informado já está cadastrado.")
+  })
+  public UsuarioResponse atualizarMeuPerfil(
+      @Valid @RequestBody AtualizarUsuarioRequest request, Authentication authentication) {
+    UUID usuarioId = UUID.fromString(authentication.getName());
+    return usuarioService.atualizar(usuarioId, request);
+  }
+
+  @PatchMapping("/me")
+  @Operation(
+      summary = "Atualizar parcialmente meu perfil",
+      description =
+          """
+          Atualiza somente os campos enviados no corpo da requisição.
+          Campos omitidos permanecem inalterados.
+          Campos opcionais enviados como null terão seus valores removidos.
+          A senha e o nível de acesso administrativo não são alterados por esta operação.
+          """)
+  @ApiResponses({
+    @ApiResponse(
+        responseCode = "200",
+        description = "Perfil atualizado parcialmente com sucesso.",
+        content = @Content(schema = @Schema(implementation = UsuarioResponse.class))),
+    @ApiResponse(responseCode = "400", description = "Dados enviados inválidos."),
+    @ApiResponse(responseCode = "401", description = "Usuário não autenticado."),
+    @ApiResponse(responseCode = "404", description = "Usuário não encontrado."),
+    @ApiResponse(responseCode = "409", description = "O e-mail informado já está cadastrado.")
+  })
+  public UsuarioResponse atualizarMeuPerfilParcial(
+      @Valid @RequestBody AtualizarUsuarioParcialRequest request, Authentication authentication) {
+    UUID usuarioId = UUID.fromString(authentication.getName());
+    return usuarioService.atualizarParcial(usuarioId, request);
   }
 
   @GetMapping("/{id}")
