@@ -32,5 +32,23 @@ build/
 ### VS Code ###
 .vscode/
 
+# Arquivos de ambiente e segredos
 .env
-.env.local
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Java / Maven
+target/
+*.class
+
+# Arquivos temporários
+*.tmp
+*.swp
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

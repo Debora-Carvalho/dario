@@ -27,7 +27,8 @@ spring:
       spec: maximumSize=500,expireAfterWrite=30m
 
 server:
-  port: 8080
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
 
 dario:
   jwt:
