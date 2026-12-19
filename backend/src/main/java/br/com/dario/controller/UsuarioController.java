@@ -13,6 +13,8 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -33,6 +35,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/usuarios")
+@SecurityRequirement(name = "bearerAuth")
 @Tag(
     name = "Usuários",
     description = "Operações de cadastro, consulta, atualização e exclusão de usuários.")
@@ -45,6 +48,7 @@ public class UsuarioController {
   }
 
   @PostMapping
+  @SecurityRequirements
   @ResponseStatus(HttpStatus.CREATED)
   @Operation(
       summary = "Cadastrar usuário",
