@@ -1,4 +1,3 @@
-
 package br.com.dario.config;
 
 import java.util.Arrays;
@@ -29,11 +28,9 @@ public class CorsConfig {
 
     configuration.setAllowedOrigins(origins);
 
-    configuration.setAllowedMethods(
-        List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+    configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
 
-    configuration.setAllowedHeaders(
-        List.of("Authorization", "Content-Type", "Accept"));
+    configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
 
     configuration.setAllowCredentials(false);
 

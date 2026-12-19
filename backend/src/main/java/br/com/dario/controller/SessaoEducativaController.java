@@ -1,4 +1,3 @@
-
 package br.com.dario.controller;
 
 import br.com.dario.dto.educacao.resposta.RegistrarRespostaEducativaRequest;
@@ -34,8 +33,7 @@ public class SessaoEducativaController {
           "Inicia uma sessão educativa para o usuário autenticado, a partir de um conteúdo "
               + "educativo disponível.")
   public ResponseEntity<SessaoEducativaResponse> iniciar(
-      @Valid @RequestBody IniciarSessaoEducativaRequest request,
-      Authentication authentication) {
+      @Valid @RequestBody IniciarSessaoEducativaRequest request, Authentication authentication) {
 
     SessaoEducativaResponse response = sessaoEducativaService.iniciar(request, authentication);
 
@@ -45,8 +43,7 @@ public class SessaoEducativaController {
   @GetMapping
   @Operation(
       summary = "Listar minhas sessões",
-      description =
-          "Retorna todas as sessões educativas pertencentes ao usuário autenticado.")
+      description = "Retorna todas as sessões educativas pertencentes ao usuário autenticado.")
   public ResponseEntity<List<SessaoEducativaResponse>> listarMinhasSessoes(
       Authentication authentication) {
 
@@ -56,11 +53,10 @@ public class SessaoEducativaController {
   @GetMapping("/{sessaoId}")
   @Operation(
       summary = "Consultar minha sessão",
-      description =
-          "Retorna os dados de uma sessão educativa específica do usuário autenticado.")
+      description = "Retorna os dados de uma sessão educativa específica do usuário autenticado.")
   public ResponseEntity<SessaoEducativaResponse> buscarMinhaSessao(
-      @Parameter(description = "Identificador da sessão educativa", example = "1")
-          @PathVariable Integer sessaoId,
+      @Parameter(description = "Identificador da sessão educativa", example = "1") @PathVariable
+          Integer sessaoId,
       Authentication authentication) {
 
     return ResponseEntity.ok(sessaoEducativaService.buscarMinhaSessao(sessaoId, authentication));
@@ -73,8 +69,8 @@ public class SessaoEducativaController {
           "Registra a alternativa selecionada pelo usuário em uma etapa da sessão educativa "
               + "e retorna o resultado da resposta.")
   public ResponseEntity<RespostaEducativaResponse> registrarResposta(
-      @Parameter(description = "Identificador da sessão educativa", example = "1")
-          @PathVariable Integer sessaoId,
+      @Parameter(description = "Identificador da sessão educativa", example = "1") @PathVariable
+          Integer sessaoId,
       @Valid @RequestBody RegistrarRespostaEducativaRequest request,
       Authentication authentication) {
 
@@ -89,8 +85,8 @@ public class SessaoEducativaController {
           "Avança para a próxima mensagem ou etapa da sessão educativa, conforme o fluxo "
               + "configurado para o conteúdo.")
   public ResponseEntity<SessaoEducativaResponse> avancarMensagem(
-      @Parameter(description = "Identificador da sessão educativa", example = "1")
-          @PathVariable Integer sessaoId,
+      @Parameter(description = "Identificador da sessão educativa", example = "1") @PathVariable
+          Integer sessaoId,
       Authentication authentication) {
 
     return ResponseEntity.ok(sessaoEducativaService.avancarMensagem(sessaoId, authentication));
