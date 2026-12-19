@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -21,6 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -41,6 +43,12 @@ class UsuarioMeditacaoControllerTest {
         new UsuarioMeditacaoResponse(1, 2, "Comece bem o dia", 5, LocalDate.of(2026, 12, 18));
   }
 
+  private org.springframework.test.web.servlet.request.RequestPostProcessor autenticacaoUsuario() {
+    return jwt()
+        .jwt(token -> token.subject(usuarioId.toString()))
+        .authorities(new SimpleGrantedAuthority("ROLE_USER"));
+  }
+
   @Test
   void deveRegistrarMeditacaoComSucesso() throws Exception {
     when(usuarioMeditacaoService.registrar(usuarioId, 2)).thenReturn(response);
@@ -48,6 +56,7 @@ class UsuarioMeditacaoControllerTest {
     mockMvc
         .perform(
             post("/api/usuarios/{usuarioId}/meditacoes", usuarioId)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -70,6 +79,7 @@ class UsuarioMeditacaoControllerTest {
     mockMvc
         .perform(
             post("/api/usuarios/{usuarioId}/meditacoes", usuarioId)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -87,6 +97,7 @@ class UsuarioMeditacaoControllerTest {
     mockMvc
         .perform(
             post("/api/usuarios/{usuarioId}/meditacoes", usuarioId)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{}"))
         .andExpect(status().isBadRequest());
@@ -102,6 +113,7 @@ class UsuarioMeditacaoControllerTest {
     mockMvc
         .perform(
             post("/api/usuarios/{usuarioId}/meditacoes", usuarioId)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -119,7 +131,7 @@ class UsuarioMeditacaoControllerTest {
     when(usuarioMeditacaoService.listarHistorico(usuarioId)).thenReturn(List.of(response));
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/meditacoes", usuarioId))
+        .perform(get("/api/usuarios/{usuarioId}/meditacoes", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].meditacaoId").value(2))
@@ -133,7 +145,7 @@ class UsuarioMeditacaoControllerTest {
     when(usuarioMeditacaoService.listarHistorico(usuarioId)).thenReturn(List.of());
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/meditacoes", usuarioId))
+        .perform(get("/api/usuarios/{usuarioId}/meditacoes", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(0));
 
@@ -146,7 +158,7 @@ class UsuarioMeditacaoControllerTest {
         .thenThrow(new RecursoNaoEncontradoException("Usuário não encontrado."));
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/meditacoes", usuarioId))
+        .perform(get("/api/usuarios/{usuarioId}/meditacoes", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isNotFound());
   }
 
@@ -157,7 +169,9 @@ class UsuarioMeditacaoControllerTest {
     when(usuarioMeditacaoService.listarPorData(usuarioId, data)).thenReturn(List.of(response));
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/meditacoes/data/2026-12-18", usuarioId))
+        .perform(
+            get("/api/usuarios/{usuarioId}/meditacoes/data/2026-12-18", usuarioId)
+                .with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].dataRealizacao").value("2026-12-18"));
@@ -168,7 +182,9 @@ class UsuarioMeditacaoControllerTest {
   @Test
   void naoDeveConsultarMeditacoesComDataInvalida() throws Exception {
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/meditacoes/data/data-invalida", usuarioId))
+        .perform(
+            get("/api/usuarios/{usuarioId}/meditacoes/data/data-invalida", usuarioId)
+                .with(autenticacaoUsuario()))
         .andExpect(status().isBadRequest());
 
     verify(usuarioMeditacaoService, never()).listarPorData(eq(usuarioId), any());
@@ -185,6 +201,7 @@ class UsuarioMeditacaoControllerTest {
     mockMvc
         .perform(
             get("/api/usuarios/{usuarioId}/meditacoes/periodo", usuarioId)
+                .with(autenticacaoUsuario())
                 .param("inicio", "2026-12-01")
                 .param("fim", "2026-12-31"))
         .andExpect(status().isOk())
@@ -205,6 +222,7 @@ class UsuarioMeditacaoControllerTest {
     mockMvc
         .perform(
             get("/api/usuarios/{usuarioId}/meditacoes/periodo", usuarioId)
+                .with(autenticacaoUsuario())
                 .param("inicio", "2026-12-31")
                 .param("fim", "2026-12-01"))
         .andExpect(status().isBadRequest());
@@ -217,6 +235,7 @@ class UsuarioMeditacaoControllerTest {
     mockMvc
         .perform(
             get("/api/usuarios/{usuarioId}/meditacoes/periodo", usuarioId)
+                .with(autenticacaoUsuario())
                 .param("inicio", "2026-12-01"))
         .andExpect(status().isBadRequest());
 
@@ -228,7 +247,9 @@ class UsuarioMeditacaoControllerTest {
     when(usuarioMeditacaoService.contarRealizacoes(usuarioId)).thenReturn(25L);
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/meditacoes/total", usuarioId))
+        .perform(
+            get("/api/usuarios/{usuarioId}/meditacoes/total", usuarioId)
+                .with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$").value(25));
 
@@ -241,7 +262,9 @@ class UsuarioMeditacaoControllerTest {
         .thenThrow(new RecursoNaoEncontradoException("Usuário não encontrado."));
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/meditacoes/total", usuarioId))
+        .perform(
+            get("/api/usuarios/{usuarioId}/meditacoes/total", usuarioId)
+                .with(autenticacaoUsuario()))
         .andExpect(status().isNotFound());
 
     verify(usuarioMeditacaoService).contarRealizacoes(usuarioId);

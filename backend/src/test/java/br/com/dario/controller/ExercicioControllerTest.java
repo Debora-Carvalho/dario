@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -22,8 +23,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 @WebMvcTest(ExercicioController.class)
 class ExercicioControllerTest {
@@ -33,6 +36,12 @@ class ExercicioControllerTest {
   @MockitoBean private ExercicioService exercicioService;
 
   private final UUID usuarioId = UUID.randomUUID();
+
+  private RequestPostProcessor autenticacaoUsuario() {
+    return jwt()
+        .jwt(token -> token.subject(usuarioId.toString()))
+        .authorities(new SimpleGrantedAuthority("ROLE_USER"));
+  }
 
   private ExercicioResponse criarResponse() {
     return new ExercicioResponse(
@@ -59,6 +68,7 @@ class ExercicioControllerTest {
     mockMvc
         .perform(
             post("/api/usuarios/{usuarioId}/exercicios", usuarioId)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -84,7 +94,7 @@ class ExercicioControllerTest {
     when(exercicioService.listarDisponiveis(usuarioId)).thenReturn(List.of(criarResponse()));
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/exercicios", usuarioId))
+        .perform(get("/api/usuarios/{usuarioId}/exercicios", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].nome").value("Caminhada"));
@@ -96,7 +106,9 @@ class ExercicioControllerTest {
     when(exercicioService.buscarPorId(1, usuarioId)).thenReturn(criarResponse());
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/exercicios/{id}", usuarioId, 1))
+        .perform(
+            get("/api/usuarios/{usuarioId}/exercicios/{id}", usuarioId, 1)
+                .with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.id").value(1))
         .andExpect(jsonPath("$.nome").value("Caminhada"));
@@ -126,6 +138,7 @@ class ExercicioControllerTest {
     mockMvc
         .perform(
             put("/api/usuarios/{usuarioId}/exercicios/{id}", usuarioId, 1)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -154,6 +167,7 @@ class ExercicioControllerTest {
     mockMvc
         .perform(
             patch("/api/usuarios/{usuarioId}/exercicios/{id}", usuarioId, 1)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"nome\":\"Caminhada atualizada\"}"))
         .andExpect(status().isOk())
@@ -166,6 +180,7 @@ class ExercicioControllerTest {
     mockMvc
         .perform(
             post("/api/usuarios/{usuarioId}/exercicios", usuarioId)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -188,7 +203,9 @@ class ExercicioControllerTest {
     doNothing().when(exercicioService).excluir(1, usuarioId);
 
     mockMvc
-        .perform(delete("/api/usuarios/{usuarioId}/exercicios/{id}", usuarioId, 1))
+        .perform(
+            delete("/api/usuarios/{usuarioId}/exercicios/{id}", usuarioId, 1)
+                .with(autenticacaoUsuario()))
         .andExpect(status().isNoContent());
 
     verify(exercicioService).excluir(1, usuarioId);

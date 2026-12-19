@@ -1,6 +1,7 @@
 package br.com.dario.service;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.*;
 
@@ -81,7 +82,7 @@ class UsuarioMissaoServiceTest {
     int id = 1;
 
     for (CategoriaMissao categoria : CategoriaMissao.values()) {
-      when(missaoRepository.findByCategoriaAndDisponivelTrue(categoria))
+      when(missaoRepository.buscarDisponiveisPorCategoriaEUsuario(categoria, usuarioId))
           .thenReturn(List.of(criarMissao(id++, categoria)));
     }
 
@@ -118,6 +119,10 @@ class UsuarioMissaoServiceTest {
 
     assertEquals(4, categorias.size());
 
+    for (CategoriaMissao categoria : CategoriaMissao.values()) {
+      verify(missaoRepository).buscarDisponiveisPorCategoriaEUsuario(categoria, usuarioId);
+    }
+
     verify(usuarioMissaoRepository).saveAll(anyList());
   }
 
@@ -131,7 +136,7 @@ class UsuarioMissaoServiceTest {
 
     for (CategoriaMissao categoria : CategoriaMissao.values()) {
       atribuicoesExistentes.add(
-          criarAtribuicao(id++, criarMissao(id, categoria), StatusMissao.PENDENTE));
+          criarAtribuicao(id, criarMissao(id++, categoria), StatusMissao.PENDENTE));
     }
 
     when(usuarioMissaoRepository.findByUsuarioIdAndDataAtribuicao(usuarioId, LocalDate.now()))
@@ -141,7 +146,7 @@ class UsuarioMissaoServiceTest {
 
     assertEquals(4, response.size());
 
-    verify(missaoRepository, never()).findByCategoriaAndDisponivelTrue(any());
+    verify(missaoRepository, never()).buscarDisponiveisPorCategoriaEUsuario(any(), any());
 
     verify(usuarioMissaoRepository, never()).saveAll(anyList());
   }
@@ -164,7 +169,8 @@ class UsuarioMissaoServiceTest {
     when(usuarioMissaoRepository.findByUsuarioIdAndDataAtribuicao(usuarioId, LocalDate.now()))
         .thenReturn(new ArrayList<>());
 
-    when(missaoRepository.findByCategoriaAndDisponivelTrue(CategoriaMissao.EXERCICIO))
+    when(missaoRepository.buscarDisponiveisPorCategoriaEUsuario(
+            CategoriaMissao.EXERCICIO, usuarioId))
         .thenReturn(List.of());
 
     assertThrows(

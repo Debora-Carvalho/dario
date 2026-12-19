@@ -4,6 +4,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -23,6 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -32,6 +34,12 @@ class CampanhaControllerTest {
   @Autowired private MockMvc mockMvc;
 
   @MockitoBean private CampanhaService campanhaService;
+
+  private org.springframework.test.web.servlet.request.RequestPostProcessor autenticacaoAdmin() {
+    return jwt()
+        .jwt(token -> token.subject("123e4567-e89b-12d3-a456-426614174000"))
+        .authorities(new SimpleGrantedAuthority("ROLE_ADMIN"));
+  }
 
   private CampanhaResponse criarResposta() {
     return new CampanhaResponse(
@@ -57,6 +65,7 @@ class CampanhaControllerTest {
     mockMvc
         .perform(
             post("/api/campanhas")
+                .with(autenticacaoAdmin())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -87,6 +96,7 @@ class CampanhaControllerTest {
     mockMvc
         .perform(
             post("/api/campanhas")
+                .with(autenticacaoAdmin())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -106,7 +116,7 @@ class CampanhaControllerTest {
     when(campanhaService.listarAtivas()).thenReturn(List.of(criarResposta()));
 
     mockMvc
-        .perform(get("/api/campanhas"))
+        .perform(get("/api/campanhas").with(autenticacaoAdmin()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].titulo").value("Janeiro Branco"));
@@ -119,7 +129,8 @@ class CampanhaControllerTest {
     when(campanhaService.listarPorCategoria("Saúde mental")).thenReturn(List.of(criarResposta()));
 
     mockMvc
-        .perform(get("/api/campanhas/categoria/{categoria}", "Saúde mental"))
+        .perform(
+            get("/api/campanhas/categoria/{categoria}", "Saúde mental").with(autenticacaoAdmin()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].categoria").value("Saúde mental"));
@@ -136,7 +147,10 @@ class CampanhaControllerTest {
 
     mockMvc
         .perform(
-            get("/api/campanhas/periodo").param("inicio", "2027-01-01").param("fim", "2027-01-31"))
+            get("/api/campanhas/periodo")
+                .with(autenticacaoAdmin())
+                .param("inicio", "2027-01-01")
+                .param("fim", "2027-01-31"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].titulo").value("Janeiro Branco"));
@@ -149,7 +163,7 @@ class CampanhaControllerTest {
     when(campanhaService.buscarPorId(1)).thenReturn(criarResposta());
 
     mockMvc
-        .perform(get("/api/campanhas/1"))
+        .perform(get("/api/campanhas/1").with(autenticacaoAdmin()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.id").value(1))
         .andExpect(jsonPath("$.titulo").value("Janeiro Branco"));
@@ -165,6 +179,7 @@ class CampanhaControllerTest {
     mockMvc
         .perform(
             put("/api/campanhas/1")
+                .with(autenticacaoAdmin())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -195,6 +210,7 @@ class CampanhaControllerTest {
     mockMvc
         .perform(
             patch("/api/campanhas/1")
+                .with(autenticacaoAdmin())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -211,7 +227,9 @@ class CampanhaControllerTest {
 
   @Test
   void deveDesativarCampanha() throws Exception {
-    mockMvc.perform(delete("/api/campanhas/1")).andExpect(status().isNoContent());
+    mockMvc
+        .perform(delete("/api/campanhas/1").with(autenticacaoAdmin()))
+        .andExpect(status().isNoContent());
 
     verify(campanhaService).excluir(1);
   }

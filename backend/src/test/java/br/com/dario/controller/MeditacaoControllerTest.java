@@ -7,6 +7,7 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -22,11 +23,14 @@ import br.com.dario.dto.meditacao.MeditacaoResponse;
 import br.com.dario.exception.RecursoNaoEncontradoException;
 import br.com.dario.service.MeditacaoService;
 import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.JwtRequestPostProcessor;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -38,9 +42,12 @@ class MeditacaoControllerTest {
   @MockitoBean private MeditacaoService meditacaoService;
 
   private MeditacaoResponse response;
+  private UUID usuarioId;
 
   @BeforeEach
   void setUp() {
+    usuarioId = UUID.randomUUID();
+
     response =
         new MeditacaoResponse(
             1,
@@ -51,6 +58,12 @@ class MeditacaoControllerTest {
             true);
   }
 
+  private JwtRequestPostProcessor autenticacaoUsuario() {
+    return jwt()
+        .jwt(token -> token.subject(usuarioId.toString()))
+        .authorities(new SimpleGrantedAuthority("ROLE_USER"));
+  }
+
   @Test
   void deveCriarMeditacaoComSucesso() throws Exception {
     when(meditacaoService.criar(any(CriarMeditacaoRequest.class))).thenReturn(response);
@@ -58,6 +71,7 @@ class MeditacaoControllerTest {
     mockMvc
         .perform(
             post("/api/meditacoes")
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -83,6 +97,7 @@ class MeditacaoControllerTest {
     mockMvc
         .perform(
             post("/api/meditacoes")
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -103,7 +118,7 @@ class MeditacaoControllerTest {
     when(meditacaoService.listarTodas()).thenReturn(List.of(response));
 
     mockMvc
-        .perform(get("/api/meditacoes"))
+        .perform(get("/api/meditacoes").with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].titulo").value("Respire e relaxe"));
@@ -116,7 +131,7 @@ class MeditacaoControllerTest {
     when(meditacaoService.listarAtivas()).thenReturn(List.of(response));
 
     mockMvc
-        .perform(get("/api/meditacoes/ativas"))
+        .perform(get("/api/meditacoes/ativas").with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].ativa").value(true));
@@ -129,7 +144,7 @@ class MeditacaoControllerTest {
     when(meditacaoService.buscarPorId(1)).thenReturn(response);
 
     mockMvc
-        .perform(get("/api/meditacoes/1"))
+        .perform(get("/api/meditacoes/1").with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.id").value(1))
         .andExpect(jsonPath("$.titulo").value("Respire e relaxe"));
@@ -142,7 +157,9 @@ class MeditacaoControllerTest {
     when(meditacaoService.buscarPorId(99))
         .thenThrow(new RecursoNaoEncontradoException("Meditação não encontrada."));
 
-    mockMvc.perform(get("/api/meditacoes/99")).andExpect(status().isNotFound());
+    mockMvc
+        .perform(get("/api/meditacoes/99").with(autenticacaoUsuario()))
+        .andExpect(status().isNotFound());
   }
 
   @Test
@@ -153,6 +170,7 @@ class MeditacaoControllerTest {
     mockMvc
         .perform(
             put("/api/meditacoes/1")
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -176,6 +194,7 @@ class MeditacaoControllerTest {
     mockMvc
         .perform(
             put("/api/meditacoes/1")
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -200,6 +219,7 @@ class MeditacaoControllerTest {
     mockMvc
         .perform(
             patch("/api/meditacoes/1")
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -216,7 +236,11 @@ class MeditacaoControllerTest {
   @Test
   void naoDeveAtualizarParcialmenteSemInformarCampos() throws Exception {
     mockMvc
-        .perform(patch("/api/meditacoes/1").contentType(MediaType.APPLICATION_JSON).content("{}"))
+        .perform(
+            patch("/api/meditacoes/1")
+                .with(autenticacaoUsuario())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{}"))
         .andExpect(status().isBadRequest());
 
     verify(meditacaoService, never())
@@ -227,7 +251,9 @@ class MeditacaoControllerTest {
   void deveDesativarMeditacaoComSucesso() throws Exception {
     doNothing().when(meditacaoService).excluir(1);
 
-    mockMvc.perform(delete("/api/meditacoes/1")).andExpect(status().isNoContent());
+    mockMvc
+        .perform(delete("/api/meditacoes/1").with(autenticacaoUsuario()))
+        .andExpect(status().isNoContent());
 
     verify(meditacaoService).excluir(1);
   }
@@ -238,7 +264,9 @@ class MeditacaoControllerTest {
         .when(meditacaoService)
         .excluir(99);
 
-    mockMvc.perform(delete("/api/meditacoes/99")).andExpect(status().isNotFound());
+    mockMvc
+        .perform(delete("/api/meditacoes/99").with(autenticacaoUsuario()))
+        .andExpect(status().isNotFound());
 
     verify(meditacaoService).excluir(99);
   }

@@ -6,8 +6,12 @@ import br.com.dario.dto.missao.CriarMissaoRequest;
 import br.com.dario.dto.missao.MissaoResponse;
 import br.com.dario.exception.RecursoNaoEncontradoException;
 import br.com.dario.model.Missao;
+import br.com.dario.model.Usuario;
 import br.com.dario.repository.MissaoRepository;
+import br.com.dario.repository.UsuarioRepository;
 import java.util.List;
+import java.util.UUID;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,13 +19,16 @@ import org.springframework.transaction.annotation.Transactional;
 public class MissaoService {
 
   private final MissaoRepository missaoRepository;
+  private final UsuarioRepository usuarioRepository;
 
-  public MissaoService(MissaoRepository missaoRepository) {
+  public MissaoService(MissaoRepository missaoRepository, UsuarioRepository usuarioRepository) {
     this.missaoRepository = missaoRepository;
+    this.usuarioRepository = usuarioRepository;
   }
 
   @Transactional
-  public MissaoResponse criar(CriarMissaoRequest request) {
+  public MissaoResponse criar(CriarMissaoRequest request, UUID usuarioId, boolean administrador) {
+
     Missao missao =
         new Missao(request.titulo(), request.descricao(), request.categoria(), request.xp());
 
@@ -29,22 +36,40 @@ public class MissaoService {
       missao.setDisponivel(request.disponivel());
     }
 
+    if (!administrador) {
+      Usuario usuario = buscarUsuario(usuarioId);
+      missao.setUsuario(usuario);
+    }
+
     return MissaoResponse.fromEntity(missaoRepository.save(missao));
   }
 
   @Transactional(readOnly = true)
-  public List<MissaoResponse> listarTodas() {
-    return missaoRepository.findAll().stream().map(MissaoResponse::fromEntity).toList();
+  public List<MissaoResponse> listarTodas(UUID usuarioId, boolean administrador) {
+
+    List<Missao> missoes =
+        administrador
+            ? missaoRepository.findAll()
+            : missaoRepository.buscarVisiveisParaUsuario(usuarioId);
+
+    return missoes.stream().map(MissaoResponse::fromEntity).toList();
   }
 
   @Transactional(readOnly = true)
-  public MissaoResponse buscarPorId(Integer id) {
-    return MissaoResponse.fromEntity(buscarEntidadePorId(id));
+  public MissaoResponse buscarPorId(Integer id, UUID usuarioId, boolean administrador) {
+
+    Missao missao = buscarEntidadePorId(id);
+    validarAcesso(missao, usuarioId, administrador);
+
+    return MissaoResponse.fromEntity(missao);
   }
 
   @Transactional
-  public MissaoResponse atualizar(Integer id, AtualizarMissaoRequest request) {
+  public MissaoResponse atualizar(
+      Integer id, AtualizarMissaoRequest request, UUID usuarioId, boolean administrador) {
+
     Missao missao = buscarEntidadePorId(id);
+    validarPropriedade(missao, usuarioId, administrador);
 
     missao.setTitulo(request.titulo());
     missao.setDescricao(request.descricao());
@@ -56,8 +81,11 @@ public class MissaoService {
   }
 
   @Transactional
-  public MissaoResponse atualizarParcial(Integer id, AtualizarMissaoParcialRequest request) {
+  public MissaoResponse atualizarParcial(
+      Integer id, AtualizarMissaoParcialRequest request, UUID usuarioId, boolean administrador) {
+
     Missao missao = buscarEntidadePorId(id);
+    validarPropriedade(missao, usuarioId, administrador);
 
     if (request.isTituloEnviado()) {
       missao.setTitulo(request.getTitulo());
@@ -83,8 +111,10 @@ public class MissaoService {
   }
 
   @Transactional
-  public void excluir(Integer id) {
+  public void excluir(Integer id, UUID usuarioId, boolean administrador) {
+
     Missao missao = buscarEntidadePorId(id);
+    validarPropriedade(missao, usuarioId, administrador);
 
     missao.setDisponivel(false);
 
@@ -95,5 +125,31 @@ public class MissaoService {
     return missaoRepository
         .findById(id)
         .orElseThrow(() -> new RecursoNaoEncontradoException("Missão não encontrada."));
+  }
+
+  private Usuario buscarUsuario(UUID usuarioId) {
+    return usuarioRepository
+        .findById(usuarioId)
+        .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado."));
+  }
+
+  private void validarAcesso(Missao missao, UUID usuarioId, boolean administrador) {
+    if (administrador) {
+      return;
+    }
+
+    if (missao.getUsuario() != null && !missao.getUsuario().getId().equals(usuarioId)) {
+      throw new AccessDeniedException("Você não tem permissão para acessar esta missão.");
+    }
+  }
+
+  private void validarPropriedade(Missao missao, UUID usuarioId, boolean administrador) {
+    if (administrador) {
+      return;
+    }
+
+    if (missao.getUsuario() == null || !missao.getUsuario().getId().equals(usuarioId)) {
+      throw new AccessDeniedException("Você não tem permissão para modificar esta missão.");
+    }
   }
 }

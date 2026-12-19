@@ -62,7 +62,8 @@ public class UsuarioMissaoService {
         continue;
       }
 
-      List<Missao> disponiveis = missaoRepository.findByCategoriaAndDisponivelTrue(categoria);
+      List<Missao> disponiveis =
+          missaoRepository.buscarDisponiveisPorCategoriaEUsuario(categoria, usuarioId);
 
       if (disponiveis.isEmpty()) {
         throw new IllegalStateException(

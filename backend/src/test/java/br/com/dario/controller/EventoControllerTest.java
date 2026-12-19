@@ -4,6 +4,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -53,6 +54,13 @@ class EventoControllerTest {
         true);
   }
 
+  private org.springframework.test.web.servlet.request.RequestPostProcessor autenticacaoUsuario() {
+    return jwt()
+        .jwt(token -> token.subject(usuarioId.toString()))
+        .authorities(
+            new org.springframework.security.core.authority.SimpleGrantedAuthority("ROLE_USER"));
+  }
+
   @Test
   void deveCadastrarEvento() throws Exception {
     when(eventoService.criar(eq(usuarioId), any(CriarEventoRequest.class)))
@@ -61,6 +69,7 @@ class EventoControllerTest {
     mockMvc
         .perform(
             post("/api/usuarios/{usuarioId}/eventos", usuarioId)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -88,6 +97,7 @@ class EventoControllerTest {
     mockMvc
         .perform(
             post("/api/usuarios/{usuarioId}/eventos", usuarioId)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -108,7 +118,7 @@ class EventoControllerTest {
     when(eventoService.listarPorUsuario(usuarioId)).thenReturn(List.of(criarResposta()));
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/eventos", usuarioId))
+        .perform(get("/api/usuarios/{usuarioId}/eventos", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].titulo").value("Consulta médica"));
@@ -121,7 +131,9 @@ class EventoControllerTest {
     when(eventoService.listarPublicos()).thenReturn(List.of(criarResposta()));
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/eventos/publicos", usuarioId))
+        .perform(
+            get("/api/usuarios/{usuarioId}/eventos/publicos", usuarioId)
+                .with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].id").value(1));
@@ -140,6 +152,7 @@ class EventoControllerTest {
     mockMvc
         .perform(
             get("/api/usuarios/{usuarioId}/eventos/periodo", usuarioId)
+                .with(autenticacaoUsuario())
                 .param("inicio", "2027-01-01")
                 .param("fim", "2027-01-31"))
         .andExpect(status().isOk())
@@ -156,9 +169,10 @@ class EventoControllerTest {
     mockMvc
         .perform(
             get(
-                "/api/usuarios/{usuarioId}/eventos/categoria/{categoria}",
-                usuarioId,
-                "CONSULTA_MEDICA"))
+                    "/api/usuarios/{usuarioId}/eventos/categoria/{categoria}",
+                    usuarioId,
+                    "CONSULTA_MEDICA")
+                .with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].categoria").value("CONSULTA_MEDICA"));
@@ -171,7 +185,7 @@ class EventoControllerTest {
     when(eventoService.buscarPorId(1, usuarioId)).thenReturn(criarResposta());
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/eventos/1", usuarioId))
+        .perform(get("/api/usuarios/{usuarioId}/eventos/1", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.id").value(1))
         .andExpect(jsonPath("$.titulo").value("Consulta médica"));
@@ -187,6 +201,7 @@ class EventoControllerTest {
     mockMvc
         .perform(
             put("/api/usuarios/{usuarioId}/eventos/1", usuarioId)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -216,6 +231,7 @@ class EventoControllerTest {
     mockMvc
         .perform(
             patch("/api/usuarios/{usuarioId}/eventos/1", usuarioId)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -233,7 +249,8 @@ class EventoControllerTest {
   @Test
   void deveExcluirEvento() throws Exception {
     mockMvc
-        .perform(delete("/api/usuarios/{usuarioId}/eventos/1", usuarioId))
+        .perform(
+            delete("/api/usuarios/{usuarioId}/eventos/1", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isNoContent());
 
     verify(eventoService).excluir(1, usuarioId);

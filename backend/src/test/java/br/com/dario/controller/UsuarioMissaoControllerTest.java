@@ -4,6 +4,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -21,8 +22,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 @WebMvcTest(UsuarioMissaoController.class)
 class UsuarioMissaoControllerTest {
@@ -32,6 +35,12 @@ class UsuarioMissaoControllerTest {
   @MockitoBean private UsuarioMissaoService usuarioMissaoService;
 
   private final UUID usuarioId = UUID.fromString("123e4567-e89b-12d3-a456-426614174000");
+
+  private RequestPostProcessor autenticacaoUsuario() {
+    return jwt()
+        .jwt(token -> token.subject(usuarioId.toString()))
+        .authorities(new SimpleGrantedAuthority("ROLE_USER"));
+  }
 
   private UsuarioMissaoResponse criarResposta() {
     return new UsuarioMissaoResponse(
@@ -50,7 +59,8 @@ class UsuarioMissaoControllerTest {
     when(usuarioMissaoService.buscarMissoesDoDia(usuarioId)).thenReturn(List.of(criarResposta()));
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/missoes/hoje", usuarioId))
+        .perform(
+            get("/api/usuarios/{usuarioId}/missoes/hoje", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].id").value(1))
@@ -66,7 +76,8 @@ class UsuarioMissaoControllerTest {
     when(usuarioMissaoService.buscarMissoesDoDia(usuarioId)).thenReturn(List.of());
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/missoes/hoje", usuarioId))
+        .perform(
+            get("/api/usuarios/{usuarioId}/missoes/hoje", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(0));
 
@@ -95,6 +106,7 @@ class UsuarioMissaoControllerTest {
     mockMvc
         .perform(
             patch("/api/usuarios/{usuarioId}/missoes/{atribuicaoId}/status", usuarioId, 1)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -115,6 +127,7 @@ class UsuarioMissaoControllerTest {
     mockMvc
         .perform(
             patch("/api/usuarios/{usuarioId}/missoes/{atribuicaoId}/status", usuarioId, 1)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     """
@@ -130,6 +143,7 @@ class UsuarioMissaoControllerTest {
     mockMvc
         .perform(
             patch("/api/usuarios/{usuarioId}/missoes/{atribuicaoId}/status", usuarioId, 1)
+                .with(autenticacaoUsuario())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{}"))
         .andExpect(status().isBadRequest());
@@ -138,7 +152,9 @@ class UsuarioMissaoControllerTest {
   @Test
   void naoDeveConsultarMissoesComUuidInvalido() throws Exception {
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/missoes/hoje", "uuid-invalido"))
+        .perform(
+            get("/api/usuarios/{usuarioId}/missoes/hoje", "uuid-invalido")
+                .with(autenticacaoUsuario()))
         .andExpect(status().isBadRequest());
   }
 }

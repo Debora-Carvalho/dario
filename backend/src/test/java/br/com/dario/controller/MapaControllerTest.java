@@ -1,6 +1,7 @@
 package br.com.dario.controller;
 
 import static org.mockito.Mockito.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -13,8 +14,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.springframework.web.server.ResponseStatusException;
 
 @WebMvcTest(MapaController.class)
@@ -29,6 +32,12 @@ class MapaControllerTest {
   @BeforeEach
   void configurar() {
     usuarioId = UUID.randomUUID();
+  }
+
+  private RequestPostProcessor autenticacaoUsuario() {
+    return jwt()
+        .jwt(token -> token.subject(usuarioId.toString()))
+        .authorities(new SimpleGrantedAuthority("ROLE_USER"));
   }
 
   @Test
@@ -47,7 +56,8 @@ class MapaControllerTest {
     when(mapaService.buscarLocaisProximos(usuarioId, 5)).thenReturn(List.of(local));
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId))
+        .perform(
+            get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
         .andExpect(jsonPath("$[0].id").value("node/123"))
@@ -63,7 +73,10 @@ class MapaControllerTest {
     when(mapaService.buscarLocaisProximos(usuarioId, 10)).thenReturn(List.of());
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId).param("raioKm", "10"))
+        .perform(
+            get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId)
+                .with(autenticacaoUsuario())
+                .param("raioKm", "10"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(0));
 
@@ -75,7 +88,8 @@ class MapaControllerTest {
     when(mapaService.buscarLocaisProximos(usuarioId, 5)).thenReturn(List.of());
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId))
+        .perform(
+            get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isOk())
         .andExpect(content().json("[]"));
   }
@@ -86,7 +100,8 @@ class MapaControllerTest {
         .thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado."));
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId))
+        .perform(
+            get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isNotFound());
   }
 
@@ -98,14 +113,18 @@ class MapaControllerTest {
                 HttpStatus.UNPROCESSABLE_ENTITY, "O usuário não possui coordenadas cadastradas."));
 
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId))
+        .perform(
+            get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId).with(autenticacaoUsuario()))
         .andExpect(status().isUnprocessableEntity());
   }
 
   @Test
   void deveRetornar400QuandoRaioForMenorQueUm() throws Exception {
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId).param("raioKm", "0"))
+        .perform(
+            get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId)
+                .with(autenticacaoUsuario())
+                .param("raioKm", "0"))
         .andExpect(status().isBadRequest());
 
     verifyNoInteractions(mapaService);
@@ -114,7 +133,10 @@ class MapaControllerTest {
   @Test
   void deveRetornar400QuandoRaioForMaiorQueVinte() throws Exception {
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId).param("raioKm", "21"))
+        .perform(
+            get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId)
+                .with(autenticacaoUsuario())
+                .param("raioKm", "21"))
         .andExpect(status().isBadRequest());
 
     verifyNoInteractions(mapaService);
@@ -123,7 +145,10 @@ class MapaControllerTest {
   @Test
   void deveRetornar400QuandoRaioNaoForNumerico() throws Exception {
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId).param("raioKm", "abc"))
+        .perform(
+            get("/api/usuarios/{usuarioId}/mapa/locais", usuarioId)
+                .with(autenticacaoUsuario())
+                .param("raioKm", "abc"))
         .andExpect(status().isBadRequest());
 
     verifyNoInteractions(mapaService);
@@ -132,7 +157,9 @@ class MapaControllerTest {
   @Test
   void deveRetornar400QuandoUuidForInvalido() throws Exception {
     mockMvc
-        .perform(get("/api/usuarios/{usuarioId}/mapa/locais", "uuid-invalido"))
+        .perform(
+            get("/api/usuarios/{usuarioId}/mapa/locais", "uuid-invalido")
+                .with(autenticacaoUsuario()))
         .andExpect(status().isBadRequest());
 
     verifyNoInteractions(mapaService);

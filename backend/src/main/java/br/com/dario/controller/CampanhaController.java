@@ -13,10 +13,12 @@ import java.util.List;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/campanhas")
+@PreAuthorize("hasRole('ADMIN')")
 @Tag(name = "Campanhas", description = "Gerenciamento de campanhas de saúde")
 public class CampanhaController {
 
