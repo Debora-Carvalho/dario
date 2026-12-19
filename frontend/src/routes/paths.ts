@@ -1,5 +1,7 @@
 const paths = {
-    home: '/',
+    welcome: '/',
+    home: '/inicio',
+    dashboard: '/painel',
     map: '/mapa',
     missions: '/missoes',
     dailyMissions: '/missoes/diarias',

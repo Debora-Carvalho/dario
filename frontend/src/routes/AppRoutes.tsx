@@ -4,21 +4,29 @@ import MainLayout from '../components/layout/MainLayout/MainLayout';
 
 import RegisterPage from '../features/auth/pages/RegisterPage/RegisterPage';
 import LoginPage from '../features/auth/pages/LoginPage/LoginPage';
+
 import EditProfilePage from '../features/profile/pages/EditProfilePage/EditProfilePage';
+
 import HomePage from '../features/home/pages/HomePage/HomePage';
+
 import MissionsPage from '../features/missions/pages/MissionsPage/MissionsPage';
 import DailyMissionsPage from '../features/missions/pages/DailyMissionsPage/DailyMissionsPage';
 import HomeExercisesPage from '../features/missions/pages/HomeExercisesPage/HomeExercisesPage';
+
 import MeditationPage from '../features/meditation/pages/MeditationPage/MeditationPage';
 import MeditationSessionPage from '../features/meditation/pages/MeditationSessionPage/MeditationSessionPage';
+
 import MapPage from '../features/map/pages/MapPage/MapPage';
 import EventsPage from '../features/events/pages/EventsPage/EventsPage';
+
 import HelpPage from '../features/policies/pages/HelpPage/HelpPage';
 import TermsPage from '../features/policies/pages/TermsPage/TermsPage';
 import PrivacyPage from '../features/policies/pages/PrivacyPage/PrivacyPage';
 
 import PageTransitionProvider from '../contexts/PageTransitionProvider';
 
+import ProtectedRoute from './ProtectedRoute';
+import PublicRoute from './PublicRoute';
 import paths from './paths';
 
 export default function AppRoutes() {
@@ -26,24 +34,35 @@ export default function AppRoutes() {
         <BrowserRouter>
             <PageTransitionProvider>
                 <Routes>
-                    <Route element={<MainLayout />}>
-                        <Route path={paths.home} element={<HomePage />} />
-                        <Route path={paths.missions} element={<MissionsPage />} />
-                        <Route path={paths.dailyMissions} element={<DailyMissionsPage />} />
-                        <Route path={paths.homeExercises} element={<HomeExercisesPage />} />
-                        <Route path={paths.meditation} element={<MeditationPage />} />
-                        <Route path={paths.meditationSession} element={<MeditationSessionPage />} />
-                        <Route path={paths.map} element={<MapPage />} />
-                        <Route path={paths.events} element={<EventsPage />} />
+                    {/* Rotas públicas */}
+                    <Route element={<PublicRoute />}>
+                        <Route path={paths.login} element={<LoginPage />} />
+                        <Route path={paths.register} element={<RegisterPage />} />
                     </Route>
-
-                    <Route path={paths.register} element={<RegisterPage />} />
-                    <Route path={paths.login} element={<LoginPage />} />
-                    <Route path={paths.profileEdit} element={<EditProfilePage />} />
 
                     <Route path={paths.help} element={<HelpPage />} />
                     <Route path={paths.terms} element={<TermsPage />} />
                     <Route path={paths.privacy} element={<PrivacyPage />} />
+
+                    {/* Rotas autenticadas */}
+                    <Route element={<ProtectedRoute />}>
+                        <Route element={<MainLayout />}>
+                            <Route path={paths.home} element={<HomePage />} />
+                            <Route path={paths.dashboard} element={<HomePage />} />
+                            <Route path={paths.missions} element={<MissionsPage />} />
+                            <Route path={paths.dailyMissions} element={<DailyMissionsPage />} />
+                            <Route path={paths.homeExercises} element={<HomeExercisesPage />} />
+                            <Route path={paths.meditation} element={<MeditationPage />} />
+                            <Route
+                                path={paths.meditationSession}
+                                element={<MeditationSessionPage />}
+                            />
+                            <Route path={paths.map} element={<MapPage />} />
+                            <Route path={paths.events} element={<EventsPage />} />
+                        </Route>
+
+                        <Route path={paths.profileEdit} element={<EditProfilePage />} />
+                    </Route>
                 </Routes>
             </PageTransitionProvider>
         </BrowserRouter>

@@ -1,10 +1,14 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
+
 import { FiArrowRight, FiEye, FiEyeOff, FiLock, FiMail } from 'react-icons/fi';
 
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
+
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
+import useAuth from '../../../../hooks/useAuth';
 
 import ReadingSideDoodle from '../../../../assets/illustrations/light/ReadingSideDoodle.svg';
 import logoDario from '../../../../assets/logo/logo-light.png';
@@ -14,12 +18,45 @@ import './LoginPage.css';
 export default function LoginPage() {
     useDocumentTitle('Login');
 
-    const [showPassword, setShowPassword] = useState(false);
+    const navigate = useNavigate();
+    const { login } = useAuth();
 
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const [showPassword, setShowPassword] = useState(false);
+    const [email, setEmail] = useState('');
+    const [senha, setSenha] = useState('');
+    const [error, setError] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
-        // A autenticação será conectada ao backend posteriormente.
+        setError('');
+        setIsSubmitting(true);
+
+        try {
+            await login({
+                email: email.trim(),
+                senha,
+            });
+
+            navigate('/', { replace: true });
+        } catch (error) {
+            if (axios.isAxiosError(error)) {
+                if (error.response?.status === 401) {
+                    setError('E-mail ou senha incorretos.');
+                } else if (error.response?.status === 400) {
+                    setError('Verifique os dados informados e tente novamente.');
+                } else if (!error.response) {
+                    setError('Não foi possível conectar ao servidor. Tente novamente.');
+                } else {
+                    setError('Ocorreu um erro ao realizar o login. Tente novamente.');
+                }
+            } else {
+                setError('Não foi possível realizar o login. Tente novamente.');
+            }
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -35,7 +72,11 @@ export default function LoginPage() {
                             <p>Entre na sua conta e continue cuidando de você.</p>
                         </header>
 
-                        <form className="login-form" onSubmit={handleSubmit}>
+                        <form
+                            className="login-form"
+                            onSubmit={handleSubmit}
+                            aria-busy={isSubmitting}
+                        >
                             <Input
                                 id="email"
                                 name="email"
@@ -44,7 +85,10 @@ export default function LoginPage() {
                                 placeholder="Digite seu e-mail"
                                 icon={<FiMail />}
                                 autoComplete="email"
+                                value={email}
+                                onChange={(event) => setEmail(event.target.value)}
                                 required
+                                disabled={isSubmitting}
                             />
 
                             <Input
@@ -55,7 +99,10 @@ export default function LoginPage() {
                                 placeholder="Digite sua senha"
                                 icon={<FiLock />}
                                 autoComplete="current-password"
+                                value={senha}
+                                onChange={(event) => setSenha(event.target.value)}
                                 required
+                                disabled={isSubmitting}
                                 rightElement={
                                     <button
                                         type="button"
@@ -64,14 +111,26 @@ export default function LoginPage() {
                                         aria-label={
                                             showPassword ? 'Ocultar senha' : 'Mostrar senha'
                                         }
+                                        disabled={isSubmitting}
                                     >
                                         {showPassword ? <FiEyeOff /> : <FiEye />}
                                     </button>
                                 }
                             />
 
-                            <Button type="submit" fullWidth icon={<FiArrowRight />}>
-                                Entrar
+                            {error && (
+                                <div className="login-error" role="alert">
+                                    {error}
+                                </div>
+                            )}
+
+                            <Button
+                                type="submit"
+                                fullWidth
+                                icon={<FiArrowRight />}
+                                disabled={isSubmitting}
+                            >
+                                {isSubmitting ? 'Entrando...' : 'Entrar'}
                             </Button>
                         </form>
 
