@@ -31,3 +31,14 @@ export interface CriarUsuarioRequest {
     genero: Genero | null;
     avatarId: string | null;
 }
+
+export interface AtualizarPerfilRequest {
+    nome: string;
+    email: string;
+    dataNascimento: string;
+    cep: string | null;
+    estado: string | null;
+    cidade: string | null;
+    genero: Genero | null;
+    avatarId: string | null;
+}

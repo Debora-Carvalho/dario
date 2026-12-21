@@ -8,7 +8,8 @@ import { AuthContext } from './AuthContext';
 import type { AuthContextData } from './AuthContext';
 
 import type { LoginRequest, LoginResponse } from '../types/auth.types';
-import type { CriarUsuarioRequest, Usuario } from '../types/usuario.types';
+
+import type { AtualizarPerfilRequest, CriarUsuarioRequest, Usuario } from '../types/usuario.types';
 
 interface AuthProviderProps {
     children: ReactNode;
@@ -25,7 +26,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     const carregarPerfil = useCallback(async () => {
         const perfil = await usuarioService.buscarMeuPerfil();
+
         setUsuario(perfil);
+
+        return perfil;
     }, []);
 
     useEffect(() => {
@@ -69,6 +73,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
         return await authService.cadastrar(dados);
     }, []);
 
+    const atualizarPerfil = useCallback(async (dados: AtualizarPerfilRequest) => {
+        const perfil = await usuarioService.atualizarMeuPerfil(dados);
+
+        setUsuario(perfil);
+
+        return perfil;
+    }, []);
+
     const logout = useCallback(() => {
         limparSessao();
     }, [limparSessao]);
@@ -84,10 +96,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
             loading,
             login,
             cadastrar,
+            atualizarPerfil,
             logout,
             atualizarUsuario,
         }),
-        [usuario, loading, login, cadastrar, logout, atualizarUsuario]
+        [usuario, loading, login, cadastrar, atualizarPerfil, logout, atualizarUsuario]
     );
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

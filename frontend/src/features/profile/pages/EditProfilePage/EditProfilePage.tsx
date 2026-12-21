@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 import {
     FiUser,
@@ -20,12 +21,15 @@ import GenderOptionCard from '../../../auth/components/GenderOptionCard/GenderOp
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useLocation from '../../../../hooks/useLocation';
+import useAuth from '../../../../hooks/useAuth';
 
 import AvatarSelectionModal, {
     type AvatarOption,
 } from '../../components/AvatarSelectionModal/AvatarSelectionModal';
 
 import avatarTemplate from '../../../../assets/avatars/avatar_1.svg';
+
+import type { AtualizarPerfilRequest, Genero } from '../../../../types/usuario.types';
 
 import './EditProfilePage.css';
 
@@ -58,25 +62,88 @@ const avatarOptions: AvatarOption[] = Object.entries(avatarFiles)
         return numberA - numberB;
     });
 
+function converterGeneroParaFormulario(genero: string | null): Gender {
+    switch (genero) {
+        case 'Feminino':
+        case 'FEMALE':
+            return 'FEMALE';
+
+        case 'Masculino':
+        case 'MALE':
+            return 'MALE';
+
+        case 'Não informar':
+        case 'Nao informar':
+        case 'PREFER_NOT_TO_INFORM':
+            return 'PREFER_NOT_TO_INFORM';
+
+        default:
+            return '';
+    }
+}
+
+function converterGeneroParaBackend(genero: Gender): Genero | null {
+    switch (genero) {
+        case 'FEMALE':
+            return 'Feminino';
+
+        case 'MALE':
+            return 'Masculino';
+
+        case 'PREFER_NOT_TO_INFORM':
+            return 'Não informar';
+
+        default:
+            return null;
+    }
+}
+
+function obterMensagemErro(error: unknown): string {
+    if (axios.isAxiosError(error)) {
+        const data = error.response?.data;
+
+        if (typeof data === 'string') {
+            return data;
+        }
+
+        if (data && typeof data === 'object') {
+            const responseData = data as {
+                detail?: string;
+                message?: string;
+                title?: string;
+            };
+
+            return (
+                responseData.detail ??
+                responseData.message ??
+                responseData.title ??
+                'Não foi possível atualizar seu perfil.'
+            );
+        }
+
+        if (!error.response) {
+            return 'Não foi possível conectar ao servidor. Tente novamente.';
+        }
+    }
+
+    return 'Ocorreu um erro ao atualizar seu perfil. Tente novamente.';
+}
+
 export default function EditProfilePage() {
     useDocumentTitle('Editar perfil');
 
     const navigate = useNavigate();
 
-    const [avatarPreview, setAvatarPreview] = useState(avatarTemplate);
+    const { usuario, atualizarPerfil, loading: authLoading } = useAuth();
+
+    const [avatarPreviewOverride, setAvatarPreviewOverride] = useState<string | null>(null);
     const [avatarModalOpen, setAvatarModalOpen] = useState(false);
 
-    const [form, setForm] = useState<ProfileForm>({
-        name: 'Usuário DARIO',
-        email: 'usuario@dario.com',
-        birthDate: '',
-        cep: '',
-        state: '',
-        city: '',
-    });
+    const [form, setForm] = useState<ProfileForm | null>(null);
 
-    const [gender, setGender] = useState<Gender>('');
+    const [genderOverride, setGenderOverride] = useState<Gender | null>(null);
     const [error, setError] = useState('');
+    const [isSaving, setIsSaving] = useState(false);
 
     const {
         states,
@@ -91,9 +158,31 @@ export default function EditProfilePage() {
         clearError,
     } = useLocation();
 
+    const currentForm: ProfileForm = form ?? {
+        name: usuario?.nome ?? '',
+        email: usuario?.email ?? '',
+        birthDate: usuario?.dataNascimento ?? '',
+        cep: usuario?.cep ?? '',
+        state: usuario?.estado ?? '',
+        city: usuario?.cidade ?? '',
+    };
+
+    const gender = genderOverride ?? converterGeneroParaFormulario(usuario?.genero ?? null);
+
+    const avatarPreview =
+        avatarPreviewOverride ??
+        avatarOptions.find((avatar) => avatar.id === usuario?.avatarId)?.src ??
+        avatarTemplate;
+
+    useEffect(() => {
+        if (usuario?.estado) {
+            void loadMunicipalities(usuario.estado);
+        }
+    }, [usuario?.estado, loadMunicipalities]);
+
     function handleChange(field: keyof ProfileForm, value: string) {
         setForm((previous) => ({
-            ...previous,
+            ...(previous ?? currentForm),
             [field]: value,
             ...(field === 'state' ? { city: '' } : {}),
         }));
@@ -113,16 +202,16 @@ export default function EditProfilePage() {
     }
 
     async function handleCepBlur() {
-        if (form.cep.replace(/\D/g, '').length !== 8) {
+        if (currentForm.cep.replace(/\D/g, '').length !== 8) {
             return;
         }
 
-        const result = await searchCep(form.cep);
+        const result = await searchCep(currentForm.cep);
 
         if (!result) return;
 
         setForm((previous) => ({
-            ...previous,
+            ...(previous ?? currentForm),
             state: result.uf,
             city: '',
         }));
@@ -131,17 +220,12 @@ export default function EditProfilePage() {
     }
 
     async function handleStateChange(uf: string) {
-        setForm((previous) => ({
-            ...previous,
-            state: uf,
-            city: '',
-        }));
-
+        handleChange('state', uf);
         await loadMunicipalities(uf);
     }
 
     function handleGenderChange(value: string) {
-        setGender(value as Gender);
+        setGenderOverride(value as Gender);
         setError('');
     }
 
@@ -149,10 +233,17 @@ export default function EditProfilePage() {
         navigate(-1);
     }
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        if (form.name.trim().split(/\s+/).length < 2) {
+        if (isSaving) return;
+
+        if (!usuario) {
+            setError('Não foi possível identificar o usuário autenticado.');
+            return;
+        }
+
+        if (currentForm.name.trim().split(/\s+/).length < 2) {
             setError('Informe seu nome completo.');
             return;
         }
@@ -162,15 +253,40 @@ export default function EditProfilePage() {
             return;
         }
 
-        setError('');
+        if (!currentForm.state || !currentForm.city) {
+            setError('Informe seu estado e município.');
+            return;
+        }
 
-        const profileData = {
-            ...form,
-            gender,
-            avatar: avatarPreview,
+        const selectedAvatar = avatarOptions.find((avatar) => avatar.src === avatarPreview);
+
+        if (!selectedAvatar) {
+            setError('Não foi possível identificar o avatar selecionado.');
+            return;
+        }
+
+        const dados: AtualizarPerfilRequest = {
+            nome: currentForm.name.trim(),
+            email: currentForm.email.trim(),
+            dataNascimento: currentForm.birthDate,
+            cep: currentForm.cep || null,
+            estado: currentForm.state || null,
+            cidade: currentForm.city || null,
+            genero: converterGeneroParaBackend(gender),
+            avatarId: selectedAvatar.id,
         };
 
-        console.log('Dados atualizados do perfil:', profileData);
+        setIsSaving(true);
+        setError('');
+
+        try {
+            await atualizarPerfil(dados);
+            navigate(-1);
+        } catch (err) {
+            setError(obterMensagemErro(err));
+        } finally {
+            setIsSaving(false);
+        }
     }
 
     return (
@@ -193,6 +309,7 @@ export default function EditProfilePage() {
                         variant="primary"
                         icon={<FiCamera />}
                         onClick={() => setAvatarModalOpen(true)}
+                        disabled={authLoading || !usuario}
                     >
                         Alterar avatar
                     </Button>
@@ -211,6 +328,7 @@ export default function EditProfilePage() {
                             variant="outline"
                             icon={<FiX />}
                             onClick={handleCancel}
+                            disabled={isSaving}
                         >
                             Cancelar
                         </Button>
@@ -220,8 +338,9 @@ export default function EditProfilePage() {
                             form="edit-profile-form"
                             variant="primary"
                             icon={<FiCheck />}
+                            disabled={isSaving || authLoading || !usuario}
                         >
-                            Salvar alterações
+                            {isSaving ? 'Salvando...' : 'Salvar alterações'}
                         </Button>
                     </div>
                 </div>
@@ -240,7 +359,7 @@ export default function EditProfilePage() {
                                 placeholder="Digite seu nome completo"
                                 icon={<FiUser />}
                                 autoComplete="name"
-                                value={form.name}
+                                value={currentForm.name}
                                 onChange={(event) => handleChange('name', event.target.value)}
                                 required
                             />
@@ -252,7 +371,7 @@ export default function EditProfilePage() {
                                 placeholder="seuemail@exemplo.com"
                                 icon={<FiMail />}
                                 autoComplete="email"
-                                value={form.email}
+                                value={currentForm.email}
                                 onChange={(event) => handleChange('email', event.target.value)}
                                 required
                             />
@@ -262,7 +381,7 @@ export default function EditProfilePage() {
                                 name="birthDate"
                                 type="date"
                                 icon={<FiCalendar />}
-                                value={form.birthDate}
+                                value={currentForm.birthDate}
                                 onChange={(event) => handleChange('birthDate', event.target.value)}
                                 required
                             />
@@ -273,7 +392,7 @@ export default function EditProfilePage() {
                                 type="text"
                                 placeholder="00000-000"
                                 icon={<FiMapPin />}
-                                value={form.cep}
+                                value={currentForm.cep}
                                 onChange={(event) => handleCepChange(event.target.value)}
                                 onBlur={handleCepBlur}
                                 maxLength={9}
@@ -300,7 +419,7 @@ export default function EditProfilePage() {
                                     <select
                                         id="profile-state"
                                         name="state"
-                                        value={form.state}
+                                        value={currentForm.state}
                                         onChange={(event) => handleStateChange(event.target.value)}
                                         disabled={loadingStates}
                                         required
@@ -331,15 +450,15 @@ export default function EditProfilePage() {
                                     <select
                                         id="profile-city"
                                         name="city"
-                                        value={form.city}
+                                        value={currentForm.city}
                                         onChange={(event) =>
                                             handleChange('city', event.target.value)
                                         }
-                                        disabled={!form.state || loadingMunicipalities}
+                                        disabled={!currentForm.state || loadingMunicipalities}
                                         required
                                     >
                                         <option value="">
-                                            {!form.state
+                                            {!currentForm.state
                                                 ? 'Selecione primeiro o estado'
                                                 : loadingMunicipalities
                                                   ? 'Carregando municípios...'
@@ -405,7 +524,10 @@ export default function EditProfilePage() {
                     avatars={avatarOptions}
                     currentAvatar={avatarPreview}
                     onClose={() => setAvatarModalOpen(false)}
-                    onSave={setAvatarPreview}
+                    onSave={(avatar) => {
+                        setAvatarPreviewOverride(avatar);
+                        setAvatarModalOpen(false);
+                    }}
                 />
             )}
         </main>
