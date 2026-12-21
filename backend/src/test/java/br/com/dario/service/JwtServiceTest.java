@@ -116,13 +116,13 @@ class JwtServiceTest {
     long validadeSegundos =
         Duration.between(claims.getIssuedAt(), claims.getExpiresAt()).toSeconds();
 
-    assertEquals(900L, validadeSegundos);
+    assertEquals(28800L, validadeSegundos);
     assertTrue(claims.getExpiresAt().isAfter(claims.getIssuedAt()));
   }
 
   @Test
   void deveRetornarTempoDeExpiracaoEmSegundos() {
-    assertEquals(900L, jwtService.getTempoExpiracaoSegundos());
+    assertEquals(28800L, jwtService.getTempoExpiracaoSegundos());
   }
 
   private void configurarUsuario(boolean admin) {
@@ -139,7 +139,7 @@ class JwtServiceTest {
             .header("alg", "HS256")
             .subject(usuarioId.toString())
             .issuedAt(agora)
-            .expiresAt(agora.plusSeconds(900))
+            .expiresAt(agora.plusSeconds(28800))
             .build();
 
     when(jwtEncoder.encode(any(JwtEncoderParameters.class))).thenReturn(jwt);

@@ -56,13 +56,13 @@ class AuthServiceTest {
 
     when(jwtService.gerarToken(usuario)).thenReturn("jwt-teste");
 
-    when(jwtService.getTempoExpiracaoSegundos()).thenReturn(900L);
+    when(jwtService.getTempoExpiracaoSegundos()).thenReturn(28800L);
 
     LoginResponse response = authService.login(request);
 
     assertEquals("Bearer", response.tokenType());
     assertEquals("jwt-teste", response.accessToken());
-    assertEquals(900L, response.expiresIn());
+    assertEquals(28800L, response.expiresIn());
     assertEquals(usuarioId, response.usuarioId());
     assertEquals("Usuário Teste", response.nome());
     assertEquals("teste@dario.com", response.email());
@@ -110,7 +110,7 @@ class AuthServiceTest {
 
     when(jwtService.gerarToken(usuario)).thenReturn("jwt-admin");
 
-    when(jwtService.getTempoExpiracaoSegundos()).thenReturn(900L);
+    when(jwtService.getTempoExpiracaoSegundos()).thenReturn(28800L);
 
     LoginResponse response = authService.login(request);
 

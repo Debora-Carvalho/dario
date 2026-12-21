@@ -20,6 +20,7 @@ public interface MovimentacaoXpRepository extends JpaRepository<MovimentacaoXp, 
       SELECT COALESCE(SUM(m.xp), 0)
       FROM MovimentacaoXp m
       WHERE m.usuario.id = :usuarioId
+      AND m.ativo = true
       """)
   Long somarXpPorUsuario(@Param("usuarioId") UUID usuarioId);
 }

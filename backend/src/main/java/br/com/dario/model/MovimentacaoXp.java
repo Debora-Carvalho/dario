@@ -41,6 +41,9 @@ public class MovimentacaoXp {
   @Column(nullable = false)
   private Integer xp;
 
+  @Column(nullable = false)
+  private boolean ativo = true;
+
   @Column(name = "data_registro", nullable = false)
   private OffsetDateTime dataRegistro;
 
@@ -56,5 +59,6 @@ public class MovimentacaoXp {
     this.origem = origem;
     this.referenciaId = referenciaId;
     this.xp = xp;
+    this.ativo = true;
   }
 }

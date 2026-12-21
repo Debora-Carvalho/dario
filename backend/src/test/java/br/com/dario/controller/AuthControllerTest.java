@@ -45,7 +45,7 @@ class AuthControllerTest {
 
     LoginResponse response =
         new LoginResponse(
-            "Bearer", "jwt-teste", 900L, usuarioId, "Usuário Teste", "teste@dario.com", false);
+            "Bearer", "jwt-teste", 28800L, usuarioId, "Usuário Teste", "teste@dario.com", false);
 
     when(authService.login(any(LoginRequest.class))).thenReturn(response);
 
@@ -63,7 +63,7 @@ class AuthControllerTest {
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.tokenType").value("Bearer"))
         .andExpect(jsonPath("$.accessToken").value("jwt-teste"))
-        .andExpect(jsonPath("$.expiresIn").value(900))
+        .andExpect(jsonPath("$.expiresIn").value(28800))
         .andExpect(jsonPath("$.usuarioId").value(usuarioId.toString()))
         .andExpect(jsonPath("$.nome").value("Usuário Teste"))
         .andExpect(jsonPath("$.email").value("teste@dario.com"))

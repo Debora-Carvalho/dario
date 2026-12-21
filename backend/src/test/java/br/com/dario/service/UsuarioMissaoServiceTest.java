@@ -203,6 +203,7 @@ class UsuarioMissaoServiceTest {
     verify(usuarioMissaoRepository).save(atribuicao);
 
     verify(movimentacaoXpService).registrar(usuario, OrigemXp.MISSAO, 1, 50);
+    verify(movimentacaoXpService, never()).desativar(any(), any(), any());
   }
 
   @Test
@@ -251,7 +252,7 @@ class UsuarioMissaoServiceTest {
   }
 
   @Test
-  void naoDeveAlterarStatusDeMissaoJaConcluida() {
+  void deveDesmarcarMissaoConcluidaEDesativarXp() {
     Missao missao = criarMissao(1, CategoriaMissao.EXERCICIO);
 
     UsuarioMissao atribuicao = criarAtribuicao(1, missao, StatusMissao.CONCLUIDA);
@@ -261,9 +262,93 @@ class UsuarioMissaoServiceTest {
     when(usuarioMissaoRepository.findByIdAndUsuarioId(1, usuarioId))
         .thenReturn(Optional.of(atribuicao));
 
+    when(usuarioMissaoRepository.save(any(UsuarioMissao.class)))
+        .thenAnswer(invocation -> invocation.getArgument(0));
+
+    UsuarioMissaoResponse response = usuarioMissaoService.atualizarStatus(usuarioId, 1, request);
+
+    assertEquals(StatusMissao.PENDENTE, response.status());
+
+    verify(movimentacaoXpService).desativar(usuario, OrigemXp.MISSAO, 1);
+    verify(movimentacaoXpService, never()).registrar(any(), any(), any(), any());
+    verify(usuarioMissaoRepository).save(atribuicao);
+  }
+
+  @Test
+  void devePermitirConcluirNovamenteMissaoQueFoiDesmarcada() {
+    Missao missao = criarMissao(1, CategoriaMissao.EXERCICIO);
+
+    UsuarioMissao atribuicao = criarAtribuicao(1, missao, StatusMissao.PENDENTE);
+
+    AtualizarStatusMissaoRequest request = new AtualizarStatusMissaoRequest(StatusMissao.CONCLUIDA);
+
+    when(usuarioMissaoRepository.findByIdAndUsuarioId(1, usuarioId))
+        .thenReturn(Optional.of(atribuicao));
+
+    when(usuarioMissaoRepository.save(any(UsuarioMissao.class)))
+        .thenAnswer(invocation -> invocation.getArgument(0));
+
+    UsuarioMissaoResponse response = usuarioMissaoService.atualizarStatus(usuarioId, 1, request);
+
+    assertEquals(StatusMissao.CONCLUIDA, response.status());
+
+    verify(movimentacaoXpService).registrar(usuario, OrigemXp.MISSAO, 1, 50);
+    verify(movimentacaoXpService, never()).desativar(any(), any(), any());
+  }
+
+  @Test
+  void naoDeveAlterarMissaoConcluidaDiretamenteParaIgnorada() {
+    Missao missao = criarMissao(1, CategoriaMissao.EXERCICIO);
+
+    UsuarioMissao atribuicao = criarAtribuicao(1, missao, StatusMissao.CONCLUIDA);
+
+    AtualizarStatusMissaoRequest request = new AtualizarStatusMissaoRequest(StatusMissao.IGNORADA);
+
+    when(usuarioMissaoRepository.findByIdAndUsuarioId(1, usuarioId))
+        .thenReturn(Optional.of(atribuicao));
+
     assertThrows(
         IllegalStateException.class,
         () -> usuarioMissaoService.atualizarStatus(usuarioId, 1, request));
+
+    verify(usuarioMissaoRepository, never()).save(any(UsuarioMissao.class));
+    verifyNoInteractions(movimentacaoXpService);
+  }
+
+  @Test
+  void naoDeveAlterarMissaoConcluidaDiretamenteParaParcialmenteRealizada() {
+    Missao missao = criarMissao(1, CategoriaMissao.EXERCICIO);
+
+    UsuarioMissao atribuicao = criarAtribuicao(1, missao, StatusMissao.CONCLUIDA);
+
+    AtualizarStatusMissaoRequest request =
+        new AtualizarStatusMissaoRequest(StatusMissao.PARCIALMENTE_REALIZADA);
+
+    when(usuarioMissaoRepository.findByIdAndUsuarioId(1, usuarioId))
+        .thenReturn(Optional.of(atribuicao));
+
+    assertThrows(
+        IllegalStateException.class,
+        () -> usuarioMissaoService.atualizarStatus(usuarioId, 1, request));
+
+    verify(usuarioMissaoRepository, never()).save(any(UsuarioMissao.class));
+    verifyNoInteractions(movimentacaoXpService);
+  }
+
+  @Test
+  void naoDeveAlterarAtribuicaoQuandoStatusForOMesmo() {
+    Missao missao = criarMissao(1, CategoriaMissao.EXERCICIO);
+
+    UsuarioMissao atribuicao = criarAtribuicao(1, missao, StatusMissao.CONCLUIDA);
+
+    AtualizarStatusMissaoRequest request = new AtualizarStatusMissaoRequest(StatusMissao.CONCLUIDA);
+
+    when(usuarioMissaoRepository.findByIdAndUsuarioId(1, usuarioId))
+        .thenReturn(Optional.of(atribuicao));
+
+    UsuarioMissaoResponse response = usuarioMissaoService.atualizarStatus(usuarioId, 1, request);
+
+    assertEquals(StatusMissao.CONCLUIDA, response.status());
 
     verify(usuarioMissaoRepository, never()).save(any(UsuarioMissao.class));
     verifyNoInteractions(movimentacaoXpService);

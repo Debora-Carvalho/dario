@@ -101,15 +101,28 @@ public class UsuarioMissaoService {
             .orElseThrow(
                 () -> new RecursoNaoEncontradoException("Atribuição de missão não encontrada."));
 
-    if (usuarioMissao.getStatus() == StatusMissao.CONCLUIDA) {
-      throw new IllegalStateException("Uma missão concluída não pode ter seu status alterado.");
+    StatusMissao statusAtual = usuarioMissao.getStatus();
+    StatusMissao novoStatus = request.status();
+
+    if (statusAtual == novoStatus) {
+      return UsuarioMissaoResponse.fromEntity(usuarioMissao);
     }
 
-    usuarioMissao.setStatus(request.status());
+    if (statusAtual == StatusMissao.CONCLUIDA && novoStatus != StatusMissao.PENDENTE) {
+      throw new IllegalStateException(
+          "Uma missão concluída só pode voltar para o status pendente.");
+    }
+
+    if (statusAtual == StatusMissao.CONCLUIDA && novoStatus == StatusMissao.PENDENTE) {
+      movimentacaoXpService.desativar(
+          usuarioMissao.getUsuario(), OrigemXp.MISSAO, usuarioMissao.getId());
+    }
+
+    usuarioMissao.setStatus(novoStatus);
 
     UsuarioMissao atualizada = usuarioMissaoRepository.save(usuarioMissao);
 
-    if (request.status() == StatusMissao.CONCLUIDA) {
+    if (novoStatus == StatusMissao.CONCLUIDA) {
       movimentacaoXpService.registrar(
           atualizada.getUsuario(),
           OrigemXp.MISSAO,

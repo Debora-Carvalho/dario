@@ -71,6 +71,7 @@ class MovimentacaoXpServiceTest {
     assertEquals(OrigemXp.MISSAO, response.origem());
     assertEquals(1, response.referenciaId());
     assertEquals(50, response.xp());
+    assertTrue(response.ativo());
 
     verify(movimentacaoXpRepository).save(any(MovimentacaoXp.class));
   }
@@ -87,8 +88,29 @@ class MovimentacaoXpServiceTest {
 
     assertEquals(1, response.id());
     assertEquals(50, response.xp());
+    assertTrue(response.ativo());
 
     verify(movimentacaoXpRepository, never()).save(any(MovimentacaoXp.class));
+  }
+
+  @Test
+  void deveReativarMovimentacaoExistente() {
+    MovimentacaoXp existente = criarMovimentacao(1, OrigemXp.MISSAO, 1, 50);
+    existente.setAtivo(false);
+
+    when(movimentacaoXpRepository.findByOrigemAndReferenciaId(OrigemXp.MISSAO, 1))
+        .thenReturn(Optional.of(existente));
+
+    when(movimentacaoXpRepository.save(existente)).thenReturn(existente);
+
+    MovimentacaoXpResponse response =
+        movimentacaoXpService.registrar(usuario, OrigemXp.MISSAO, 1, 50);
+
+    assertTrue(existente.isAtivo());
+    assertTrue(response.ativo());
+    assertEquals(1, response.id());
+
+    verify(movimentacaoXpRepository).save(existente);
   }
 
   @Test
@@ -108,6 +130,51 @@ class MovimentacaoXpServiceTest {
     assertThrows(
         IllegalStateException.class,
         () -> movimentacaoXpService.registrar(usuario, OrigemXp.MISSAO, 1, 50));
+
+    verify(movimentacaoXpRepository, never()).save(any(MovimentacaoXp.class));
+  }
+
+  @Test
+  void deveDesativarMovimentacaoXp() {
+    MovimentacaoXp existente = criarMovimentacao(1, OrigemXp.MISSAO, 1, 50);
+
+    when(movimentacaoXpRepository.findByOrigemAndReferenciaId(OrigemXp.MISSAO, 1))
+        .thenReturn(Optional.of(existente));
+
+    movimentacaoXpService.desativar(usuario, OrigemXp.MISSAO, 1);
+
+    assertFalse(existente.isAtivo());
+
+    verify(movimentacaoXpRepository).save(existente);
+  }
+
+  @Test
+  void naoDeveDesativarMovimentacaoInexistente() {
+    when(movimentacaoXpRepository.findByOrigemAndReferenciaId(OrigemXp.MISSAO, 1))
+        .thenReturn(Optional.empty());
+
+    assertThrows(
+        IllegalStateException.class,
+        () -> movimentacaoXpService.desativar(usuario, OrigemXp.MISSAO, 1));
+
+    verify(movimentacaoXpRepository, never()).save(any(MovimentacaoXp.class));
+  }
+
+  @Test
+  void naoDeveDesativarMovimentacaoDeOutroUsuario() {
+    Usuario outroUsuario =
+        new Usuario("Outro Usuário", "outro@dario.com", "senha", LocalDate.of(1999, 1, 1));
+
+    outroUsuario.setId(UUID.randomUUID());
+
+    MovimentacaoXp existente = new MovimentacaoXp(outroUsuario, OrigemXp.MISSAO, 1, 50);
+
+    when(movimentacaoXpRepository.findByOrigemAndReferenciaId(OrigemXp.MISSAO, 1))
+        .thenReturn(Optional.of(existente));
+
+    assertThrows(
+        IllegalStateException.class,
+        () -> movimentacaoXpService.desativar(usuario, OrigemXp.MISSAO, 1));
 
     verify(movimentacaoXpRepository, never()).save(any(MovimentacaoXp.class));
   }
@@ -144,10 +211,11 @@ class MovimentacaoXpServiceTest {
 
   @Test
   void deveBuscarHistoricoDeXpDoUsuario() {
-    List<MovimentacaoXp> movimentacoes =
-        List.of(
-            criarMovimentacao(2, OrigemXp.MISSAO, 2, 100),
-            criarMovimentacao(1, OrigemXp.EXERCICIO, 1, 50));
+    MovimentacaoXp ativa = criarMovimentacao(2, OrigemXp.MISSAO, 2, 100);
+    MovimentacaoXp inativa = criarMovimentacao(1, OrigemXp.EXERCICIO, 1, 50);
+    inativa.setAtivo(false);
+
+    List<MovimentacaoXp> movimentacoes = List.of(ativa, inativa);
 
     when(movimentacaoXpRepository.findByUsuarioIdOrderByDataRegistroDesc(usuarioId))
         .thenReturn(movimentacoes);
@@ -158,9 +226,11 @@ class MovimentacaoXpServiceTest {
 
     assertEquals(2, response.get(0).id());
     assertEquals(100, response.get(0).xp());
+    assertTrue(response.get(0).ativo());
 
     assertEquals(1, response.get(1).id());
     assertEquals(50, response.get(1).xp());
+    assertFalse(response.get(1).ativo());
 
     verify(movimentacaoXpRepository).findByUsuarioIdOrderByDataRegistroDesc(usuarioId);
   }

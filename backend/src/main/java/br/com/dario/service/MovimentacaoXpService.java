@@ -45,6 +45,11 @@ public class MovimentacaoXpService {
                     "Esta referência de XP já está vinculada a outro usuário.");
               }
 
+              if (!existente.isAtivo()) {
+                existente.setAtivo(true);
+                existente = movimentacaoXpRepository.save(existente);
+              }
+
               return MovimentacaoXpResponse.fromEntity(existente);
             })
         .orElseGet(
@@ -55,6 +60,31 @@ public class MovimentacaoXpService {
 
               return MovimentacaoXpResponse.fromEntity(salva);
             });
+  }
+
+  @Transactional
+  public void desativar(Usuario usuario, OrigemXp origem, Integer referenciaId) {
+
+    if (usuario == null || usuario.getId() == null) {
+      throw new IllegalArgumentException("Usuário inválido para desativar XP.");
+    }
+
+    if (origem == null || referenciaId == null) {
+      throw new IllegalArgumentException("Origem e referência são obrigatórias.");
+    }
+
+    MovimentacaoXp movimentacao =
+        movimentacaoXpRepository
+            .findByOrigemAndReferenciaId(origem, referenciaId)
+            .orElseThrow(() -> new IllegalStateException("Movimentação de XP não encontrada."));
+
+    if (!movimentacao.getUsuario().getId().equals(usuario.getId())) {
+      throw new IllegalStateException("Esta movimentação de XP não pertence ao usuário informado.");
+    }
+
+    movimentacao.setAtivo(false);
+
+    movimentacaoXpRepository.save(movimentacao);
   }
 
   @Transactional(readOnly = true)
