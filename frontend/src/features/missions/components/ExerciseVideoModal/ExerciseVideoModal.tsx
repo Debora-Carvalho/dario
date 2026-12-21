@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { FiExternalLink, FiX } from 'react-icons/fi';
 
-import type { Exercise } from '../../types/exercise.types';
+import type { Exercise } from '../../../../types/exercise.types';
 
 import './ExerciseVideoModal.css';
 
