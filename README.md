@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://seu-projeto.vercel.app">
+  <a href="https://dario-saude.vercel.app/">
     <img src="https://img.shields.io/badge/Acessar%20plataforma-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Acessar plataforma na Vercel" />
   </a>
   <a href="https://sua-api.com/swagger-ui/index.html">
@@ -17,7 +17,11 @@
   </a>
 </p>
 
-> **Links de acesso:** substitua `https://seu-projeto.vercel.app` e `https://sua-api.com/swagger-ui/index.html` pelos endereços publicados da aplicação e da API.
+**Respositório do Github:** https://github.com/Debora-Carvalho/dario
+
+**Link de acesso à Plataforma:** https://dario-saude.vercel.app/
+
+**Link de acesso à API (Swagger):** https://dario-api-mwk6.onrender.com/swagger-ui/index.html
 
 <h2>
   <img src=".github/assets/icon-dario-sobre.png" width="28" alt="" />
@@ -59,15 +63,15 @@ Os requisitos também mencionam hidratação como diário independente, desafios
   Tecnologias
 </h2>
 
-| Camada | Tecnologias |
-|---|---|
-| Frontend | React, TypeScript, Vite, React Router, Axios e Leaflet |
-| Hospedagem do frontend | Vercel |
-| Backend | Java 25, Spring Boot 4.2, Spring Web, Spring Data JPA e Spring Security |
-| Persistência e migrations | PostgreSQL, Neon, Hibernate e Flyway |
-| API | REST, Springdoc OpenAPI e Swagger UI |
-| Testes backend | JUnit e Mockito |
-| Ferramentas backend | Maven e Google Java Format via Spotless |
+| Camada                    | Tecnologias                                                             |
+| ------------------------- | ----------------------------------------------------------------------- |
+| Frontend                  | React, TypeScript, Vite, React Router, Axios e Leaflet                  |
+| Hospedagem do frontend    | Vercel                                                                  |
+| Backend                   | Java 25, Spring Boot 4.2, Spring Web, Spring Data JPA e Spring Security |
+| Persistência e migrations | PostgreSQL, Neon, Hibernate e Flyway                                    |
+| API                       | REST, Springdoc OpenAPI e Swagger UI                                    |
+| Testes backend            | JUnit e Mockito                                                         |
+| Ferramentas backend       | Maven e Google Java Format via Spotless                                 |
 
 <h2>
   <img src=".github/assets/icon_arquitetura.png" width="25" alt="" />
