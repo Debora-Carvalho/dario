@@ -109,6 +109,16 @@ export default function EventsPage() {
         [filteredEvents, today]
     );
 
+    console.table(
+        upcomingEvents.map((event) => ({
+            id: event.id,
+            title: event.title,
+            date: event.date,
+            time: event.time,
+            category: event.category,
+        }))
+    );
+
     function changeMonth(direction: number) {
         setCurrentMonth(
             (current) => new Date(current.getFullYear(), current.getMonth() + direction, 1)

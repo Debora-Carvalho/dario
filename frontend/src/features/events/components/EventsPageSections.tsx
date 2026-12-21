@@ -16,6 +16,8 @@ import { formatDate, formatMonth, parseDate, weekdays } from '../data/eventsData
 
 import type { EventFilter, HealthCampaign, UserEvent } from '../../../types/events.types';
 
+import './EventsPageSections.css';
+
 interface CampaignIndicatorProps {
     color: string;
 }
@@ -113,6 +115,18 @@ interface EventsCalendarProps {
     getCampaignsForDay: (date: string) => HealthCampaign[];
 }
 
+interface EventsCalendarProps {
+    currentMonth: Date;
+    calendarDays: (string | null)[];
+    selectedDate: string;
+    today: string;
+    activeFilter: EventFilter;
+    onMonthChange: (direction: number) => void;
+    onDateSelect: (date: string) => void;
+    getEventsForDay: (date: string) => UserEvent[];
+    getCampaignsForDay: (date: string) => HealthCampaign[];
+}
+
 export function EventsCalendar({
     currentMonth,
     calendarDays,
@@ -162,11 +176,12 @@ export function EventsCalendar({
                     const dayEvents = getEventsForDay(date);
                     const dayCampaigns = getCampaignsForDay(date);
 
-                    const hasEvents =
-                        dayEvents.length > 0 ||
-                        (activeFilter !== 'mine' &&
-                            activeFilter !== 'public' &&
-                            dayCampaigns.length > 0);
+                    const hasEvents = dayEvents.length > 0;
+
+                    const hasCampaigns =
+                        activeFilter !== 'mine' &&
+                        activeFilter !== 'public' &&
+                        dayCampaigns.length > 0;
 
                     return (
                         <button
@@ -177,6 +192,7 @@ export function EventsCalendar({
                                 selectedDate === date ? 'selected' : '',
                                 today === date ? 'today' : '',
                                 hasEvents ? 'has-events' : '',
+                                hasCampaigns ? 'has-campaigns' : '',
                             ]
                                 .filter(Boolean)
                                 .join(' ')}
@@ -185,7 +201,6 @@ export function EventsCalendar({
                             aria-pressed={selectedDate === date}
                         >
                             <span>{parseDate(date).getDate()}</span>
-                            {hasEvents && <span className="calendar-day-indicator" />}
                         </button>
                     );
                 })}
@@ -199,7 +214,12 @@ export function EventsCalendar({
 
                 <span>
                     <i className="legend-event" />
-                    Eventos e campanhas
+                    Eventos
+                </span>
+
+                <span>
+                    <i className="legend-campaign" />
+                    Campanhas
                 </span>
             </div>
         </section>

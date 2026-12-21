@@ -1,0 +1,165 @@
+.upcoming-events-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.upcoming-events-section .events-section-heading p {
+    margin-top: 8px;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.upcoming-events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.upcoming-event-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    padding: 17px 20px;
+    border-radius: 18px;
+    background: var(--color-surface);
+}
+
+.upcoming-event-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 58px;
+    min-height: 58px;
+    border-radius: 14px;
+    background: var(--color-background);
+    color: var(--color-primary);
+}
+
+.upcoming-event-date strong {
+    font-size: 1.4rem;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.upcoming-event-date span {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+.upcoming-event-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.upcoming-event-info h3 {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.upcoming-event-info span {
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--color-text-secondary);
+    font-size: 0.78rem;
+}
+
+.upcoming-event-item > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    color: var(--color-text-secondary);
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.upcoming-event-item > button:hover {
+    background: var(--color-background);
+    color: var(--color-primary);
+}
+
+.upcoming-events-empty {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+}
+
+.upcoming-events-empty svg {
+    flex-shrink: 0;
+    color: var(--color-primary);
+    font-size: 1.5rem;
+}
+
+.calendar-day.has-events:not(.selected) {
+    background: #fff0c2;
+    color: #795b19;
+}
+
+.calendar-day.has-events:not(.selected):hover {
+    background: #ffe7a0;
+}
+
+.calendar-day-indicator {
+    position: absolute;
+    bottom: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-primary);
+}
+
+.calendar-day.has-campaigns:not(.has-events) .calendar-day-indicator {
+    background: #c49a5a;
+}
+
+.calendar-day.selected .calendar-day-indicator {
+    background: var(--color-surface);
+}
+
+.calendar-legend .legend-today {
+    background: var(--color-primary);
+}
+
+.calendar-legend .legend-event {
+    background: #e8bd55;
+}
+
+.calendar-legend .legend-campaign {
+    background: #c49a5a;
+}
+
+@media (max-width: 700px) {
+    .upcoming-event-item {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .upcoming-event-date {
+        width: 50px;
+        min-height: 52px;
+    }
+
+    .upcoming-event-info h3 {
+        font-size: 0.86rem;
+    }
+}
