@@ -20,7 +20,7 @@ const sectionAnimation = {
 };
 
 export default function WelcomePage() {
-    useDocumentTitle('Bem-vindo');
+    useDocumentTitle('Comece aqui');
 
     return (
         <main className="welcome-page">

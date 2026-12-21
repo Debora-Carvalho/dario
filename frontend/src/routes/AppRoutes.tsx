@@ -23,6 +23,7 @@ import EventsPage from '../features/events/pages/EventsPage/EventsPage';
 import HelpPage from '../features/policies/pages/HelpPage/HelpPage';
 import TermsPage from '../features/policies/pages/TermsPage/TermsPage';
 import PrivacyPage from '../features/policies/pages/PrivacyPage/PrivacyPage';
+import NotFoundPage from '../features/notFound/pages/NotFoundPage';
 
 import PageTransitionProvider from '../contexts/PageTransitionProvider';
 
@@ -64,6 +65,8 @@ export default function AppRoutes() {
 
                         <Route path={paths.profileEdit} element={<EditProfilePage />} />
                     </Route>
+
+                    <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </PageTransitionProvider>
         </BrowserRouter>

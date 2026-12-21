@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class JwtService {
 
-  private static final long TEMPO_EXPIRACAO_MINUTOS = 15;
+  private static final long TEMPO_EXPIRACAO_MINUTOS = 480;
 
   private final JwtEncoder jwtEncoder;
 
