@@ -1,0 +1,15 @@
+name: Keep Render Alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping DARIO API
+        run: |
+          curl -fsS https://dario-api-mwk6.onrender.com/v3/api-docs > /dev/null
