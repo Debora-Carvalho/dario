@@ -5,6 +5,8 @@ import ExerciseCard from '../../components/ExerciseCard/ExerciseCard';
 import ExerciseFilterModal from '../../components/ExerciseFilterModal/ExerciseFilterModal';
 import ExerciseFormModal from '../../components/ExerciseFormModal/ExerciseFormModal';
 import ExerciseVideoModal from '../../components/ExerciseVideoModal/ExerciseVideoModal';
+import ExerciseSessionModal from '../../components/ExerciseSessionModal/ExerciseSessionModal';
+import exerciseActivityService from '../../../../services/exerciseActivityService';
 
 import type { Exercise, ExerciseCategory, ExerciseInput } from '../../../../types/exercise.types';
 
@@ -75,6 +77,14 @@ export default function HomeExercisesPage() {
 
         setOperationError(null);
         handleCloseForm();
+    }
+
+    async function handleCompleteExercise(exercise: Exercise) {
+        if (!usuario) {
+            throw new Error('Usuário não autenticado.');
+        }
+
+        await exerciseActivityService.registrar(usuario.id, Number(exercise.id));
     }
 
     function handleEditExercise(exercise: Exercise) {
@@ -223,6 +233,14 @@ export default function HomeExercisesPage() {
                     exercise={editingExercise}
                     onClose={handleCloseForm}
                     onSave={handleSaveExercise}
+                />
+            )}
+
+            {startingExercise && (
+                <ExerciseSessionModal
+                    exercise={startingExercise}
+                    onClose={() => setStartingExercise(null)}
+                    onComplete={handleCompleteExercise}
                 />
             )}
 

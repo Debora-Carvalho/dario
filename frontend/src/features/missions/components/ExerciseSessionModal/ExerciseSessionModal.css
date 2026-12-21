@@ -1,0 +1,277 @@
+.exercise-session-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgb(0 0 0 / 60%);
+    backdrop-filter: blur(5px);
+}
+
+.exercise-session-modal {
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 22px;
+    background: var(--color-surface);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
+}
+
+.exercise-session-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.exercise-session-header > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.exercise-session-header > div > span {
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.exercise-session-header h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: clamp(20px, 4vw, 25px);
+}
+
+.exercise-session-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.exercise-session-close:hover:not(:disabled) {
+    background: var(--color-border);
+}
+
+.exercise-session-close:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.exercise-session-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.exercise-session-information {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.exercise-session-information span {
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: var(--color-background-nav);
+    color: var(--color-text-nav);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.exercise-session-description {
+    max-width: 490px;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.exercise-session-materials {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.exercise-session-materials strong {
+    color: var(--color-text);
+    font-size: 13px;
+}
+
+.exercise-session-materials span {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+.exercise-session-video {
+    margin-top: 16px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.exercise-session-video:hover {
+    text-decoration: underline;
+}
+
+.exercise-session-timer-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 145px;
+    margin-top: 25px;
+}
+
+.exercise-session-status {
+    max-width: 440px;
+    min-height: 42px;
+    margin: 12px 0 0;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.exercise-session-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.exercise-session-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-primary) 15%, var(--color-surface));
+    color: var(--color-primary);
+    font-size: 27px;
+}
+
+.exercise-session-success strong {
+    color: var(--color-text);
+    font-size: 18px;
+}
+
+.exercise-session-success > span:last-child {
+    color: var(--color-primary);
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.exercise-session-error {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid #f2b8b5;
+    border-radius: 10px;
+    background: #fef3f2;
+    color: #b42318;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.exercise-session-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.exercise-session-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 145px;
+    min-height: 48px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.exercise-session-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.exercise-session-button.primary {
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.exercise-session-button.secondary {
+    background: var(--color-background-nav);
+    color: var(--color-text-nav);
+}
+
+.exercise-session-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.exercise-session-button:focus-visible,
+.exercise-session-close:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .exercise-session-overlay {
+        padding: 10px;
+    }
+
+    .exercise-session-modal {
+        max-height: 94vh;
+        padding: 22px 18px;
+    }
+
+    .exercise-session-controls {
+        flex-direction: column;
+    }
+
+    .exercise-session-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .exercise-session-button {
+        transition: none;
+    }
+}
