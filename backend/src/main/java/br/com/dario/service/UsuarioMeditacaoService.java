@@ -1,6 +1,7 @@
 package br.com.dario.service;
 
 import br.com.dario.dto.usuarioMeditacao.UsuarioMeditacaoResponse;
+import br.com.dario.enums.OrigemXp;
 import br.com.dario.exception.RecursoNaoEncontradoException;
 import br.com.dario.model.Meditacao;
 import br.com.dario.model.Usuario;
@@ -17,18 +18,26 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class UsuarioMeditacaoService {
 
+  private static final int XP_POR_MEDITACAO = 20;
+
   private final UsuarioMeditacaoRepository usuarioMeditacaoRepository;
   private final MeditacaoRepository meditacaoRepository;
   private final UsuarioRepository usuarioRepository;
+  private final MovimentacaoXpService movimentacaoXpService;
+  private final UsuarioDiaAtividadeService usuarioDiaAtividadeService;
 
   public UsuarioMeditacaoService(
       UsuarioMeditacaoRepository usuarioMeditacaoRepository,
       MeditacaoRepository meditacaoRepository,
-      UsuarioRepository usuarioRepository) {
+      UsuarioRepository usuarioRepository,
+      MovimentacaoXpService movimentacaoXpService,
+      UsuarioDiaAtividadeService usuarioDiaAtividadeService) {
 
     this.usuarioMeditacaoRepository = usuarioMeditacaoRepository;
     this.meditacaoRepository = meditacaoRepository;
     this.usuarioRepository = usuarioRepository;
+    this.movimentacaoXpService = movimentacaoXpService;
+    this.usuarioDiaAtividadeService = usuarioDiaAtividadeService;
   }
 
   @Transactional
@@ -53,6 +62,10 @@ public class UsuarioMeditacaoService {
     realizacao.setMeditacao(meditacao);
 
     UsuarioMeditacao salva = usuarioMeditacaoRepository.save(realizacao);
+
+    movimentacaoXpService.registrar(usuario, OrigemXp.MEDITACAO, salva.getId(), XP_POR_MEDITACAO);
+
+    usuarioDiaAtividadeService.registrarDiaAtivo(usuarioId);
 
     return toResponse(salva);
   }

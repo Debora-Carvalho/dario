@@ -46,7 +46,7 @@
     border-radius: 30px;
 
     background-color: var(--color-background-nav);
-    color: var(--color-primary);
+    color: var(--color-text-nav);
 
     font-size: 0.85rem;
     font-weight: 800;

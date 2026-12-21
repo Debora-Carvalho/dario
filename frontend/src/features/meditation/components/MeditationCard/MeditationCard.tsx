@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react';
 import { FiArrowRight, FiClock } from 'react-icons/fi';
-
-import type { MeditationSession } from '../../data/meditationSessions';
-
+import type { MeditationSession } from '../../../../types/meditation.types';
 import './MeditationCard.css';
 
 interface MeditationCardProps {
@@ -23,7 +21,6 @@ export default function MeditationCard({ session, icon, onSelect }: MeditationCa
 
             <div className="meditation-card-content">
                 <h2>{session.title}</h2>
-
                 <p>{session.description}</p>
 
                 <div className="meditation-card-duration">

@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import br.com.dario.dto.usuarioMeditacao.UsuarioMeditacaoResponse;
+import br.com.dario.enums.OrigemXp;
 import br.com.dario.exception.RecursoNaoEncontradoException;
 import br.com.dario.model.Meditacao;
 import br.com.dario.model.Usuario;
@@ -36,6 +37,10 @@ class UsuarioMeditacaoServiceTest {
 
   @Mock private UsuarioRepository usuarioRepository;
 
+  @Mock private MovimentacaoXpService movimentacaoXpService;
+
+  @Mock private UsuarioDiaAtividadeService usuarioDiaAtividadeService;
+
   @InjectMocks private UsuarioMeditacaoService usuarioMeditacaoService;
 
   private UUID usuarioId;
@@ -59,7 +64,7 @@ class UsuarioMeditacaoServiceTest {
   }
 
   @Test
-  void deveRegistrarMeditacaoComSucesso() {
+  void deveRegistrarMeditacaoConcederXpERegistrarDiaAtivo() {
     when(usuarioRepository.findById(usuarioId)).thenReturn(Optional.of(usuario));
     when(meditacaoRepository.findById(1)).thenReturn(Optional.of(meditacao));
     configurarSave();
@@ -67,12 +72,15 @@ class UsuarioMeditacaoServiceTest {
     UsuarioMeditacaoResponse response = usuarioMeditacaoService.registrar(usuarioId, 1);
 
     assertNotNull(response);
+    assertEquals(1, response.getId());
     assertEquals(1, response.getMeditacaoId());
     assertEquals("Respire e relaxe", response.getTitulo());
     assertEquals(3, response.getDuracaoMinutos());
     assertNotNull(response.getDataRealizacao());
 
     verify(usuarioMeditacaoRepository).save(any(UsuarioMeditacao.class));
+    verify(movimentacaoXpService).registrar(usuario, OrigemXp.MEDITACAO, 1, 20);
+    verify(usuarioDiaAtividadeService).registrarDiaAtivo(usuarioId);
   }
 
   @Test
@@ -82,7 +90,6 @@ class UsuarioMeditacaoServiceTest {
     configurarSave();
 
     UsuarioMeditacaoResponse primeiraRealizacao = usuarioMeditacaoService.registrar(usuarioId, 1);
-
     UsuarioMeditacaoResponse segundaRealizacao = usuarioMeditacaoService.registrar(usuarioId, 1);
 
     assertNotNull(primeiraRealizacao);
@@ -90,6 +97,11 @@ class UsuarioMeditacaoServiceTest {
 
     verify(usuarioMeditacaoRepository, org.mockito.Mockito.times(2))
         .save(any(UsuarioMeditacao.class));
+
+    verify(movimentacaoXpService, org.mockito.Mockito.times(2))
+        .registrar(usuario, OrigemXp.MEDITACAO, 1, 20);
+
+    verify(usuarioDiaAtividadeService, org.mockito.Mockito.times(2)).registrarDiaAtivo(usuarioId);
   }
 
   @Test
@@ -101,6 +113,8 @@ class UsuarioMeditacaoServiceTest {
 
     verify(meditacaoRepository, never()).findById(any());
     verify(usuarioMeditacaoRepository, never()).save(any());
+    verify(movimentacaoXpService, never()).registrar(any(), any(), any(), any());
+    verify(usuarioDiaAtividadeService, never()).registrarDiaAtivo(any());
   }
 
   @Test
@@ -113,6 +127,8 @@ class UsuarioMeditacaoServiceTest {
         () -> usuarioMeditacaoService.registrar(usuarioId, 99));
 
     verify(usuarioMeditacaoRepository, never()).save(any());
+    verify(movimentacaoXpService, never()).registrar(any(), any(), any(), any());
+    verify(usuarioDiaAtividadeService, never()).registrarDiaAtivo(any());
   }
 
   @Test
@@ -126,6 +142,25 @@ class UsuarioMeditacaoServiceTest {
         IllegalArgumentException.class, () -> usuarioMeditacaoService.registrar(usuarioId, 1));
 
     verify(usuarioMeditacaoRepository, never()).save(any());
+    verify(movimentacaoXpService, never()).registrar(any(), any(), any(), any());
+    verify(usuarioDiaAtividadeService, never()).registrarDiaAtivo(any());
+  }
+
+  @Test
+  void naoDeveRegistrarDiaAtivoQuandoConcessaoDeXpFalhar() {
+    when(usuarioRepository.findById(usuarioId)).thenReturn(Optional.of(usuario));
+    when(meditacaoRepository.findById(1)).thenReturn(Optional.of(meditacao));
+    configurarSave();
+
+    org.mockito.Mockito.doThrow(new IllegalStateException("Falha ao conceder XP"))
+        .when(movimentacaoXpService)
+        .registrar(usuario, OrigemXp.MEDITACAO, 1, 20);
+
+    assertThrows(
+        IllegalStateException.class, () -> usuarioMeditacaoService.registrar(usuarioId, 1));
+
+    verify(usuarioMeditacaoRepository).save(any(UsuarioMeditacao.class));
+    verify(usuarioDiaAtividadeService, never()).registrarDiaAtivo(any());
   }
 
   @Test
@@ -147,7 +182,6 @@ class UsuarioMeditacaoServiceTest {
   @Test
   void deveListarMeditacoesPorData() {
     LocalDate data = LocalDate.of(2026, 12, 18);
-
     UsuarioMeditacao realizacao = criarRealizacao(1, data);
 
     when(usuarioRepository.existsById(usuarioId)).thenReturn(true);
@@ -228,7 +262,7 @@ class UsuarioMeditacaoServiceTest {
   }
 
   private void configurarSave() {
-    when(usuarioMeditacaoRepository.save(any(UsuarioMeditacao.class)))
+    org.mockito.Mockito.when(usuarioMeditacaoRepository.save(any(UsuarioMeditacao.class)))
         .thenAnswer(
             invocation -> {
               UsuarioMeditacao realizacao = invocation.getArgument(0);

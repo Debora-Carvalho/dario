@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { FiArrowLeft, FiPause, FiPlay, FiX } from 'react-icons/fi';
@@ -7,11 +7,15 @@ import BreathingCircle from '../../components/BreathingCircle/BreathingCircle';
 import MeditationTimer from '../../components/MeditationTimer/MeditationTimer';
 import MeditationAudioPlayer from '../../components/MeditationAudioPlayer/MeditationAudioPlayer';
 
-import { meditationSessions } from '../../data/meditationSessions';
+import useMeditations from '../../../../hooks/useMeditations';
+import usuarioMeditacaoService from '../../../../services/usuarioMeditacaoService';
+import type { MeditationSession } from '../../../../types/meditation.types';
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useBreathingCycle from '../../../../hooks/useBreathingCycle';
 import useMeditationTimer from '../../../../hooks/useMeditationTimer';
+import useAuth from '../../../../hooks/useAuth';
+import useToast from '../../../../hooks/useToast';
 
 import paths from '../../../../routes/paths';
 
@@ -19,22 +23,125 @@ import './MeditationSessionPage.css';
 
 export default function MeditationSessionPage() {
     const { sessionId } = useParams();
+    const { meditations, loading, error, recarregar } = useMeditations();
+
+    useDocumentTitle('Sessão de Meditação');
+
+    const session = meditations.find((item) => item.id === Number(sessionId));
+
+    if (loading) {
+        return (
+            <section className="meditation-session-page">
+                <div className="meditation-session-error">
+                    <p>Carregando sessão de meditação...</p>
+                </div>
+            </section>
+        );
+    }
+
+    if (error) {
+        return (
+            <section className="meditation-session-page">
+                <div className="meditation-session-error">
+                    <h1>Não foi possível carregar a sessão</h1>
+                    <p>{error}</p>
+                    <button type="button" onClick={() => void recarregar()}>
+                        Tentar novamente
+                    </button>
+                </div>
+            </section>
+        );
+    }
+
+    if (!session) {
+        return (
+            <section className="meditation-session-page">
+                <div className="meditation-session-error">
+                    <h1>Sessão não encontrada</h1>
+                    <p>Não conseguimos localizar essa sessão de meditação.</p>
+                    <button type="button" onClick={() => window.history.back()}>
+                        Voltar às sessões
+                    </button>
+                </div>
+            </section>
+        );
+    }
+
+    return <MeditationSessionContent key={session.id} session={session} />;
+}
+
+interface MeditationSessionContentProps {
+    session: MeditationSession;
+}
+
+function MeditationSessionContent({ session }: MeditationSessionContentProps) {
     const navigate = useNavigate();
+    const { usuario } = useAuth();
+    const { success, error: showError } = useToast();
 
     const [isStarted, setIsStarted] = useState(false);
     const [isPaused, setIsPaused] = useState(false);
+    const [isRegistering, setIsRegistering] = useState(false);
+    const [registrationFailed, setRegistrationFailed] = useState(false);
 
-    const session = meditationSessions.find((item) => item.id === sessionId);
+    const completionAttempted = useRef(false);
 
     const isInactive = !isStarted || isPaused;
 
-    const { formattedTime, isFinished } = useMeditationTimer(
-        session?.duration ?? 0,
-        isPaused,
-        isStarted
-    );
+    const { formattedTime, isFinished } = useMeditationTimer(session.duration, isPaused, isStarted);
 
     const { phase, instruction, phaseDuration } = useBreathingCycle(isInactive || isFinished);
+
+    const registrarConclusao = useCallback(async () => {
+        if (!isFinished || completionAttempted.current) {
+            return;
+        }
+
+        if (!usuario) {
+            setRegistrationFailed(true);
+            showError('Não foi possível identificar o usuário para registrar a meditação.');
+            return;
+        }
+
+        completionAttempted.current = true;
+        setIsRegistering(true);
+        setRegistrationFailed(false);
+
+        try {
+            await usuarioMeditacaoService.registrar(usuario.id, session.id);
+
+            success('Você concluiu sua sessão e recebeu 20 XP!', 'Meditação concluída');
+        } catch {
+            completionAttempted.current = false;
+            setRegistrationFailed(true);
+
+            showError('Não foi possível registrar sua sessão. Tente novamente.');
+        } finally {
+            setIsRegistering(false);
+        }
+    }, [isFinished, usuario, session.id, success, showError]);
+
+    useEffect(() => {
+        if (!isFinished) {
+            return;
+        }
+
+        let active = true;
+
+        async function iniciarRegistro() {
+            await Promise.resolve();
+
+            if (active) {
+                await registrarConclusao();
+            }
+        }
+
+        void iniciarRegistro();
+
+        return () => {
+            active = false;
+        };
+    }, [isFinished, registrarConclusao]);
 
     useDocumentTitle('Sessão de Meditação');
 
@@ -53,22 +160,6 @@ export default function MeditationSessionPage() {
 
     function handleEndSession() {
         void navigate(paths.meditation);
-    }
-
-    if (!session) {
-        return (
-            <section className="meditation-session-page">
-                <div className="meditation-session-error">
-                    <h1>Sessão não encontrada</h1>
-
-                    <p>Não conseguimos localizar essa sessão de meditação.</p>
-
-                    <button type="button" onClick={() => void navigate(paths.meditation)}>
-                        Voltar às sessões
-                    </button>
-                </div>
-            </section>
-        );
     }
 
     return (
@@ -93,7 +184,11 @@ export default function MeditationSessionPage() {
 
                     <p>
                         {isFinished
-                            ? 'Parabéns! Você concluiu sua sessão.'
+                            ? registrationFailed
+                                ? 'Sua sessão terminou, mas não conseguimos registrar sua conclusão.'
+                                : isRegistering
+                                  ? 'Estamos registrando sua sessão...'
+                                  : 'Parabéns! Você concluiu sua sessão.'
                             : !isStarted
                               ? 'Encontre uma posição confortável e prepare-se para começar.'
                               : isPaused
@@ -135,10 +230,24 @@ export default function MeditationSessionPage() {
                                 </button>
                             )}
 
+                            {isFinished && registrationFailed && (
+                                <button
+                                    type="button"
+                                    className="meditation-control-button primary"
+                                    onClick={() => void registrarConclusao()}
+                                    disabled={isRegistering}
+                                >
+                                    <span>
+                                        {isRegistering ? 'Registrando...' : 'Tentar novamente'}
+                                    </span>
+                                </button>
+                            )}
+
                             <button
                                 type="button"
                                 className="meditation-control-button secondary"
                                 onClick={handleEndSession}
+                                disabled={isRegistering}
                             >
                                 <FiX />
                                 <span>{isFinished ? 'Voltar às sessões' : 'Encerrar'}</span>
