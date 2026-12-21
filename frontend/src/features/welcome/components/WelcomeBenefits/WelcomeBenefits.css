@@ -1,0 +1,71 @@
+.welcome-benefits {
+    padding: 100px 6%;
+}
+
+.welcome-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 48px;
+}
+
+.welcome-benefit-card {
+    padding: 30px;
+    border: 1px solid var(--color-border-nav);
+    border-radius: 22px;
+    background: var(--color-background-nav);
+}
+
+.welcome-benefit-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    border-radius: 16px;
+    color: #1f3123;
+    background: #ffa629;
+}
+
+.welcome-benefit-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.welcome-benefit-card h3 {
+    margin: 0 0 12px;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 19px;
+}
+
+.welcome-benefit-card p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+    .welcome-benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .welcome-benefits {
+        padding: 70px 20px;
+    }
+
+    .welcome-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 32px;
+    }
+
+    .welcome-benefit-card {
+        padding: 24px;
+    }
+}

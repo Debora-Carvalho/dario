@@ -1,0 +1,186 @@
+.welcome-footer {
+    width: 100%;
+    padding: 55px 6% 25px;
+    color: #f7f2e8;
+    background: #1f3123;
+    border-top: 1px solid var(--color-border-nav);
+}
+
+.welcome-footer-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 35px;
+}
+
+.welcome-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.welcome-footer-brand a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.welcome-footer-brand img {
+    display: block;
+    width: 125px;
+    max-height: 50px;
+    object-fit: contain;
+}
+
+.welcome-footer-brand p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.welcome-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.welcome-footer-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.welcome-footer-actions a:hover {
+    color: #a66b1d;
+    transform: translateY(-2px);
+}
+
+.welcome-footer-actions svg {
+    width: 15px;
+    height: 15px;
+}
+
+.welcome-footer-actions .welcome-footer-register {
+    min-height: 44px;
+    padding: 0 17px;
+    color: #1f3123;
+    background: #ffa629;
+    border: 1px solid #ffa629;
+    border-radius: 12px;
+}
+
+.welcome-footer-actions .welcome-footer-register:hover {
+    color: #1f3123;
+    background: #ffba50;
+}
+
+.welcome-footer-bottom {
+    grid-column: 1 / -1;
+    padding-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid rgb(38 51 41 / 12%);
+}
+
+.welcome-footer-bottom p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.welcome-footer-bottom nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.welcome-footer-bottom nav a {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.welcome-footer-bottom nav a:hover {
+    color: #a66b1d;
+}
+
+.welcome-footer a:focus-visible {
+    outline: 3px solid #ffa629;
+    outline-offset: 4px;
+    border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+    .welcome-footer {
+        padding: 40px 22px 22px;
+    }
+
+    .welcome-footer-container {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 25px;
+    }
+
+    .welcome-footer-brand {
+        align-items: center;
+        text-align: center;
+    }
+
+    .welcome-footer-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .welcome-footer-bottom {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .welcome-footer-bottom nav {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .welcome-footer-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .welcome-footer-actions a {
+        justify-content: center;
+    }
+
+    .welcome-footer-actions .welcome-footer-register {
+        width: 100%;
+    }
+
+    .welcome-footer-bottom nav {
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-footer-actions a {
+        transition: none;
+    }
+}

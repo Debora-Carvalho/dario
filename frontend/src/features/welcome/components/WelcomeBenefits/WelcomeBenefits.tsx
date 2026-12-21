@@ -42,7 +42,7 @@ export default function WelcomeBenefits() {
                     <span className="welcome-section-tag">PEQUENOS PASSOS, GRANDES MUDANÇAS</span>
 
                     <h2>
-                        Mais saúde, mais equilíbrio, <span>mais você.</span>
+                        Mais saúde, <span>mais equilíbrio.</span>
                     </h2>
 
                     <p>

@@ -1,19 +1,25 @@
 import { Link } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
+import { motion } from 'framer-motion';
 
 import paths from '../../../../routes/paths';
 import darioWelcome from '../../../../assets/img/icon-dario-welcome.png';
 
+import './WelcomeHero.css';
+
 export default function WelcomeHero() {
     return (
-        <section className="welcome-hero">
-            <div className="welcome-hero-content">
-                <span className="welcome-eyebrow">UM NOVO JEITO DE CUIDAR DE VOCÊ</span>
-
+        <section className="welcome-hero" id="inicio">
+            <motion.div
+                className="welcome-hero-content"
+                initial={{ opacity: 0, x: -45 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, ease: 'easeOut' }}
+            >
                 <h1>
                     Sua vida saudável
                     <br />
-                    cresce <span>aqui.</span>
+                    começa <span>aqui.</span>
                 </h1>
 
                 <p>
@@ -32,26 +38,21 @@ export default function WelcomeHero() {
                         <FiArrowRight aria-hidden="true" />
                     </Link>
                 </div>
+            </motion.div>
 
-                <div className="welcome-hero-note">
-                    <span className="welcome-hero-note-dot" />
-                    Seu bem-estar começa com um pequeno passo.
-                </div>
-            </div>
-
-            <div className="welcome-hero-illustration">
-                <div className="welcome-hero-orbit welcome-hero-orbit-one" />
-                <div className="welcome-hero-orbit welcome-hero-orbit-two" />
-
-                <img src={darioWelcome} alt="Mascote DARIO dando boas-vindas" />
-
-                <span className="welcome-floating-label">Vamos nessa?</span>
-            </div>
-
-            <div className="welcome-scroll-indicator">
-                <span />
-                Descubra o DARIO
-            </div>
+            <motion.div
+                className="welcome-hero-mascot"
+                initial={{ opacity: 0, x: 70, scale: 0.92 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{
+                    duration: 1,
+                    delay: 0.2,
+                    ease: 'easeOut',
+                }}
+                aria-hidden="true"
+            >
+                <img src={darioWelcome} alt="" />
+            </motion.div>
         </section>
     );
 }

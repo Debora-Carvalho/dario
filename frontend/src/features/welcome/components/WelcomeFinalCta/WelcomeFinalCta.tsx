@@ -17,7 +17,8 @@ export default function WelcomeFinalCta() {
 
                 <p>
                     Uma vida mais saudável é construída todos os dias. O DARIO está aqui para
-                    acompanhar você nessa jornada.
+                    acompanhar você nessa jornada de autocuidado e mudança de hábitos. Crie uma
+                    conta, é rápido!
                 </p>
 
                 <div className="welcome-final-actions">

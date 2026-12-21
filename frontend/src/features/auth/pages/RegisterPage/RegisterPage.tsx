@@ -22,9 +22,12 @@ import GenderOptionCard from '../../components/GenderOptionCard/GenderOptionCard
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useLocation from '../../../../hooks/useLocation';
+import { useTheme } from '../../../../hooks/useTheme';
 
-import illustration from '../../../../assets/illustrations/light/SwingingDoodle.svg';
-import logoDario from '../../../../assets/img/logo-light.png';
+import illustrationLight from '../../../../assets/illustrations/light/SwingingDoodle.svg';
+import illustrationDark from '../../../../assets/illustrations/dark/SwingingDoodle.svg';
+import logoDarioLight from '../../../../assets/img/logo-light.png';
+import logoDarioDark from '../../../../assets/img/logo-dark.png';
 
 import './RegisterPage.css';
 
@@ -48,6 +51,8 @@ type FormSubmitEvent = Parameters<NonNullable<React.ComponentProps<'form'>['onSu
 
 export default function RegisterPage() {
     useDocumentTitle('Criar conta');
+
+    const { theme } = useTheme();
 
     const [currentStep, setCurrentStep] = useState(1);
 
@@ -204,12 +209,12 @@ export default function RegisterPage() {
             <div className="register-layout">
                 <section className="register-illustration">
                     <div className="register-brand">
-                        <img src={logoDario} alt="DARIO" />
+                        <img src={theme === 'light' ? logoDarioLight : logoDarioDark} alt="DARIO" />
                     </div>
 
                     <div className="register-illustration-content">
                         <img
-                            src={illustration}
+                            src={theme === 'light' ? illustrationLight : illustrationDark}
                             alt="Ilustração de pessoas em uma atividade de autocuidado"
                         />
 
@@ -222,7 +227,11 @@ export default function RegisterPage() {
                 <section className="register-form-section">
                     <div className="register-form-container">
                         <div className="register-top">
-                            <img src={logoDario} alt="DARIO" className="register-brand-mobile" />
+                            <img
+                                src={theme === 'light' ? logoDarioLight : logoDarioDark}
+                                alt="DARIO"
+                                className="register-brand-mobile"
+                            />
 
                             <p>
                                 Já tem uma conta? <a href="/login">Entrar</a>

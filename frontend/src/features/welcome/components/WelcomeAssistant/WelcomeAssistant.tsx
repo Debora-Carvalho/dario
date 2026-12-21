@@ -1,8 +1,11 @@
-import { FiMessageCircle, FiCheckCircle, FiClock, FiCircle } from 'react-icons/fi';
+import { FiCheckCircle, FiClock, FiCircle } from 'react-icons/fi';
 
 import statusComplete from '../../../../assets/img/dario-status-complete.png';
 import statusPartial from '../../../../assets/img/dario-status-partial.png';
 import statusNone from '../../../../assets/img/dario-status-none.png';
+import iconChat from '../../../../assets/img/icon-dario-chat.png';
+
+import './WelcomeAssistant.css';
 
 const statuses = [
     {
@@ -39,23 +42,22 @@ export default function WelcomeAssistant() {
                 <span className="welcome-section-tag">SEU COMPANHEIRO DE JORNADA</span>
 
                 <h2>
-                    Um assistente muito <span>simpático.</span>
+                    Um assistente muito <span>simpático</span>
                 </h2>
 
                 <p>
                     Conheça o DARIO! Ele acompanha você durante sua jornada, ajuda a encontrar
-                    funcionalidades e está sempre por perto no chat para tornar sua experiência mais
-                    leve.
+                    funcionalidades e está sempre por perto no chat para te ensinar coisas novas.
                 </p>
             </div>
 
             <div className="welcome-assistant-intro">
                 <div className="welcome-assistant-icon">
-                    <FiMessageCircle aria-hidden="true" />
+                    <img src={iconChat} alt="Ícone de chat" />
                 </div>
 
                 <div>
-                    <h3>Mais do que um chat, um parceiro para sua rotina.</h3>
+                    <h3>Um parceiro para sua rotina</h3>
                     <p>
                         O DARIO também funciona como um semáforo de saúde: com cores simples e
                         intuitivas, você acompanha o andamento das suas atividades e identifica o

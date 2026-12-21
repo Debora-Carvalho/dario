@@ -66,7 +66,7 @@ export default function WelcomeFeatures() {
                 <span className="welcome-section-tag">UMA JORNADA CHEIA DE POSSIBILIDADES</span>
 
                 <h2>
-                    Veja no que o DARIO pode <span>te ajudar.</span>
+                    O DARIO pode <span>te ajudar</span>
                 </h2>
 
                 <p>
