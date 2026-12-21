@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+
 import {
     FiUser,
     FiMail,
@@ -13,6 +15,7 @@ import {
     FiMap,
     FiChevronDown,
 } from 'react-icons/fi';
+
 import { FaVenus, FaMars } from 'react-icons/fa';
 
 import Input from '../../../../components/ui/Input/Input';
@@ -22,7 +25,17 @@ import GenderOptionCard from '../../components/GenderOptionCard/GenderOptionCard
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useLocation from '../../../../hooks/useLocation';
+import useRegister from '../../../../hooks/useRegister';
+import useToast from '../../../../hooks/useToast';
 import { useTheme } from '../../../../hooks/useTheme';
+
+import paths from '../../../../routes/paths';
+
+import type {
+    CriarUsuarioRequest,
+    Genero,
+    GeneroFormulario,
+} from '../../../../types/usuario.types';
 
 import illustrationLight from '../../../../assets/illustrations/light/SwingingDoodle.svg';
 import illustrationDark from '../../../../assets/illustrations/dark/SwingingDoodle.svg';
@@ -45,14 +58,21 @@ interface PersonalInfoForm {
     city: string;
 }
 
-type Gender = 'FEMALE' | 'MALE' | 'PREFER_NOT_TO_INFORM' | '';
-
-type FormSubmitEvent = Parameters<NonNullable<React.ComponentProps<'form'>['onSubmit']>>[0];
+type Gender = GeneroFormulario | '';
 
 export default function RegisterPage() {
     useDocumentTitle('Criar conta');
 
+    const navigate = useNavigate();
     const { theme } = useTheme();
+    const { success } = useToast();
+
+    const {
+        registrar,
+        loading: registerLoading,
+        error: registerError,
+        limparErro: clearRegisterError,
+    } = useRegister();
 
     const [currentStep, setCurrentStep] = useState(1);
 
@@ -89,13 +109,18 @@ export default function RegisterPage() {
         clearError,
     } = useLocation();
 
+    function clearFormErrors() {
+        setError('');
+        clearRegisterError();
+    }
+
     function handleChange(field: keyof RegisterForm, value: string) {
         setForm((previous) => ({
             ...previous,
             [field]: value,
         }));
 
-        setError('');
+        clearFormErrors();
     }
 
     function handlePersonalInfoChange(field: keyof PersonalInfoForm, value: string) {
@@ -105,7 +130,7 @@ export default function RegisterPage() {
             ...(field === 'state' ? { city: '' } : {}),
         }));
 
-        setError('');
+        clearFormErrors();
     }
 
     function handleCepChange(value: string) {
@@ -127,7 +152,9 @@ export default function RegisterPage() {
 
         const result = await searchCep(personalInfo.cep);
 
-        if (!result) return;
+        if (!result) {
+            return;
+        }
 
         setPersonalInfo((previous) => ({
             ...previous,
@@ -148,8 +175,12 @@ export default function RegisterPage() {
         await loadMunicipalities(uf);
     }
 
-    function handleSubmit(event: FormSubmitEvent) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+
+        if (registerLoading) {
+            return;
+        }
 
         if (currentStep === 1) {
             if (form.name.trim().split(/\s+/).length < 2) {
@@ -162,18 +193,38 @@ export default function RegisterPage() {
                 return;
             }
 
+            if (form.password.length > 255) {
+                setError('A senha deve ter no máximo 255 caracteres.');
+                return;
+            }
+
             if (form.password !== form.confirmPassword) {
                 setError('As senhas não coincidem.');
                 return;
             }
 
-            setError('');
+            clearFormErrors();
             setCurrentStep(2);
             return;
         }
 
         if (currentStep === 2) {
-            setError('');
+            if (!personalInfo.birthDate) {
+                setError('Informe sua data de nascimento.');
+                return;
+            }
+
+            if (personalInfo.cep.replace(/\D/g, '').length !== 8) {
+                setError('Informe um CEP válido.');
+                return;
+            }
+
+            if (!personalInfo.state || !personalInfo.city) {
+                setError('Selecione seu estado e município.');
+                return;
+            }
+
+            clearFormErrors();
             setCurrentStep(3);
             return;
         }
@@ -183,25 +234,53 @@ export default function RegisterPage() {
             return;
         }
 
-        setError('');
-
-        const registrationData = {
-            ...form,
-            ...personalInfo,
-            gender,
+        const generoMap: Record<GeneroFormulario, Genero> = {
+            FEMALE: 'Feminino',
+            MALE: 'Masculino',
+            PREFER_NOT_TO_INFORM: 'Não informar',
         };
 
-        console.log('Dados do cadastro:', registrationData);
+        const registrationData: CriarUsuarioRequest = {
+            nome: form.name.trim(),
+            email: form.email.trim().toLowerCase(),
+            senha: form.password,
+            dataNascimento: personalInfo.birthDate,
+            cep: personalInfo.cep.trim() || null,
+            estado: personalInfo.state || null,
+            cidade: personalInfo.city || null,
+            latitude: null,
+            longitude: null,
+            genero: generoMap[gender],
+            avatarId: null,
+        };
+
+        clearFormErrors();
+
+        const cadastrado = await registrar(registrationData);
+
+        if (cadastrado) {
+            success(
+                'Sua conta foi criada com sucesso. Agora você já pode entrar no DARIO.',
+                'Cadastro concluído!'
+            );
+
+            navigate(paths.login, {
+                state: {
+                    cadastroConcluido: true,
+                    email: registrationData.email,
+                },
+            });
+        }
     }
 
     function handlePreviousStep() {
-        setError('');
+        clearFormErrors();
         setCurrentStep((previous) => Math.max(1, previous - 1));
     }
 
     function handleGenderChange(value: string) {
         setGender(value as Gender);
-        setError('');
+        clearFormErrors();
     }
 
     return (
@@ -234,7 +313,7 @@ export default function RegisterPage() {
                             />
 
                             <p>
-                                Já tem uma conta? <a href="/login">Entrar</a>
+                                Já tem uma conta? <Link to={paths.login}>Entrar</Link>
                             </p>
                         </div>
 
@@ -490,9 +569,9 @@ export default function RegisterPage() {
                                 </div>
                             )}
 
-                            {error && (
+                            {(error || registerError) && (
                                 <p className="register-error" role="alert">
-                                    {error}
+                                    {error || registerError}
                                 </p>
                             )}
 
@@ -503,6 +582,7 @@ export default function RegisterPage() {
                                         variant="outline"
                                         onClick={handlePreviousStep}
                                         icon={<FiArrowLeft />}
+                                        disabled={registerLoading}
                                     >
                                         Voltar
                                     </Button>
@@ -513,15 +593,20 @@ export default function RegisterPage() {
                                     variant="primary"
                                     fullWidth={currentStep === 1}
                                     icon={currentStep === 3 ? <FiCheck /> : <FiArrowRight />}
+                                    disabled={registerLoading}
                                 >
-                                    {currentStep === 3 ? 'Finalizar cadastro' : 'Continuar'}
+                                    {registerLoading
+                                        ? 'Criando conta...'
+                                        : currentStep === 3
+                                          ? 'Finalizar cadastro'
+                                          : 'Continuar'}
                                 </Button>
                             </div>
                         </form>
 
                         <p className="register-terms">
                             Ao continuar, você declara que leu nossa{' '}
-                            <a href="/politica-privacidade">Política de Privacidade</a>.
+                            <Link to={paths.privacy}>Política de Privacidade</Link>.
                         </p>
                     </div>
                 </section>

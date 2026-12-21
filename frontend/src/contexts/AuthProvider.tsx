@@ -5,10 +5,9 @@ import usuarioService from '../services/usuarioService';
 import tokenService from '../services/tokenService';
 
 import { AuthContext } from './AuthContext';
+
 import type { AuthContextData } from './AuthContext';
-
 import type { LoginRequest, LoginResponse } from '../types/auth.types';
-
 import type { AtualizarPerfilRequest, CriarUsuarioRequest, Usuario } from '../types/usuario.types';
 
 interface AuthProviderProps {
@@ -33,24 +32,37 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }, []);
 
     useEffect(() => {
+        let active = true;
+
         async function inicializarSessao() {
             const token = tokenService.get();
 
             if (!token) {
-                setLoading(false);
+                if (active) {
+                    setLoading(false);
+                }
+
                 return;
             }
 
             try {
                 await carregarPerfil();
             } catch {
-                limparSessao();
+                if (active) {
+                    limparSessao();
+                }
             } finally {
-                setLoading(false);
+                if (active) {
+                    setLoading(false);
+                }
             }
         }
 
         inicializarSessao();
+
+        return () => {
+            active = false;
+        };
     }, [carregarPerfil, limparSessao]);
 
     const login = useCallback(
@@ -70,7 +82,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     );
 
     const cadastrar = useCallback(async (dados: CriarUsuarioRequest) => {
-        return await authService.cadastrar(dados);
+        return authService.cadastrar(dados);
     }, []);
 
     const atualizarPerfil = useCallback(async (dados: AtualizarPerfilRequest) => {

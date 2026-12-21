@@ -1,4 +1,5 @@
 import api from '../config/api';
+
 import type { LoginRequest, LoginResponse } from '../types/auth.types';
 import type { CriarUsuarioRequest, Usuario } from '../types/usuario.types';
 

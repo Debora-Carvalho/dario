@@ -5,7 +5,7 @@ import logoDario from '../../../assets/img/logo-dark.png';
 import './Footer.css';
 
 const footerLinks = [
-    { label: 'Início', path: '/' },
+    { label: 'Início', path: '/inicio' },
     { label: 'Missões', path: '/missoes' },
     { label: 'Mapa', path: '/mapa' },
     { label: 'Eventos', path: '/eventos' },
@@ -18,7 +18,7 @@ export default function Footer() {
         <footer className="app-footer">
             <div className="footer-container">
                 <div className="footer-brand">
-                    <Link to="/" aria-label="DARIO - Página inicial">
+                    <Link to="/inicio" aria-label="DARIO - Página inicial">
                         <img src={logoDario} alt="DARIO" />
                     </Link>
                 </div>

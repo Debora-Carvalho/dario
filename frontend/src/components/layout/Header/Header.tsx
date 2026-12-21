@@ -27,7 +27,7 @@ import logoDarioDark from '../../../assets/img/logo-dark.png';
 import './Header.css';
 
 const navigationItems = [
-    { label: 'Início', path: '/', icon: FiHome, end: true },
+    { label: 'Início', path: '/inicio', icon: FiHome, end: true },
     { label: 'Missões', path: '/missoes', icon: FiTarget },
     { label: 'Mapa', path: '/mapa', icon: FiMap },
     { label: 'Eventos', path: '/eventos', icon: FiCalendar },
@@ -67,7 +67,7 @@ export default function Header() {
         <header className="app-header">
             <div className="header-container">
                 <Link
-                    to="/"
+                    to="/inicio"
                     className="header-logo"
                     onClick={closeMenu}
                     aria-label="DARIO - Página inicial"
