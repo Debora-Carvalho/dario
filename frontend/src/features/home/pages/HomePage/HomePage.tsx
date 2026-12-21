@@ -3,6 +3,7 @@ import { FiChevronRight, FiSmile } from 'react-icons/fi';
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useAuth from '../../../../hooks/useAuth';
+import useMissions from '../../../../hooks/useMissions';
 
 import Mascot from '../../../../components/ui/Mascot/Mascot';
 import FeelingModal from '../../../../components/ui/FeelingModal/FeelingModal';
@@ -27,14 +28,17 @@ export default function HomePage() {
     useDocumentTitle('Início');
 
     const { usuario } = useAuth();
+    const { completedCount, loading } = useMissions();
 
     const [selectedFeeling, setSelectedFeeling] = useState<Feeling | null>(null);
-
     const [isFeelingModalOpen, setIsFeelingModalOpen] = useState(false);
 
     const greeting = getGreeting();
     const userName = usuario?.nome?.trim().split(/\s+/)[0];
     const FeelingIcon = selectedFeeling?.icon ?? FiSmile;
+
+    const mascotStatus =
+        completedCount === 4 ? 'complete' : completedCount > 0 ? 'partial' : 'none';
 
     const openFeelingModal = () => {
         setIsFeelingModalOpen(true);
@@ -99,7 +103,7 @@ export default function HomePage() {
                 </aside>
 
                 <section className="home-mascot-column" aria-label="Mascote DARIO">
-                    <Mascot />
+                    <Mascot status={loading ? 'none' : mascotStatus} />
                 </section>
 
                 <aside className="home-right-column">
