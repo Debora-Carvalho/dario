@@ -16,7 +16,7 @@
 }
 
 .mascot-container[data-status='partial'] {
-    --mascot-color: #f4ae52;
+    --mascot-color: #f7c27e;
 }
 
 .mascot-container[data-status='none'] {
@@ -45,8 +45,6 @@
     fill: var(--mascot-color);
     transition: fill 0.5s ease;
 }
-
-/* Rosto */
 
 .mascot-face {
     position: absolute;
@@ -105,9 +103,33 @@
     border-bottom: 4px solid #263329;
     border-radius: 0 0 50% 50%;
     transform: translateX(-50%);
+
+    transition:
+        border-radius 0.3s ease,
+        border-bottom 0.3s ease,
+        border-top 0.3s ease,
+        transform 0.3s ease;
 }
 
-/* Perninhas */
+.mascot-container[data-status='complete'] .mascot-mouth {
+    border-bottom: 4px solid #263329;
+    border-top: none;
+    border-radius: 0 0 50% 50%;
+}
+
+.mascot-container[data-status='partial'] .mascot-mouth {
+    width: 5%;
+    height: 0;
+    border-bottom: 4px solid #263329;
+    border-top: none;
+    border-radius: 50px;
+}
+
+.mascot-container[data-status='none'] .mascot-mouth {
+    border-bottom: none;
+    border-top: 4px solid #263329;
+    border-radius: 50% 50% 0 0;
+}
 
 .mascot-legs {
     position: absolute;
@@ -135,8 +157,6 @@
 .mascot-leg-right {
     transform: rotate(-8deg);
 }
-
-/* Balão de pensamento */
 
 .mascot-thought {
     position: absolute;

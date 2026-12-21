@@ -1,56 +1,20 @@
-import { useEffect, useState } from 'react';
-import type { IconType } from 'react-icons';
-import {
-    FiActivity,
-    FiAlertCircle,
-    FiBattery,
-    FiChevronRight,
-    FiCloud,
-    FiFrown,
-    FiHeart,
-    FiHelpCircle,
-    FiMeh,
-    FiShield,
-    FiSmile,
-    FiStar,
-    FiSun,
-    FiThermometer,
-    FiUser,
-    FiX,
-    FiZap,
-} from 'react-icons/fi';
+import { useState } from 'react';
+import { FiChevronRight, FiSmile } from 'react-icons/fi';
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
+import useAuth from '../../../../hooks/useAuth';
+
 import Mascot from '../../../../components/ui/Mascot/Mascot';
+import FeelingModal from '../../../../components/ui/FeelingModal/FeelingModal';
+import type { Feeling } from '../../../../components/ui/FeelingModal/feelings';
+
 import HomeResults from '../../components/HomeResults/HomeResults';
 import HomeMissionSummary from '../../components/HomeMissionSummary/HomeMissionSummary';
+import ChatButton from '../../components/ChatButton/ChatButton';
+
 import './HomePage.css';
 
-interface Feeling {
-    label: string;
-    icon: IconType;
-}
-
-const feelings: Feeling[] = [
-    { label: 'Feliz', icon: FiSmile },
-    { label: 'Triste', icon: FiFrown },
-    { label: 'Com raiva', icon: FiAlertCircle },
-    { label: 'Ansioso', icon: FiActivity },
-    { label: 'Agradecido', icon: FiHeart },
-    { label: 'Doente', icon: FiThermometer },
-    { label: 'Medroso', icon: FiShield },
-    { label: 'Calmo', icon: FiCloud },
-    { label: 'Corajoso', icon: FiShield },
-    { label: 'Confiante', icon: FiStar },
-    { label: 'Cansado', icon: FiBattery },
-    { label: 'Animado', icon: FiZap },
-    { label: 'Sozinho', icon: FiUser },
-    { label: 'Confuso', icon: FiHelpCircle },
-    { label: 'Tranquilo', icon: FiSun },
-    { label: 'Indiferente', icon: FiMeh },
-];
-
-function getGreeting() {
+function getGreeting(): string {
     const hour = new Date().getHours();
 
     if (hour >= 5 && hour < 12) return 'Bom dia';
@@ -62,17 +26,17 @@ function getGreeting() {
 export default function HomePage() {
     useDocumentTitle('Início');
 
-    // Nome provisório: futuramente será recebido pelos dados do usuário autenticado.
-    const userName: string | null = null;
+    const { usuario } = useAuth();
 
     const [selectedFeeling, setSelectedFeeling] = useState<Feeling | null>(null);
-    const [draftFeeling, setDraftFeeling] = useState<Feeling | null>(null);
+
     const [isFeelingModalOpen, setIsFeelingModalOpen] = useState(false);
 
     const greeting = getGreeting();
+    const userName = usuario?.nome?.trim().split(/\s+/)[0];
+    const FeelingIcon = selectedFeeling?.icon ?? FiSmile;
 
     const openFeelingModal = () => {
-        setDraftFeeling(selectedFeeling);
         setIsFeelingModalOpen(true);
     };
 
@@ -80,35 +44,13 @@ export default function HomePage() {
         setIsFeelingModalOpen(false);
     };
 
-    const confirmFeeling = () => {
-        if (!draftFeeling) return;
-
-        setSelectedFeeling(draftFeeling);
-        closeFeelingModal();
+    const handleConfirmFeeling = (feeling: Feeling) => {
+        setSelectedFeeling(feeling);
     };
-
-    useEffect(() => {
-        if (!isFeelingModalOpen) return;
-
-        const handleEscape = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                setIsFeelingModalOpen(false);
-            }
-        };
-
-        document.addEventListener('keydown', handleEscape);
-
-        return () => {
-            document.removeEventListener('keydown', handleEscape);
-        };
-    }, [isFeelingModalOpen]);
-
-    const FeelingIcon = selectedFeeling?.icon ?? FiSmile;
 
     return (
         <section className="home-page">
             <div className="home-layout">
-                {/* COLUNA ESQUERDA */}
                 <aside className="home-left-column">
                     <header className="home-greeting">
                         <h1>
@@ -119,115 +61,59 @@ export default function HomePage() {
                         <p>Que bom ter você por aqui. Vamos cuidar um pouquinho de você hoje?</p>
                     </header>
 
-                    <button
-                        type="button"
-                        className="feeling-card"
-                        onClick={openFeelingModal}
-                        aria-label="Selecionar como você está se sentindo hoje"
-                    >
-                        <span className="feeling-card-label">Como você está se sentindo hoje?</span>
-
-                        <span className="feeling-card-content">
-                            <span className="feeling-card-icon">
-                                <FeelingIcon aria-hidden="true" />
+                    <div className="home-action-group">
+                        <button
+                            type="button"
+                            className="feeling-card"
+                            onClick={openFeelingModal}
+                            aria-label="Selecionar como você está se sentindo hoje"
+                            aria-haspopup="dialog"
+                        >
+                            <span className="feeling-card-label">
+                                Como você está se sentindo hoje?
                             </span>
 
-                            <span className="feeling-card-text">
-                                <strong>
-                                    {selectedFeeling?.label ?? 'Escolha como está se sentindo'}
-                                </strong>
-                                <small>
-                                    {selectedFeeling
-                                        ? 'Seu sentimento de hoje'
-                                        : 'Toque para registrar seu sentimento'}
-                                </small>
-                            </span>
+                            <span className="feeling-card-content">
+                                <span className="feeling-card-icon">
+                                    <FeelingIcon aria-hidden="true" />
+                                </span>
 
-                            <FiChevronRight className="feeling-card-arrow" />
-                        </span>
-                    </button>
+                                <span className="feeling-card-text">
+                                    <strong>
+                                        {selectedFeeling?.label ?? 'Escolha como está se sentindo'}
+                                    </strong>
+
+                                    <small>
+                                        {selectedFeeling
+                                            ? 'Seu sentimento de hoje'
+                                            : 'Toque para registrar seu sentimento'}
+                                    </small>
+                                </span>
+
+                                <FiChevronRight className="feeling-card-arrow" aria-hidden="true" />
+                            </span>
+                        </button>
+
+                        <ChatButton />
+                    </div>
                 </aside>
 
                 <section className="home-mascot-column" aria-label="Mascote DARIO">
                     <Mascot />
                 </section>
 
-                {/* COLUNA DIREITA */}
                 <aside className="home-right-column">
                     <HomeResults />
-
                     <HomeMissionSummary />
                 </aside>
             </div>
 
-            {/* MODAL DE SENTIMENTOS */}
             {isFeelingModalOpen && (
-                <div className="feeling-modal-overlay">
-                    <div
-                        className="feeling-modal"
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="feeling-modal-title"
-                    >
-                        <button
-                            type="button"
-                            className="feeling-modal-close"
-                            onClick={closeFeelingModal}
-                            aria-label="Fechar seleção de sentimentos"
-                        >
-                            <FiX />
-                        </button>
-
-                        <div className="feeling-modal-header">
-                            <span className="feeling-modal-decoration">
-                                <FiHeart aria-hidden="true" />
-                            </span>
-
-                            <h2 id="feeling-modal-title">
-                                Nesse momento, como você está se sentindo?
-                            </h2>
-                        </div>
-
-                        <div className="feelings-grid">
-                            {feelings.map((feeling) => {
-                                const Icon = feeling.icon;
-                                const isSelected = draftFeeling?.label === feeling.label;
-
-                                return (
-                                    <button
-                                        type="button"
-                                        key={feeling.label}
-                                        className={`feeling-option ${isSelected ? 'selected' : ''}`}
-                                        onClick={() => setDraftFeeling(feeling)}
-                                        aria-pressed={isSelected}
-                                    >
-                                        <Icon aria-hidden="true" />
-                                        <span>{feeling.label}</span>
-                                    </button>
-                                );
-                            })}
-                        </div>
-
-                        <div className="feeling-modal-actions">
-                            <button
-                                type="button"
-                                className="feeling-cancel-button"
-                                onClick={closeFeelingModal}
-                            >
-                                Cancelar
-                            </button>
-
-                            <button
-                                type="button"
-                                className="feeling-confirm-button"
-                                onClick={confirmFeeling}
-                                disabled={!draftFeeling}
-                            >
-                                Confirmar
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                <FeelingModal
+                    selectedFeeling={selectedFeeling}
+                    onClose={closeFeelingModal}
+                    onConfirm={handleConfirmFeeling}
+                />
             )}
         </section>
     );

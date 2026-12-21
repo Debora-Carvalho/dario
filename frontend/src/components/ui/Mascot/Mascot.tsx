@@ -39,6 +39,7 @@ const STATUS_MESSAGES: Record<MascotStatus, string[]> = {
 };
 
 const HEALTH_TIPS = [
+    'Você também acha que tenho cara de alface?',
     'Beber água ao longo do dia ajuda a manter seu corpo hidratado.',
     'Pequenas pausas durante o dia também são importantes!',
     'Tente incluir frutas e verduras nas suas refeições.',

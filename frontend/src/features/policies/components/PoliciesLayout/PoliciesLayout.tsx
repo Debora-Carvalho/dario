@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi';
 
 import paths from '../../../../routes/paths';
-import darioIcon from '../../../../assets/logo/dario-icon.png';
+import darioIcon from '../../../../assets/img/dario-icon.png';
 import Footer from '../../../../components/layout/Footer/Footer';
 
 import './PoliciesLayout.css';

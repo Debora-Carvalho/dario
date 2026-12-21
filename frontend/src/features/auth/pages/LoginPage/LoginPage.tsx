@@ -12,8 +12,8 @@ import useAuth from '../../../../hooks/useAuth';
 import { useTheme } from '../../../../hooks/useTheme';
 
 import ReadingSideDoodle from '../../../../assets/illustrations/light/ReadingSideDoodle.svg';
-import logoDarioLight from '../../../../assets/logo/logo-light.png';
-import logoDarioDark from '../../../../assets/logo/logo-dark.png';
+import logoDarioLight from '../../../../assets/img/logo-light.png';
+import logoDarioDark from '../../../../assets/img/logo-dark.png';
 
 import './LoginPage.css';
 

@@ -1,26 +1,24 @@
 import { useEffect, useRef } from 'react';
 import { FiEdit2, FiLogOut, FiUser, FiX } from 'react-icons/fi';
 
+import useAuth from '../../../hooks/useAuth';
+import avatarService from '../../../services/avatarService';
+
 import './ProfileModal.css';
 
 interface ProfileModalProps {
-    name: string;
-    email: string;
-    photo?: string | null;
     onClose: () => void;
     onEditProfile: () => void;
     onLogout: () => void;
 }
 
-export default function ProfileModal({
-    name,
-    email,
-    photo,
-    onClose,
-    onEditProfile,
-    onLogout,
-}: ProfileModalProps) {
+export default function ProfileModal({ onClose, onEditProfile, onLogout }: ProfileModalProps) {
     const modalRef = useRef<HTMLElement>(null);
+    const { usuario } = useAuth();
+
+    const name = usuario?.nome ?? 'Usuário';
+    const email = usuario?.email ?? '';
+    const photo = avatarService.buscarAvatar(usuario?.avatarId);
 
     useEffect(() => {
         function handleOutsideClick(event: MouseEvent) {
@@ -45,7 +43,13 @@ export default function ProfileModal({
     }, [onClose]);
 
     return (
-        <section ref={modalRef} className="profile-modal" role="dialog" aria-label="Menu do perfil">
+        <section
+            ref={modalRef}
+            className="profile-modal"
+            role="dialog"
+            aria-label="Menu do perfil"
+            aria-modal="true"
+        >
             <div className="profile-modal-header">
                 <div className="profile-modal-user">
                     <div className="profile-modal-avatar">

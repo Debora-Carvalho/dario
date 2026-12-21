@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-import logoDario from '../../../assets/logo/logo-dark.png';
+import logoDario from '../../../assets/img/logo-dark.png';
 
 import './Footer.css';
 

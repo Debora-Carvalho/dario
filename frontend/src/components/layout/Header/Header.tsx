@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
     FiCalendar,
     FiHome,
@@ -11,19 +11,18 @@ import {
     FiUser,
     FiX,
 } from 'react-icons/fi';
-
-import { useNavigate } from 'react-router-dom';
-
-import ProfileModal from '../../ui/ProfileModal/ProfileModal';
-import { mockUser } from '../../../features/auth/data/mockUser';
-import paths from '../../../routes/paths';
-
 import { TbHelp } from 'react-icons/tb';
 
-import { useTheme } from '../../../hooks/useTheme';
+import ProfileModal from '../../ui/ProfileModal/ProfileModal';
+import paths from '../../../routes/paths';
 
-import logoDarioLight from '../../../assets/logo/logo-light.png';
-import logoDarioDark from '../../../assets/logo/logo-dark.png';
+import { useTheme } from '../../../hooks/useTheme';
+import useAuth from '../../../hooks/useAuth';
+
+import avatarService from '../../../services/avatarService';
+
+import logoDarioLight from '../../../assets/img/logo-light.png';
+import logoDarioDark from '../../../assets/img/logo-dark.png';
 
 import './Header.css';
 
@@ -36,16 +35,33 @@ const navigationItems = [
 
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
-    const { theme, toggleTheme } = useTheme();
-
-    const closeMenu = () => setMenuOpen(false);
-
     const [profileOpen, setProfileOpen] = useState(false);
+
+    const { theme, toggleTheme } = useTheme();
+    const { usuario, logout } = useAuth();
+
     const navigate = useNavigate();
 
-    function handleLogout() {
-        void navigate(paths.login);
-    }
+    const avatar = avatarService.buscarAvatar(usuario?.avatarId);
+
+    const closeMenu = () => {
+        setMenuOpen(false);
+    };
+
+    const handleCloseProfile = () => {
+        setProfileOpen(false);
+    };
+
+    const handleEditProfile = () => {
+        handleCloseProfile();
+        navigate(paths.profileEdit);
+    };
+
+    const handleLogout = () => {
+        logout();
+        handleCloseProfile();
+        navigate(paths.login, { replace: true });
+    };
 
     return (
         <header className="app-header">
@@ -125,8 +141,8 @@ export default function Header() {
                             aria-label="Abrir perfil"
                             aria-expanded={profileOpen}
                         >
-                            {mockUser.photo ? (
-                                <img src={mockUser.photo} alt="" />
+                            {avatar ? (
+                                <img src={avatar} alt="" aria-hidden="true" />
                             ) : (
                                 <FiUser aria-hidden="true" />
                             )}
@@ -134,14 +150,8 @@ export default function Header() {
 
                         {profileOpen && (
                             <ProfileModal
-                                name={mockUser.name}
-                                email={mockUser.email}
-                                photo={mockUser.photo}
-                                onClose={() => setProfileOpen(false)}
-                                onEditProfile={() => {
-                                    setProfileOpen(false);
-                                    navigate(paths.profileEdit);
-                                }}
+                                onClose={handleCloseProfile}
+                                onEditProfile={handleEditProfile}
                                 onLogout={handleLogout}
                             />
                         )}

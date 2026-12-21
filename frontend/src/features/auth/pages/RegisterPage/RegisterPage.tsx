@@ -24,7 +24,7 @@ import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useLocation from '../../../../hooks/useLocation';
 
 import illustration from '../../../../assets/illustrations/light/SwingingDoodle.svg';
-import logoDario from '../../../../assets/logo/logo-light.png';
+import logoDario from '../../../../assets/img/logo-light.png';
 
 import './RegisterPage.css';
 

@@ -9,6 +9,7 @@ const paths = {
     meditation: '/missoes/meditacao',
     meditationSession: '/missoes/meditacao/:sessionId',
     events: '/eventos',
+    chat: '/dario-responde',
     register: '/cadastro',
     login: '/login',
     profile: '/perfil',

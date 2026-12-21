@@ -25,7 +25,7 @@ import AvatarSelectionModal, {
     type AvatarOption,
 } from '../../components/AvatarSelectionModal/AvatarSelectionModal';
 
-import avatarTemplate from '../../../../assets/avatars/avatar-1.svg';
+import avatarTemplate from '../../../../assets/avatars/avatar_1.svg';
 
 import './EditProfilePage.css';
 
@@ -40,7 +40,7 @@ interface ProfileForm {
 
 type Gender = 'FEMALE' | 'MALE' | 'PREFER_NOT_TO_INFORM' | '';
 
-const avatarFiles = import.meta.glob('../../../../assets/avatars/avatar-*.svg', {
+const avatarFiles = import.meta.glob('../../../../assets/avatars/avatar_*.svg', {
     eager: true,
     import: 'default',
     query: '?url',
@@ -52,8 +52,8 @@ const avatarOptions: AvatarOption[] = Object.entries(avatarFiles)
         src,
     }))
     .sort((a, b) => {
-        const numberA = Number(a.id.replace('avatar-', ''));
-        const numberB = Number(b.id.replace('avatar-', ''));
+        const numberA = Number(a.id.replace('avatar_', ''));
+        const numberB = Number(b.id.replace('avatar_', ''));
 
         return numberA - numberB;
     });
