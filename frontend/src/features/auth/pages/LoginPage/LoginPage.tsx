@@ -9,15 +9,18 @@ import Button from '../../../../components/ui/Button/Button';
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useAuth from '../../../../hooks/useAuth';
+import { useTheme } from '../../../../hooks/useTheme';
 
 import ReadingSideDoodle from '../../../../assets/illustrations/light/ReadingSideDoodle.svg';
-import logoDario from '../../../../assets/logo/logo-light.png';
+import logoDarioLight from '../../../../assets/logo/logo-light.png';
+import logoDarioDark from '../../../../assets/logo/logo-dark.png';
 
 import './LoginPage.css';
 
 export default function LoginPage() {
     useDocumentTitle('Login');
 
+    const { theme } = useTheme();
     const navigate = useNavigate();
     const { login } = useAuth();
 
@@ -65,7 +68,11 @@ export default function LoginPage() {
                 <section className="login-form-section">
                     <div className="login-form-container">
                         <header className="login-header">
-                            <img src={logoDario} alt="DARIO" className="login-brand" />
+                            <img
+                                src={theme === 'light' ? logoDarioLight : logoDarioDark}
+                                alt="DARIO"
+                                className="login-brand"
+                            />
 
                             <h1>Que bom te ver por aqui!</h1>
 
