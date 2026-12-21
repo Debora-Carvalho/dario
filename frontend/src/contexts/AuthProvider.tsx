@@ -1,11 +1,8 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-
 import authService from '../services/authService';
 import usuarioService from '../services/usuarioService';
 import tokenService from '../services/tokenService';
-
 import { AuthContext } from './AuthContext';
-
 import type { AuthContextData } from './AuthContext';
 import type { LoginRequest, LoginResponse } from '../types/auth.types';
 import type { AtualizarPerfilRequest, CriarUsuarioRequest, Usuario } from '../types/usuario.types';
@@ -25,9 +22,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     const carregarPerfil = useCallback(async () => {
         const perfil = await usuarioService.buscarMeuPerfil();
-
         setUsuario(perfil);
-
         return perfil;
     }, []);
 
@@ -38,23 +33,16 @@ export function AuthProvider({ children }: AuthProviderProps) {
             const token = tokenService.get();
 
             if (!token) {
-                if (active) {
-                    setLoading(false);
-                }
-
+                if (active) setLoading(false);
                 return;
             }
 
             try {
                 await carregarPerfil();
             } catch {
-                if (active) {
-                    limparSessao();
-                }
+                if (active) limparSessao();
             } finally {
-                if (active) {
-                    setLoading(false);
-                }
+                if (active) setLoading(false);
             }
         }
 
@@ -68,7 +56,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const login = useCallback(
         async (dados: LoginRequest) => {
             const resposta: LoginResponse = await authService.login(dados);
-
             tokenService.set(resposta.accessToken);
 
             try {
@@ -87,11 +74,19 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     const atualizarPerfil = useCallback(async (dados: AtualizarPerfilRequest) => {
         const perfil = await usuarioService.atualizarMeuPerfil(dados);
-
         setUsuario(perfil);
-
         return perfil;
     }, []);
+
+    const excluirConta = useCallback(async () => {
+        if (!usuario) {
+            throw new Error('Não foi possível identificar o usuário autenticado.');
+        }
+
+        await usuarioService.excluirMinhaConta(usuario.id);
+
+        limparSessao();
+    }, [usuario, limparSessao]);
 
     const logout = useCallback(() => {
         limparSessao();
@@ -109,10 +104,20 @@ export function AuthProvider({ children }: AuthProviderProps) {
             login,
             cadastrar,
             atualizarPerfil,
+            excluirConta,
             logout,
             atualizarUsuario,
         }),
-        [usuario, loading, login, cadastrar, atualizarPerfil, logout, atualizarUsuario]
+        [
+            usuario,
+            loading,
+            login,
+            cadastrar,
+            atualizarPerfil,
+            excluirConta,
+            logout,
+            atualizarUsuario,
+        ]
     );
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

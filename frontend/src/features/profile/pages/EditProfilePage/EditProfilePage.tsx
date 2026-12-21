@@ -12,16 +12,19 @@ import {
     FiCamera,
     FiX,
     FiCheck,
+    FiTrash2,
 } from 'react-icons/fi';
 import { FaVenus, FaMars } from 'react-icons/fa';
 
 import Input from '../../../../components/ui/Input/Input';
 import Button from '../../../../components/ui/Button/Button';
+import ConfirmPopup from '../../../../components/ui/ConfirmPopup/ConfirmPopup';
 import GenderOptionCard from '../../../auth/components/GenderOptionCard/GenderOptionCard';
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useLocation from '../../../../hooks/useLocation';
 import useAuth from '../../../../hooks/useAuth';
+import useToast from '../../../../hooks/useToast';
 
 import AvatarSelectionModal, {
     type AvatarOption,
@@ -129,12 +132,45 @@ function obterMensagemErro(error: unknown): string {
     return 'Ocorreu um erro ao atualizar seu perfil. Tente novamente.';
 }
 
+function obterMensagemErroExclusao(error: unknown): string {
+    if (axios.isAxiosError(error)) {
+        const data = error.response?.data;
+
+        if (typeof data === 'string') {
+            return data;
+        }
+
+        if (data && typeof data === 'object') {
+            const responseData = data as {
+                detail?: string;
+                message?: string;
+                title?: string;
+            };
+
+            return (
+                responseData.detail ??
+                responseData.message ??
+                responseData.title ??
+                'Não foi possível excluir sua conta.'
+            );
+        }
+
+        if (!error.response) {
+            return 'Não foi possível conectar ao servidor. Tente novamente.';
+        }
+    }
+
+    return 'Ocorreu um erro ao excluir sua conta. Tente novamente.';
+}
+
 export default function EditProfilePage() {
     useDocumentTitle('Editar perfil');
 
     const navigate = useNavigate();
 
-    const { usuario, atualizarPerfil, loading: authLoading } = useAuth();
+    const { usuario, atualizarPerfil, excluirConta, loading: authLoading } = useAuth();
+
+    const { success, error: showError } = useToast();
 
     const [avatarPreviewOverride, setAvatarPreviewOverride] = useState<string | null>(null);
     const [avatarModalOpen, setAvatarModalOpen] = useState(false);
@@ -144,6 +180,9 @@ export default function EditProfilePage() {
     const [genderOverride, setGenderOverride] = useState<Gender | null>(null);
     const [error, setError] = useState('');
     const [isSaving, setIsSaving] = useState(false);
+
+    const [deletePopupOpen, setDeletePopupOpen] = useState(false);
+    const [isDeleting, setIsDeleting] = useState(false);
 
     const {
         states,
@@ -236,7 +275,7 @@ export default function EditProfilePage() {
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        if (isSaving) return;
+        if (isSaving || isDeleting) return;
 
         if (!usuario) {
             setError('Não foi possível identificar o usuário autenticado.');
@@ -281,11 +320,32 @@ export default function EditProfilePage() {
 
         try {
             await atualizarPerfil(dados);
+
+            success('Suas informações foram atualizadas com sucesso!', 'Perfil atualizado');
+
             navigate(-1);
         } catch (err) {
-            setError(obterMensagemErro(err));
+            showError(obterMensagemErro(err), 'Erro ao atualizar perfil');
         } finally {
             setIsSaving(false);
+        }
+    }
+
+    async function handleDeleteAccount() {
+        if (isDeleting || isSaving || !usuario) return;
+
+        setIsDeleting(true);
+
+        try {
+            await excluirConta();
+
+            success('Sua conta foi excluída permanentemente.', 'Conta excluída');
+
+            navigate('/');
+        } catch (err) {
+            showError(obterMensagemErroExclusao(err), 'Erro ao excluir conta');
+        } finally {
+            setIsDeleting(false);
         }
     }
 
@@ -309,7 +369,7 @@ export default function EditProfilePage() {
                         variant="primary"
                         icon={<FiCamera />}
                         onClick={() => setAvatarModalOpen(true)}
-                        disabled={authLoading || !usuario}
+                        disabled={authLoading || !usuario || isDeleting}
                     >
                         Alterar avatar
                     </Button>
@@ -328,7 +388,7 @@ export default function EditProfilePage() {
                             variant="outline"
                             icon={<FiX />}
                             onClick={handleCancel}
-                            disabled={isSaving}
+                            disabled={isSaving || isDeleting}
                         >
                             Cancelar
                         </Button>
@@ -338,7 +398,7 @@ export default function EditProfilePage() {
                             form="edit-profile-form"
                             variant="primary"
                             icon={<FiCheck />}
-                            disabled={isSaving || authLoading || !usuario}
+                            disabled={isSaving || isDeleting || authLoading || !usuario}
                         >
                             {isSaving ? 'Salvando...' : 'Salvar alterações'}
                         </Button>
@@ -515,6 +575,18 @@ export default function EditProfilePage() {
                                 </p>
                             )}
                         </form>
+
+                        <div className="edit-profile-delete-section">
+                            <button
+                                type="button"
+                                className="edit-profile-delete-button"
+                                onClick={() => setDeletePopupOpen(true)}
+                                disabled={isSaving || isDeleting || authLoading || !usuario}
+                            >
+                                <FiTrash2 aria-hidden="true" />
+                                <span>Excluir minha conta</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -530,6 +602,18 @@ export default function EditProfilePage() {
                     }}
                 />
             )}
+
+            <ConfirmPopup
+                aberto={deletePopupOpen}
+                titulo="Excluir sua conta?"
+                mensagem="Tem certeza de que deseja excluir sua conta? Essa ação é permanente e você perderá o acesso ao DARIO."
+                textoCancelar="Manter minha conta"
+                textoConfirmar="Excluir conta"
+                onCancelar={() => setDeletePopupOpen(false)}
+                onConfirmar={handleDeleteAccount}
+                loading={isDeleting}
+                variant="danger"
+            />
         </main>
     );
 }

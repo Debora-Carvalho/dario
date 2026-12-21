@@ -1,0 +1,212 @@
+.confirm-popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgb(25 32 27 / 60%);
+    backdrop-filter: blur(4px);
+    animation: confirm-popup-fade-in 0.2s ease;
+}
+
+.confirm-popup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 440px;
+    padding: 38px 34px 30px;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    background: var(--color-surface);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 18%);
+    text-align: center;
+    animation: confirm-popup-enter 0.25s ease;
+}
+
+.confirm-popup-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 19px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.confirm-popup-close:hover:not(:disabled) {
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.confirm-popup-close:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.confirm-popup-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 22px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+    color: var(--color-primary);
+    font-size: 30px;
+}
+
+.confirm-popup--danger .confirm-popup-icon {
+    background: rgb(200 75 75 / 12%);
+    color: #c84b4b;
+}
+
+.confirm-popup-content h2 {
+    margin-bottom: 12px;
+    color: var(--color-text);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.confirm-popup-content p {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.confirm-popup-actions {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.confirm-popup-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.confirm-popup-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.confirm-popup-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.confirm-popup-button--cancel {
+    border-color: var(--color-border);
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.confirm-popup-button--cancel:hover:not(:disabled) {
+    border-color: var(--color-text-secondary);
+}
+
+.confirm-popup-button--confirm {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.confirm-popup-button--confirm:hover:not(:disabled) {
+    filter: brightness(0.92);
+}
+
+.confirm-popup--danger .confirm-popup-button--confirm {
+    background: #c84b4b;
+    color: #fff;
+}
+
+.confirm-popup--danger .confirm-popup-button--confirm:hover:not(:disabled) {
+    background: #ae3c3c;
+}
+
+@keyframes confirm-popup-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes confirm-popup-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .confirm-popup {
+        padding: 34px 22px 24px;
+        border-radius: 20px;
+    }
+
+    .confirm-popup-content h2 {
+        font-size: 19px;
+    }
+
+    .confirm-popup-content p {
+        font-size: 13px;
+    }
+
+    .confirm-popup-actions {
+        flex-direction: column-reverse;
+        gap: 9px;
+    }
+
+    .confirm-popup-button {
+        flex: auto;
+        min-height: 46px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confirm-popup-overlay,
+    .confirm-popup {
+        animation: none;
+    }
+
+    .confirm-popup-button {
+        transition: none;
+    }
+}

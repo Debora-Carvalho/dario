@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { FiEdit2, FiLogOut, FiUser, FiX } from 'react-icons/fi';
 
 import useAuth from '../../../hooks/useAuth';
+import useToast from '../../../hooks/useToast';
 import avatarService from '../../../services/avatarService';
 
 import './ProfileModal.css';
@@ -15,6 +16,7 @@ interface ProfileModalProps {
 export default function ProfileModal({ onClose, onEditProfile, onLogout }: ProfileModalProps) {
     const modalRef = useRef<HTMLElement>(null);
     const { usuario } = useAuth();
+    const { success } = useToast();
 
     const name = usuario?.nome ?? 'Usuário';
     const email = usuario?.email ?? '';
@@ -41,6 +43,11 @@ export default function ProfileModal({ onClose, onEditProfile, onLogout }: Profi
             document.removeEventListener('keydown', handleKeyDown);
         };
     }, [onClose]);
+
+    function handleLogout() {
+        success('Você saiu da sua conta com sucesso!', 'Logout realizado');
+        onLogout();
+    }
 
     return (
         <section
@@ -82,7 +89,11 @@ export default function ProfileModal({ onClose, onEditProfile, onLogout }: Profi
                     <span>Editar perfil</span>
                 </button>
 
-                <button type="button" className="profile-modal-action logout" onClick={onLogout}>
+                <button
+                    type="button"
+                    className="profile-modal-action logout"
+                    onClick={handleLogout}
+                >
                     <FiLogOut aria-hidden="true" />
                     <span>Sair da conta</span>
                 </button>

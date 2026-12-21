@@ -261,6 +261,56 @@
     font-weight: 600;
 }
 
+.edit-profile-delete-section {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 28px 0 12px;
+    margin-top: 8px;
+    border-top: 1px solid var(--color-border);
+}
+
+.edit-profile-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgb(200 75 75 / 35%);
+    border-radius: 12px;
+    background: transparent;
+    color: #c84b4b;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.edit-profile-delete-button svg {
+    font-size: 17px;
+}
+
+.edit-profile-delete-button:hover:not(:disabled) {
+    border-color: #c84b4b;
+    background: rgb(200 75 75 / 9%);
+    transform: translateY(-1px);
+}
+
+.edit-profile-delete-button:focus-visible {
+    outline: 3px solid color-mix(in srgb, #c84b4b 30%, transparent);
+    outline-offset: 3px;
+}
+
+.edit-profile-delete-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 @media (max-width: 900px) {
     .edit-profile-page {
         grid-template-columns: minmax(230px, 0.65fr) minmax(0, 1.35fr);
@@ -396,6 +446,14 @@
     .edit-profile-form .gender-options {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
+    }
+
+    .edit-profile-delete-section {
+        padding-top: 22px;
+    }
+
+    .edit-profile-delete-button {
+        width: 100%;
     }
 }
 
