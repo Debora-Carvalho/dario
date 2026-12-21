@@ -29,16 +29,19 @@ public class UsuarioMissaoService {
   private final MissaoRepository missaoRepository;
   private final UsuarioRepository usuarioRepository;
   private final MovimentacaoXpService movimentacaoXpService;
+  private final UsuarioDiaAtividadeService usuarioDiaAtividadeService;
 
   public UsuarioMissaoService(
       UsuarioMissaoRepository usuarioMissaoRepository,
       MissaoRepository missaoRepository,
       UsuarioRepository usuarioRepository,
-      MovimentacaoXpService movimentacaoXpService) {
+      MovimentacaoXpService movimentacaoXpService,
+      UsuarioDiaAtividadeService usuarioDiaAtividadeService) {
     this.usuarioMissaoRepository = usuarioMissaoRepository;
     this.missaoRepository = missaoRepository;
     this.usuarioRepository = usuarioRepository;
     this.movimentacaoXpService = movimentacaoXpService;
+    this.usuarioDiaAtividadeService = usuarioDiaAtividadeService;
   }
 
   @Transactional
@@ -128,6 +131,8 @@ public class UsuarioMissaoService {
           OrigemXp.MISSAO,
           atualizada.getId(),
           atualizada.getMissao().getXp());
+
+      usuarioDiaAtividadeService.registrarDiaAtivo(usuarioId);
     }
 
     return UsuarioMissaoResponse.fromEntity(atualizada);

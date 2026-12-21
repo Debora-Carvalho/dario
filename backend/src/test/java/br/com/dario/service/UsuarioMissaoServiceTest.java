@@ -42,6 +42,8 @@ class UsuarioMissaoServiceTest {
 
   @Mock private MovimentacaoXpService movimentacaoXpService;
 
+  @Mock private UsuarioDiaAtividadeService usuarioDiaAtividadeService;
+
   @InjectMocks private UsuarioMissaoService usuarioMissaoService;
 
   private UUID usuarioId;
@@ -126,6 +128,7 @@ class UsuarioMissaoServiceTest {
     }
 
     verify(usuarioMissaoRepository).saveAll(anyList());
+    verifyNoInteractions(usuarioDiaAtividadeService);
   }
 
   @Test
@@ -149,8 +152,8 @@ class UsuarioMissaoServiceTest {
     assertEquals(4, response.size());
 
     verify(missaoRepository, never()).buscarDisponiveisPorCategoriaEUsuario(any(), any());
-
     verify(usuarioMissaoRepository, never()).saveAll(anyList());
+    verifyNoInteractions(usuarioDiaAtividadeService);
   }
 
   @Test
@@ -162,6 +165,7 @@ class UsuarioMissaoServiceTest {
         () -> usuarioMissaoService.buscarMissoesDoDia(usuarioId));
 
     verify(usuarioMissaoRepository, never()).findByUsuarioIdAndDataAtribuicao(any(), any());
+    verifyNoInteractions(usuarioDiaAtividadeService);
   }
 
   @Test
@@ -179,10 +183,11 @@ class UsuarioMissaoServiceTest {
         IllegalStateException.class, () -> usuarioMissaoService.buscarMissoesDoDia(usuarioId));
 
     verify(usuarioMissaoRepository, never()).saveAll(anyList());
+    verifyNoInteractions(usuarioDiaAtividadeService);
   }
 
   @Test
-  void deveAtualizarStatusDaMissaoEConcederXp() {
+  void deveAtualizarStatusDaMissaoConcederXpERegistrarDiaAtivo() {
     Missao missao = criarMissao(1, CategoriaMissao.EXERCICIO);
 
     UsuarioMissao atribuicao = criarAtribuicao(1, missao, StatusMissao.PENDENTE);
@@ -201,8 +206,8 @@ class UsuarioMissaoServiceTest {
     assertEquals(1, response.id());
 
     verify(usuarioMissaoRepository).save(atribuicao);
-
     verify(movimentacaoXpService).registrar(usuario, OrigemXp.MISSAO, 1, 50);
+    verify(usuarioDiaAtividadeService).registrarDiaAtivo(usuarioId);
     verify(movimentacaoXpService, never()).desativar(any(), any(), any());
   }
 
@@ -225,7 +230,7 @@ class UsuarioMissaoServiceTest {
     assertEquals(StatusMissao.IGNORADA, response.status());
 
     verify(usuarioMissaoRepository).save(atribuicao);
-    verifyNoInteractions(movimentacaoXpService);
+    verifyNoInteractions(movimentacaoXpService, usuarioDiaAtividadeService);
   }
 
   @Test
@@ -248,11 +253,11 @@ class UsuarioMissaoServiceTest {
     assertEquals(StatusMissao.PARCIALMENTE_REALIZADA, response.status());
 
     verify(usuarioMissaoRepository).save(atribuicao);
-    verifyNoInteractions(movimentacaoXpService);
+    verifyNoInteractions(movimentacaoXpService, usuarioDiaAtividadeService);
   }
 
   @Test
-  void deveDesmarcarMissaoConcluidaEDesativarXp() {
+  void deveDesmarcarMissaoConcluidaEDesativarXpSemRemoverDiaAtivo() {
     Missao missao = criarMissao(1, CategoriaMissao.EXERCICIO);
 
     UsuarioMissao atribuicao = criarAtribuicao(1, missao, StatusMissao.CONCLUIDA);
@@ -272,6 +277,7 @@ class UsuarioMissaoServiceTest {
     verify(movimentacaoXpService).desativar(usuario, OrigemXp.MISSAO, 1);
     verify(movimentacaoXpService, never()).registrar(any(), any(), any(), any());
     verify(usuarioMissaoRepository).save(atribuicao);
+    verifyNoInteractions(usuarioDiaAtividadeService);
   }
 
   @Test
@@ -293,6 +299,7 @@ class UsuarioMissaoServiceTest {
     assertEquals(StatusMissao.CONCLUIDA, response.status());
 
     verify(movimentacaoXpService).registrar(usuario, OrigemXp.MISSAO, 1, 50);
+    verify(usuarioDiaAtividadeService).registrarDiaAtivo(usuarioId);
     verify(movimentacaoXpService, never()).desativar(any(), any(), any());
   }
 
@@ -312,7 +319,7 @@ class UsuarioMissaoServiceTest {
         () -> usuarioMissaoService.atualizarStatus(usuarioId, 1, request));
 
     verify(usuarioMissaoRepository, never()).save(any(UsuarioMissao.class));
-    verifyNoInteractions(movimentacaoXpService);
+    verifyNoInteractions(movimentacaoXpService, usuarioDiaAtividadeService);
   }
 
   @Test
@@ -332,7 +339,7 @@ class UsuarioMissaoServiceTest {
         () -> usuarioMissaoService.atualizarStatus(usuarioId, 1, request));
 
     verify(usuarioMissaoRepository, never()).save(any(UsuarioMissao.class));
-    verifyNoInteractions(movimentacaoXpService);
+    verifyNoInteractions(movimentacaoXpService, usuarioDiaAtividadeService);
   }
 
   @Test
@@ -351,7 +358,7 @@ class UsuarioMissaoServiceTest {
     assertEquals(StatusMissao.CONCLUIDA, response.status());
 
     verify(usuarioMissaoRepository, never()).save(any(UsuarioMissao.class));
-    verifyNoInteractions(movimentacaoXpService);
+    verifyNoInteractions(movimentacaoXpService, usuarioDiaAtividadeService);
   }
 
   @Test
@@ -365,6 +372,6 @@ class UsuarioMissaoServiceTest {
         () -> usuarioMissaoService.atualizarStatus(usuarioId, 1, request));
 
     verify(usuarioMissaoRepository, never()).save(any(UsuarioMissao.class));
-    verifyNoInteractions(movimentacaoXpService);
+    verifyNoInteractions(movimentacaoXpService, usuarioDiaAtividadeService);
   }
 }
