@@ -7,6 +7,7 @@ import LoginPage from '../features/auth/pages/LoginPage/LoginPage';
 
 import EditProfilePage from '../features/profile/pages/EditProfilePage/EditProfilePage';
 
+import WelcomePage from '../features/welcome/pages/WelcomePage/WelcomePage';
 import HomePage from '../features/home/pages/HomePage/HomePage';
 
 import MissionsPage from '../features/missions/pages/MissionsPage/MissionsPage';
@@ -34,7 +35,8 @@ export default function AppRoutes() {
         <BrowserRouter>
             <PageTransitionProvider>
                 <Routes>
-                    {/* Rotas públicas */}
+                    <Route path={paths.welcome} element={<WelcomePage />} />
+
                     <Route element={<PublicRoute />}>
                         <Route path={paths.login} element={<LoginPage />} />
                         <Route path={paths.register} element={<RegisterPage />} />
@@ -44,7 +46,6 @@ export default function AppRoutes() {
                     <Route path={paths.terms} element={<TermsPage />} />
                     <Route path={paths.privacy} element={<PrivacyPage />} />
 
-                    {/* Rotas autenticadas */}
                     <Route element={<ProtectedRoute />}>
                         <Route element={<MainLayout />}>
                             <Route path={paths.home} element={<HomePage />} />
