@@ -14,7 +14,7 @@ import {
 
 import { formatDate, formatMonth, parseDate, weekdays } from '../data/eventsData';
 
-import type { EventFilter, HealthCampaign, UserEvent } from '../types/events.types';
+import type { EventFilter, HealthCampaign, UserEvent } from '../../../types/events.types';
 
 interface CampaignIndicatorProps {
     color: string;
@@ -58,7 +58,6 @@ export function CampaignsSection({ visibleCampaigns }: CampaignsSectionProps) {
                         </div>
 
                         <h3>{campaign.title}</h3>
-
                         <p>{campaign.description}</p>
 
                         <span className="campaign-period">
@@ -130,7 +129,6 @@ export function EventsCalendar({
             <div className="calendar-header">
                 <div>
                     <span className="events-eyebrow">ORGANIZE SUA ROTINA</span>
-
                     <h2>{formatMonth(currentMonth)}</h2>
                 </div>
 
@@ -187,7 +185,6 @@ export function EventsCalendar({
                             aria-pressed={selectedDate === date}
                         >
                             <span>{parseDate(date).getDate()}</span>
-
                             {hasEvents && <span className="calendar-day-indicator" />}
                         </button>
                     );
@@ -215,7 +212,7 @@ interface SelectedDayPanelProps {
     visibleCampaigns: HealthCampaign[];
     onAdd: () => void;
     onEdit: (event: UserEvent) => void;
-    onDelete: (id: string) => void;
+    onDelete: (id: number) => void;
 }
 
 export function SelectedDayPanel({
@@ -252,7 +249,6 @@ export function SelectedDayPanel({
 
                         <div className="event-item-content">
                             <h4>{event.title}</h4>
-
                             <span className="event-item-category">{event.category}</span>
 
                             {event.description && <p>{event.description}</p>}
@@ -271,29 +267,31 @@ export function SelectedDayPanel({
                                 )}
 
                                 <span>
-                                    {event.visibility === 'PUBLIC' ? <FiGlobe /> : <FiLock />}
-                                    {event.visibility === 'PUBLIC' ? 'Público' : 'Privado'}
+                                    {event.visibility === 'PUBLICO' ? <FiGlobe /> : <FiLock />}
+                                    {event.visibility === 'PUBLICO' ? 'Público' : 'Privado'}
                                 </span>
                             </div>
                         </div>
 
-                        <div className="event-item-actions">
-                            <button
-                                type="button"
-                                aria-label={`Editar ${event.title}`}
-                                onClick={() => onEdit(event)}
-                            >
-                                <FiEdit2 />
-                            </button>
+                        {event.isOwner && (
+                            <div className="event-item-actions">
+                                <button
+                                    type="button"
+                                    aria-label={`Editar ${event.title}`}
+                                    onClick={() => onEdit(event)}
+                                >
+                                    <FiEdit2 />
+                                </button>
 
-                            <button
-                                type="button"
-                                aria-label={`Excluir ${event.title}`}
-                                onClick={() => onDelete(event.id)}
-                            >
-                                <FiTrash2 />
-                            </button>
-                        </div>
+                                <button
+                                    type="button"
+                                    aria-label={`Excluir ${event.title}`}
+                                    onClick={() => onDelete(event.id)}
+                                >
+                                    <FiTrash2 />
+                                </button>
+                            </div>
+                        )}
                     </article>
                 ))}
 
@@ -311,9 +309,7 @@ export function SelectedDayPanel({
                 {events.length === 0 && dayCampaigns.length === 0 && (
                     <div className="empty-day">
                         <FiCalendar />
-
                         <h3>Nenhum evento por aqui</h3>
-
                         <p>Que tal adicionar um compromisso para esse dia?</p>
 
                         <button type="button" onClick={onAdd}>
@@ -348,10 +344,9 @@ export function UpcomingEvents({ events, onEdit }: UpcomingEventsProps) {
             {events.length > 0 ? (
                 <div className="upcoming-events-list">
                     {events.slice(0, 5).map((event) => (
-                        <div key={event.id}>
+                        <div className="upcoming-event-item" key={event.id}>
                             <div className="upcoming-event-date">
                                 <strong>{parseDate(event.date).getDate()}</strong>
-
                                 <span>
                                     {parseDate(event.date).toLocaleDateString('pt-BR', {
                                         month: 'short',
@@ -364,13 +359,15 @@ export function UpcomingEvents({ events, onEdit }: UpcomingEventsProps) {
                                 <span>{event.category}</span>
                             </div>
 
-                            <button
-                                type="button"
-                                aria-label={`Editar ${event.title}`}
-                                onClick={() => onEdit(event)}
-                            >
-                                <FiEdit2 />
-                            </button>
+                            {event.isOwner && (
+                                <button
+                                    type="button"
+                                    aria-label={`Editar ${event.title}`}
+                                    onClick={() => onEdit(event)}
+                                >
+                                    <FiEdit2 />
+                                </button>
+                            )}
                         </div>
                     ))}
                 </div>

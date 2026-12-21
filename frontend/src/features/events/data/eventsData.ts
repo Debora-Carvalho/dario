@@ -1,49 +1,14 @@
-import type {
-    EventCategory,
-    EventFormData,
-    HealthCampaign,
-    UserEvent,
-} from '../types/events.types';
+import type { EventCategory, EventCategoryLabel, EventFormData } from '../../../types/events.types';
 
-export const STORAGE_KEY = 'dario-user-events';
-
-export const categories: EventCategory[] = [
-    'Consulta médica',
-    'Exames',
-    'Vacinação',
-    'Atividade física',
-    'Autocuidado',
-    'Outro',
-];
-
-export const campaigns: HealthCampaign[] = [
-    {
-        id: 'janeiro-branco',
-        title: 'Janeiro Branco',
-        description: 'Campanha de conscientização sobre saúde mental e emocional.',
-        startDate: '2027-01-01',
-        endDate: '2027-01-31',
-        category: 'Saúde mental',
-        ribbonColor: '#A78BC2',
-    },
-    {
-        id: 'fevereiro-roxo-laranja',
-        title: 'Fevereiro Roxo e Laranja',
-        description: 'Conscientização sobre lúpus, fibromialgia, Alzheimer e leucemia.',
-        startDate: '2027-02-01',
-        endDate: '2027-02-28',
-        category: 'Conscientização',
-        ribbonColor: '#A66CC2',
-    },
-    {
-        id: 'marco-azul-marinho',
-        title: 'Março Azul-Marinho',
-        description: 'Campanha de conscientização sobre a prevenção do câncer colorretal.',
-        startDate: '2027-03-01',
-        endDate: '2027-03-31',
-        category: 'Prevenção',
-        ribbonColor: '#315B91',
-    },
+export const categories: { value: EventCategory; label: EventCategoryLabel }[] = [
+    { value: 'CONSULTA_MEDICA', label: 'Consulta médica' },
+    { value: 'EXAMES', label: 'Exames' },
+    { value: 'VACINACAO', label: 'Vacinação' },
+    { value: 'SAUDE_PREVENTIVA', label: 'Saúde preventiva' },
+    { value: 'ATIVIDADE_FISICA', label: 'Atividade física' },
+    { value: 'AUTOCUIDADO', label: 'Autocuidado' },
+    { value: 'BEM_ESTAR', label: 'Bem-estar' },
+    { value: 'OUTRO', label: 'Outro' },
 ];
 
 export const weekdays = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
@@ -57,14 +22,12 @@ export function getLocalDateString(date: Date): string {
 }
 
 export function parseDate(date: string): Date {
-    const [year, month, day] = date.split('-').map(Number);
-
-    return new Date(year, month - 1, day);
+    return new Date(`${date}T00:00:00`);
 }
 
 export function formatDate(date: string): string {
     return parseDate(date).toLocaleDateString('pt-BR', {
-        day: '2-digit',
+        day: 'numeric',
         month: 'long',
         year: 'numeric',
     });
@@ -77,30 +40,14 @@ export function formatMonth(date: Date): string {
     });
 }
 
-export function getInitialEvents(): UserEvent[] {
-    try {
-        const savedEvents = localStorage.getItem(STORAGE_KEY);
-
-        if (!savedEvents) {
-            return [];
-        }
-
-        const parsedEvents: unknown = JSON.parse(savedEvents);
-
-        return Array.isArray(parsedEvents) ? (parsedEvents as UserEvent[]) : [];
-    } catch {
-        return [];
-    }
-}
-
 export function getEmptyForm(date: string): EventFormData {
     return {
         title: '',
         description: '',
-        category: 'Outro',
+        category: 'OUTRO',
         date,
-        time: '',
+        time: '09:00',
         location: '',
-        visibility: 'PRIVATE',
+        visibility: 'PRIVADO',
     };
 }

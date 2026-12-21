@@ -6,17 +6,18 @@ import Input from '../../../../components/ui/Input/Input';
 
 import { categories } from '../../data/eventsData';
 
-import type { EventCategory, EventFormData } from '../../types/events.types';
+import type { EventFormData } from '../../../../types/events.types';
 
 import './EventFormModal.css';
 
 interface EventFormModalProps {
     isOpen: boolean;
-    editingEventId: string | null;
+    editingEventId: number | null;
     formData: EventFormData;
     onChange: (data: EventFormData) => void;
     onClose: () => void;
     onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+    submitting: boolean;
 }
 
 export default function EventFormModal({
@@ -26,6 +27,7 @@ export default function EventFormModal({
     onChange,
     onClose,
     onSubmit,
+    submitting,
 }: EventFormModalProps) {
     useEffect(() => {
         if (!isOpen) {
@@ -74,7 +76,6 @@ export default function EventFormModal({
                 <header className="event-form-header">
                     <div>
                         <span>SUA AGENDA</span>
-
                         <h2 id="event-form-title">
                             {editingEventId ? 'Editar evento' : 'Novo evento'}
                         </h2>
@@ -99,7 +100,7 @@ export default function EventFormModal({
                         value={formData.title}
                         onChange={(event) => updateField('title', event.target.value)}
                         placeholder="Ex.: Consulta com cardiologista"
-                        maxLength={100}
+                        maxLength={120}
                         required
                     />
 
@@ -110,7 +111,7 @@ export default function EventFormModal({
                             onChange={(event) => updateField('description', event.target.value)}
                             placeholder="Adicione detalhes sobre seu compromisso..."
                             rows={3}
-                            maxLength={500}
+                            required
                         />
                     </label>
 
@@ -120,12 +121,16 @@ export default function EventFormModal({
                             <select
                                 value={formData.category}
                                 onChange={(event) =>
-                                    updateField('category', event.target.value as EventCategory)
+                                    updateField(
+                                        'category',
+                                        event.target.value as EventFormData['category']
+                                    )
                                 }
+                                required
                             >
                                 {categories.map((category) => (
-                                    <option value={category} key={category}>
-                                        {category}
+                                    <option value={category.value} key={category.value}>
+                                        {category.label}
                                     </option>
                                 ))}
                             </select>
@@ -144,6 +149,7 @@ export default function EventFormModal({
                             type="time"
                             value={formData.time}
                             onChange={(event) => updateField('time', event.target.value)}
+                            required
                         />
                     </div>
 
@@ -153,6 +159,8 @@ export default function EventFormModal({
                         value={formData.location}
                         onChange={(event) => updateField('location', event.target.value)}
                         placeholder="Ex.: UBS do meu bairro"
+                        maxLength={200}
+                        required
                     />
 
                     <fieldset className="event-form-visibility">
@@ -161,7 +169,7 @@ export default function EventFormModal({
                         <div className="event-form-visibility-options">
                             <label
                                 className={
-                                    formData.visibility === 'PUBLIC'
+                                    formData.visibility === 'PUBLICO'
                                         ? 'event-visibility-option selected'
                                         : 'event-visibility-option'
                                 }
@@ -169,21 +177,19 @@ export default function EventFormModal({
                                 <input
                                     type="radio"
                                     name="event-visibility"
-                                    value="PUBLIC"
-                                    checked={formData.visibility === 'PUBLIC'}
-                                    onChange={() => updateField('visibility', 'PUBLIC')}
+                                    value="PUBLICO"
+                                    checked={formData.visibility === 'PUBLICO'}
+                                    onChange={() => updateField('visibility', 'PUBLICO')}
                                 />
 
                                 <FiGlobe aria-hidden="true" />
-
                                 <strong>Público</strong>
-
-                                <span>Identificado como evento público.</span>
+                                <span>Visível para outros usuários.</span>
                             </label>
 
                             <label
                                 className={
-                                    formData.visibility === 'PRIVATE'
+                                    formData.visibility === 'PRIVADO'
                                         ? 'event-visibility-option selected'
                                         : 'event-visibility-option'
                                 }
@@ -191,15 +197,13 @@ export default function EventFormModal({
                                 <input
                                     type="radio"
                                     name="event-visibility"
-                                    value="PRIVATE"
-                                    checked={formData.visibility === 'PRIVATE'}
-                                    onChange={() => updateField('visibility', 'PRIVATE')}
+                                    value="PRIVADO"
+                                    checked={formData.visibility === 'PRIVADO'}
+                                    onChange={() => updateField('visibility', 'PRIVADO')}
                                 />
 
                                 <FiLock aria-hidden="true" />
-
                                 <strong>Privado</strong>
-
                                 <span>Visível somente para você.</span>
                             </label>
                         </div>
@@ -211,6 +215,7 @@ export default function EventFormModal({
                             variant="outline"
                             className="event-form-cancel"
                             onClick={onClose}
+                            disabled={submitting}
                         >
                             Cancelar
                         </Button>
@@ -219,9 +224,20 @@ export default function EventFormModal({
                             type="submit"
                             variant="primary"
                             className="event-form-submit"
-                            disabled={!formData.title.trim() || !formData.date}
+                            disabled={
+                                submitting ||
+                                !formData.title.trim() ||
+                                !formData.description.trim() ||
+                                !formData.date ||
+                                !formData.time ||
+                                !formData.location.trim()
+                            }
                         >
-                            {editingEventId ? 'Salvar alterações' : 'Criar evento'}
+                            {submitting
+                                ? 'Salvando...'
+                                : editingEventId
+                                  ? 'Salvar alterações'
+                                  : 'Criar evento'}
                         </Button>
                     </div>
                 </form>

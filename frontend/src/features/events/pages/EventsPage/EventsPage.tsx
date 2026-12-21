@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { FiPlus } from 'react-icons/fi';
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
+import useAuth from '../../../../hooks/useAuth';
+import useToast from '../../../../hooks/useToast';
 
 import {
     CampaignsSection,
@@ -13,55 +15,68 @@ import {
 
 import EventFormModal from '../../components/EventFormModal/EventFormModal';
 
-import {
-    campaigns,
-    getEmptyForm,
-    getInitialEvents,
-    getLocalDateString,
-    STORAGE_KEY,
-} from '../../data/eventsData';
+import { getEmptyForm, getLocalDateString } from '../../data/eventsData';
 
-import type { EventFilter, EventFormData, UserEvent } from '../../types/events.types';
+import eventService from '../../../../services/eventService';
+import useEvents from '../../../../hooks/useEvents';
+
+import type {
+    CreateEventRequest,
+    EventFilter,
+    EventFormData,
+    UserEvent,
+} from '../../../../types/events.types';
 
 import './EventsPage.css';
 
 export default function EventsPage() {
     useDocumentTitle('Eventos');
 
+    const { usuario } = useAuth();
+    const { success, error: showError } = useToast();
+
     const today = getLocalDateString(new Date());
 
-    const [userEvents, setUserEvents] = useState<UserEvent[]>(getInitialEvents);
     const [currentMonth, setCurrentMonth] = useState(() => {
         const date = new Date();
         return new Date(date.getFullYear(), date.getMonth(), 1);
     });
+
     const [selectedDate, setSelectedDate] = useState(today);
     const [activeFilter, setActiveFilter] = useState<EventFilter>('all');
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [editingEventId, setEditingEventId] = useState<string | null>(null);
+    const [editingEventId, setEditingEventId] = useState<number | null>(null);
     const [formData, setFormData] = useState<EventFormData>(getEmptyForm(today));
+    const [submitting, setSubmitting] = useState(false);
 
-    useEffect(() => {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(userEvents));
-    }, [userEvents]);
+    const inicioMes = getLocalDateString(currentMonth);
+    const fimMes = getLocalDateString(
+        new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 0)
+    );
+
+    const { events, campaigns, loading, error, recarregar } = useEvents(
+        usuario?.id,
+        inicioMes,
+        fimMes
+    );
 
     const filteredEvents = useMemo(() => {
-        const sortedEvents = [...userEvents].sort((a, b) => {
-            const dateComparison = a.date.localeCompare(b.date);
-
-            return dateComparison !== 0 ? dateComparison : a.time.localeCompare(b.time);
-        });
-
         if (activeFilter === 'campaigns') {
             return [];
         }
 
-        if (activeFilter === 'public') {
-            return sortedEvents.filter((event) => event.visibility === 'PUBLIC');
+        if (activeFilter === 'mine') {
+            return events.filter((event) => event.isOwner);
         }
 
-        return sortedEvents;
-    }, [userEvents, activeFilter]);
+        if (activeFilter === 'public') {
+            return events.filter((event) => event.visibility === 'PUBLICO');
+        }
+
+        return events;
+    }, [events, activeFilter]);
+
+    const visibleCampaigns = activeFilter === 'mine' || activeFilter === 'public' ? [] : campaigns;
 
     const calendarDays = useMemo(() => {
         const year = currentMonth.getFullYear();
@@ -73,7 +88,7 @@ export default function EventsPage() {
 
         const days: (string | null)[] = [];
 
-        for (let i = 0; i < startOffset; i++) {
+        for (let index = 0; index < startOffset; index++) {
             days.push(null);
         }
 
@@ -88,8 +103,6 @@ export default function EventsPage() {
         () => filteredEvents.filter((event) => event.date === selectedDate),
         [filteredEvents, selectedDate]
     );
-
-    const visibleCampaigns = activeFilter === 'mine' || activeFilter === 'public' ? [] : campaigns;
 
     const upcomingEvents = useMemo(
         () => filteredEvents.filter((event) => event.date >= today),
@@ -109,12 +122,16 @@ export default function EventsPage() {
     }
 
     function openEditModal(event: UserEvent) {
+        if (!event.isOwner) {
+            return;
+        }
+
         setEditingEventId(event.id);
 
         setFormData({
             title: event.title,
             description: event.description,
-            category: event.category,
+            category: event.categoryValue,
             date: event.date,
             time: event.time,
             location: event.location,
@@ -125,49 +142,80 @@ export default function EventsPage() {
     }
 
     function closeModal() {
+        if (submitting) {
+            return;
+        }
+
         setIsModalOpen(false);
         setEditingEventId(null);
     }
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        if (!formData.title.trim() || !formData.date) {
+        if (!usuario?.id || submitting) {
             return;
         }
 
-        if (editingEventId) {
-            setUserEvents((current) =>
-                current.map((item) =>
-                    item.id === editingEventId ? { ...formData, id: editingEventId } : item
-                )
+        const dados: CreateEventRequest = {
+            titulo: formData.title.trim(),
+            descricao: formData.description.trim(),
+            categoria: formData.category,
+            data: formData.date,
+            horario: formData.time,
+            localEvento: formData.location.trim(),
+            visibilidade: formData.visibility,
+        };
+
+        setSubmitting(true);
+
+        try {
+            if (editingEventId !== null) {
+                await eventService.atualizar(usuario.id, editingEventId, dados);
+                success('Evento atualizado com sucesso.');
+            } else {
+                await eventService.criar(usuario.id, dados);
+                success('Evento cadastrado com sucesso.');
+            }
+
+            setSelectedDate(formData.date);
+
+            const date = new Date(`${formData.date}T00:00:00`);
+            setCurrentMonth(new Date(date.getFullYear(), date.getMonth(), 1));
+
+            setIsModalOpen(false);
+            setEditingEventId(null);
+
+            await recarregar();
+        } catch {
+            showError(
+                editingEventId !== null
+                    ? 'Não foi possível atualizar o evento.'
+                    : 'Não foi possível cadastrar o evento.'
             );
-        } else {
-            const newEvent: UserEvent = {
-                ...formData,
-                id: `${Date.now()}`,
-            };
-
-            setUserEvents((current) => [...current, newEvent]);
+        } finally {
+            setSubmitting(false);
         }
-
-        setSelectedDate(formData.date);
-
-        const date = new Date(`${formData.date}T00:00:00`);
-
-        setCurrentMonth(new Date(date.getFullYear(), date.getMonth(), 1));
-
-        closeModal();
     }
 
-    function deleteEvent(eventId: string) {
+    async function deleteEvent(eventId: number) {
+        if (!usuario?.id) {
+            return;
+        }
+
         const confirmed = window.confirm('Tem certeza de que deseja excluir este evento?');
 
         if (!confirmed) {
             return;
         }
 
-        setUserEvents((current) => current.filter((event) => event.id !== eventId));
+        try {
+            await eventService.excluir(usuario.id, eventId);
+            success('Evento excluído com sucesso.');
+            await recarregar();
+        } catch {
+            showError('Não foi possível excluir o evento.');
+        }
     }
 
     function getEventsForDay(date: string) {
@@ -175,6 +223,10 @@ export default function EventsPage() {
     }
 
     function getCampaignsForDay(date: string) {
+        if (activeFilter === 'mine' || activeFilter === 'public') {
+            return [];
+        }
+
         return campaigns.filter(
             (campaign) => date >= campaign.startDate && date <= campaign.endDate
         );
@@ -185,7 +237,6 @@ export default function EventsPage() {
             <header className="events-header">
                 <div>
                     <h1>Seus compromissos</h1>
-
                     <p>Acompanhe campanhas de saúde e organize seus compromissos de autocuidado.</p>
                 </div>
 
@@ -203,30 +254,47 @@ export default function EventsPage() {
 
             <EventsFilters activeFilter={activeFilter} onChange={setActiveFilter} />
 
-            <div className="events-layout">
-                <EventsCalendar
-                    currentMonth={currentMonth}
-                    calendarDays={calendarDays}
-                    selectedDate={selectedDate}
-                    today={today}
-                    activeFilter={activeFilter}
-                    onMonthChange={changeMonth}
-                    onDateSelect={setSelectedDate}
-                    getEventsForDay={getEventsForDay}
-                    getCampaignsForDay={getCampaignsForDay}
-                />
+            {error && (
+                <div className="events-feedback" role="alert">
+                    <p>{error}</p>
+                    <button type="button" onClick={() => void recarregar()}>
+                        Tentar novamente
+                    </button>
+                </div>
+            )}
 
-                <SelectedDayPanel
-                    selectedDate={selectedDate}
-                    events={selectedDayEvents}
-                    visibleCampaigns={visibleCampaigns}
-                    onAdd={() => openCreateModal(selectedDate)}
-                    onEdit={openEditModal}
-                    onDelete={deleteEvent}
-                />
-            </div>
+            {loading ? (
+                <div className="events-loading" role="status">
+                    Carregando eventos e campanhas...
+                </div>
+            ) : (
+                <>
+                    <div className="events-layout">
+                        <EventsCalendar
+                            currentMonth={currentMonth}
+                            calendarDays={calendarDays}
+                            selectedDate={selectedDate}
+                            today={today}
+                            activeFilter={activeFilter}
+                            onMonthChange={changeMonth}
+                            onDateSelect={setSelectedDate}
+                            getEventsForDay={getEventsForDay}
+                            getCampaignsForDay={getCampaignsForDay}
+                        />
 
-            <UpcomingEvents events={upcomingEvents} onEdit={openEditModal} />
+                        <SelectedDayPanel
+                            selectedDate={selectedDate}
+                            events={selectedDayEvents}
+                            visibleCampaigns={visibleCampaigns}
+                            onAdd={() => openCreateModal(selectedDate)}
+                            onEdit={openEditModal}
+                            onDelete={deleteEvent}
+                        />
+                    </div>
+
+                    <UpcomingEvents events={upcomingEvents} onEdit={openEditModal} />
+                </>
+            )}
 
             <EventFormModal
                 isOpen={isModalOpen}
@@ -235,6 +303,7 @@ export default function EventsPage() {
                 onChange={setFormData}
                 onClose={closeModal}
                 onSubmit={handleSubmit}
+                submitting={submitting}
             />
         </div>
     );
