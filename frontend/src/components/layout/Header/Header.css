@@ -160,7 +160,7 @@
     border: none;
     border-radius: 13px;
     background: var(--color-background-nav);
-    color: var(--color-text);
+    color: var(--color-text-nav);
     font-size: 22px;
     cursor: pointer;
 }
@@ -213,6 +213,10 @@
     .header-actions {
         grid-column: 3;
         gap: 6px;
+    }
+
+    .header-nav-link {
+        color: var(--color-text);
     }
 
     .header-theme-button {
