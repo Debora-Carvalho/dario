@@ -1,17 +1,19 @@
-import { useEffect, useState } from 'react';
-import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaflet';
+import { useMemo, useState, useEffect } from 'react';
+import {
+    MapContainer,
+    TileLayer,
+    CircleMarker,
+    Popup,
+    useMap as useLeafletMap,
+} from 'react-leaflet';
 
 import { FiHeart, FiMapPin, FiCalendar, FiLayers, FiSearch } from 'react-icons/fi';
 
-import {
-    fetchCommunityPlaces,
-    type MapPlace,
-    type MapPlaceCategory,
-} from '../../../../services/mapService';
+import useMap from '../../../../hooks/useMap';
+import type { MapPlace, MapPlaceCategory } from '../../../../types/map.types';
+import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 
 import './MapPage.css';
-
-import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 
 type CategoryFilter = 'all' | MapPlaceCategory;
 
@@ -60,83 +62,62 @@ const categoryLabels: Record<MapPlaceCategory, string> = {
 
 interface MapControllerProps {
     selectedPlace: MapPlace | null;
+    places: MapPlace[];
 }
 
-function MapController({ selectedPlace }: MapControllerProps) {
-    const map = useMap();
+function MapController({ selectedPlace, places }: MapControllerProps) {
+    const map = useLeafletMap();
 
     useEffect(() => {
-        if (!selectedPlace) return;
+        if (selectedPlace) {
+            map.setView([selectedPlace.latitude, selectedPlace.longitude], 16, { animate: true });
+            return;
+        }
 
-        map.setView([selectedPlace.latitude, selectedPlace.longitude], 16, { animate: true });
-    }, [map, selectedPlace]);
+        if (places.length === 1) {
+            map.setView([places[0].latitude, places[0].longitude], 14);
+            return;
+        }
+
+        if (places.length > 1) {
+            const bounds = places.map(
+                (place) => [place.latitude, place.longitude] as [number, number]
+            );
+
+            map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+        }
+    }, [map, selectedPlace, places]);
 
     return null;
 }
 
 export default function MapPage() {
-    const [places, setPlaces] = useState<MapPlace[]>([]);
+    const { places, loading, error, reloadPlaces } = useMap();
+
     const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedPlace, setSelectedPlace] = useState<MapPlace | null>(null);
 
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
     useDocumentTitle('Mapa');
 
-    async function loadPlaces() {
-        try {
-            setIsLoading(true);
-            setError(null);
+    const filteredPlaces = useMemo(() => {
+        const normalizedSearch = searchTerm.trim().toLocaleLowerCase('pt-BR');
 
-            const data = await fetchCommunityPlaces();
-            setPlaces(data);
-        } catch {
-            setError('Não foi possível carregar os locais do mapa.');
-        } finally {
-            setIsLoading(false);
-        }
+        return places.filter((place) => {
+            const matchesCategory = activeCategory === 'all' || place.category === activeCategory;
+
+            const matchesSearch =
+                place.name.toLocaleLowerCase('pt-BR').includes(normalizedSearch) ||
+                place.address.toLocaleLowerCase('pt-BR').includes(normalizedSearch);
+
+            return matchesCategory && matchesSearch;
+        });
+    }, [places, activeCategory, searchTerm]);
+
+    function selecionarCategoria(category: CategoryFilter) {
+        setActiveCategory(category);
+        setSelectedPlace(null);
     }
-
-    useEffect(() => {
-        let isMounted = true;
-
-        async function initializeMap() {
-            try {
-                const data = await fetchCommunityPlaces();
-
-                if (isMounted) {
-                    setPlaces(data);
-                    setError(null);
-                }
-            } catch {
-                if (isMounted) {
-                    setError('Não foi possível carregar os locais do mapa.');
-                }
-            } finally {
-                if (isMounted) {
-                    setIsLoading(false);
-                }
-            }
-        }
-
-        initializeMap();
-
-        return () => {
-            isMounted = false;
-        };
-    }, []);
-
-    const filteredPlaces = places.filter((place) => {
-        const matchesCategory = activeCategory === 'all' || place.category === activeCategory;
-
-        const matchesSearch =
-            place.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            place.address.toLowerCase().includes(searchTerm.toLowerCase());
-
-        return matchesCategory && matchesSearch;
-    });
 
     return (
         <div className="map-page">
@@ -182,10 +163,7 @@ export default function MapPage() {
                                     className={`map-category ${category.className} ${
                                         isActive ? 'active' : ''
                                     }`}
-                                    onClick={() => {
-                                        setActiveCategory(category.id);
-                                        setSelectedPlace(null);
-                                    }}
+                                    onClick={() => selecionarCategoria(category.id)}
                                     aria-pressed={isActive}
                                 >
                                     <div className="map-category-icon">{category.icon}</div>
@@ -208,10 +186,15 @@ export default function MapPage() {
                         <span>{filteredPlaces.length}</span>
                     </div>
 
-                    {isLoading ? (
+                    {loading ? (
                         <p className="map-list-message">Carregando locais...</p>
                     ) : error ? (
-                        <p className="map-list-message">Não foi possível carregar os locais.</p>
+                        <div className="map-list-message">
+                            <p>{error}</p>
+                            <button type="button" onClick={() => void reloadPlaces()}>
+                                Tentar novamente
+                            </button>
+                        </div>
                     ) : filteredPlaces.length === 0 ? (
                         <p className="map-list-message">
                             Nenhum local encontrado. Experimente outra busca ou categoria.
@@ -249,22 +232,22 @@ export default function MapPage() {
 
             <section className="map-content" aria-label="Mapa da comunidade">
                 <div className="map-container">
-                    {isLoading && <div className="map-feedback">Carregando locais...</div>}
+                    {loading && <div className="map-feedback">Carregando locais...</div>}
 
                     {error && (
                         <div className="map-feedback map-error">
                             <p>{error}</p>
 
-                            <button type="button" onClick={loadPlaces}>
+                            <button type="button" onClick={() => void reloadPlaces()}>
                                 Tentar novamente
                             </button>
                         </div>
                     )}
 
-                    {!isLoading && !error && (
+                    {!loading && !error && (
                         <MapContainer
-                            center={[-23.5505, -46.6333]}
-                            zoom={13}
+                            center={[-14.235, -51.9253]}
+                            zoom={4}
                             scrollWheelZoom
                             className="leaflet-map"
                         >
@@ -273,7 +256,7 @@ export default function MapPage() {
                                 url="https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
                             />
 
-                            <MapController selectedPlace={selectedPlace} />
+                            <MapController selectedPlace={selectedPlace} places={filteredPlaces} />
 
                             {filteredPlaces.map((place) => (
                                 <CircleMarker

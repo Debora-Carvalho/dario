@@ -17,15 +17,18 @@ interface MissionsProviderProps {
 
 export function MissionsProvider({ children }: MissionsProviderProps) {
     const { usuario, loading: authLoading } = useAuth();
+    const usuarioId = usuario?.id;
 
     const [missions, setMissions] = useState<DailyMission[]>([]);
+    const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [updatingMissionId, setUpdatingMissionId] = useState<number | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     const refreshMissions = useCallback(async () => {
-        if (!usuario) {
+        if (!usuarioId) {
             setMissions([]);
+            setLoadedUserId(null);
             setError(null);
             setLoading(false);
             return;
@@ -35,42 +38,39 @@ export function MissionsProvider({ children }: MissionsProviderProps) {
         setError(null);
 
         try {
-            const dailyMissions = await getDailyMissions(usuario.id);
+            const dailyMissions = await getDailyMissions(usuarioId);
+
             setMissions(dailyMissions);
+            setLoadedUserId(usuarioId);
         } catch {
             setError('Não foi possível carregar suas missões diárias.');
+            setLoadedUserId(usuarioId);
         } finally {
             setLoading(false);
         }
-    }, [usuario]);
+    }, [usuarioId]);
 
     useEffect(() => {
-        if (authLoading) {
+        if (authLoading || !usuarioId) {
             return;
         }
 
-        if (!usuario) {
-            setMissions([]);
-            setError(null);
-            setLoading(false);
-            return;
-        }
-
+        const currentUserId = usuarioId;
         let active = true;
 
         async function loadMissions() {
-            setLoading(true);
-            setError(null);
-
             try {
-                const dailyMissions = await getDailyMissions(usuario.id);
+                const dailyMissions = await getDailyMissions(currentUserId);
 
                 if (active) {
                     setMissions(dailyMissions);
+                    setLoadedUserId(currentUserId);
+                    setError(null);
                 }
             } catch {
                 if (active) {
                     setError('Não foi possível carregar suas missões diárias.');
+                    setLoadedUserId(currentUserId);
                 }
             } finally {
                 if (active) {
@@ -79,16 +79,16 @@ export function MissionsProvider({ children }: MissionsProviderProps) {
             }
         }
 
-        loadMissions();
+        void loadMissions();
 
         return () => {
             active = false;
         };
-    }, [usuario, authLoading]);
+    }, [usuarioId, authLoading]);
 
     const updateMissionStatus = useCallback(
         async (atribuicaoId: number, status: MissionStatus) => {
-            if (!usuario) {
+            if (!usuarioId) {
                 throw new Error('Usuário não autenticado.');
             }
 
@@ -97,7 +97,7 @@ export function MissionsProvider({ children }: MissionsProviderProps) {
 
             try {
                 const updatedMission = await updateMissionStatusService(
-                    usuario.id,
+                    usuarioId,
                     atribuicaoId,
                     status
                 );
@@ -114,37 +114,41 @@ export function MissionsProvider({ children }: MissionsProviderProps) {
                 setUpdatingMissionId(null);
             }
         },
-        [usuario]
+        [usuarioId]
     );
 
+    const visibleMissions = loadedUserId === usuarioId ? missions : [];
+
     const completedCount = useMemo(
-        () => missions.filter((mission) => mission.status === 'completed').length,
-        [missions]
+        () => visibleMissions.filter((mission) => mission.status === 'completed').length,
+        [visibleMissions]
     );
 
     const earnedXp = useMemo(
         () =>
-            missions
+            visibleMissions
                 .filter((mission) => mission.status === 'completed')
                 .reduce((total, mission) => total + mission.xp, 0),
-        [missions]
+        [visibleMissions]
     );
 
     const value = useMemo(
         () => ({
-            missions,
-            loading: authLoading || loading,
+            missions: usuarioId ? visibleMissions : [],
+            loading: authLoading || (!!usuarioId && (loading || loadedUserId !== usuarioId)),
             updatingMissionId,
-            error,
+            error: usuarioId ? error : null,
             completedCount,
             earnedXp,
             refreshMissions,
             updateMissionStatus,
         }),
         [
-            missions,
+            usuarioId,
+            visibleMissions,
             authLoading,
             loading,
+            loadedUserId,
             updatingMissionId,
             error,
             completedCount,

@@ -39,6 +39,8 @@ export interface AtualizarPerfilRequest {
     cep: string | null;
     estado: string | null;
     cidade: string | null;
+    latitude: number | null;
+    longitude: number | null;
     genero: Genero | null;
     avatarId: string | null;
 }

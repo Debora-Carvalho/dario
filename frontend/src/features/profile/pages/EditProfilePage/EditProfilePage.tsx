@@ -197,6 +197,11 @@ export default function EditProfilePage() {
         clearError,
     } = useLocation();
 
+    const [coordinates, setCoordinates] = useState<{
+        latitude: number | null;
+        longitude: number | null;
+    } | null>(null);
+
     const currentForm: ProfileForm = form ?? {
         name: usuario?.nome ?? '',
         email: usuario?.email ?? '',
@@ -236,6 +241,12 @@ export default function EditProfilePage() {
             .replace(/^(\d{5})(\d)/, '$1-$2');
 
         handleChange('cep', formattedCep);
+
+        setCoordinates({
+            latitude: null,
+            longitude: null,
+        });
+
         clearAddress();
         clearError();
     }
@@ -249,6 +260,11 @@ export default function EditProfilePage() {
 
         if (!result) return;
 
+        setCoordinates({
+            latitude: result.latitude ?? null,
+            longitude: result.longitude ?? null,
+        });
+
         setForm((previous) => ({
             ...(previous ?? currentForm),
             state: result.uf,
@@ -257,7 +273,6 @@ export default function EditProfilePage() {
 
         await loadMunicipalities(result.uf);
     }
-
     async function handleStateChange(uf: string) {
         handleChange('state', uf);
         await loadMunicipalities(uf);
@@ -311,6 +326,8 @@ export default function EditProfilePage() {
             cep: currentForm.cep || null,
             estado: currentForm.state || null,
             cidade: currentForm.city || null,
+            latitude: coordinates ? coordinates.latitude : usuario.latitude,
+            longitude: coordinates ? coordinates.longitude : usuario.longitude,
             genero: converterGeneroParaBackend(gender),
             avatarId: selectedAvatar.id,
         };

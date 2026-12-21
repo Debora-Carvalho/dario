@@ -1,6 +1,5 @@
 const BRASIL_API_URL = 'https://brasilapi.com.br/api/cep/v2';
 
-// const VIACEP_URL = 'https://viacep.com.br/ws';
 const IBGE_URL = 'https://servicodados.ibge.gov.br/api/v1/localidades';
 
 export interface CepResponse {
@@ -52,8 +51,14 @@ export async function getAddressByCep(cep: string): Promise<CepResponse> {
         bairro: data.neighborhood ?? '',
         localidade: data.city,
         uf: data.state,
-        latitude: coordinates?.latitude ? Number(coordinates.latitude) : undefined,
-        longitude: coordinates?.longitude ? Number(coordinates.longitude) : undefined,
+        latitude:
+            coordinates?.latitude != null && Number.isFinite(Number(coordinates.latitude))
+                ? Number(coordinates.latitude)
+                : undefined,
+        longitude:
+            coordinates?.longitude != null && Number.isFinite(Number(coordinates.longitude))
+                ? Number(coordinates.longitude)
+                : undefined,
     };
 }
 

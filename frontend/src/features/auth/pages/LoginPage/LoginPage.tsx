@@ -42,7 +42,7 @@ export default function LoginPage() {
                 senha,
             });
 
-            navigate('/', { replace: true });
+            navigate('/inicio', { replace: true });
         } catch (error) {
             if (axios.isAxiosError(error)) {
                 if (error.response?.status === 401) {

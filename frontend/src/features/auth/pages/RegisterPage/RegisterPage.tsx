@@ -90,6 +90,14 @@ export default function RegisterPage() {
         city: '',
     });
 
+    const [coordinates, setCoordinates] = useState<{
+        latitude: number | null;
+        longitude: number | null;
+    }>({
+        latitude: null,
+        longitude: null,
+    });
+
     const [gender, setGender] = useState<Gender>('');
 
     const [showPassword, setShowPassword] = useState(false);
@@ -141,6 +149,11 @@ export default function RegisterPage() {
 
         handlePersonalInfoChange('cep', formattedCep);
 
+        setCoordinates({
+            latitude: null,
+            longitude: null,
+        });
+
         clearAddress();
         clearError();
     }
@@ -155,6 +168,11 @@ export default function RegisterPage() {
         if (!result) {
             return;
         }
+
+        setCoordinates({
+            latitude: result.latitude ?? null,
+            longitude: result.longitude ?? null,
+        });
 
         setPersonalInfo((previous) => ({
             ...previous,
@@ -248,8 +266,8 @@ export default function RegisterPage() {
             cep: personalInfo.cep.trim() || null,
             estado: personalInfo.state || null,
             cidade: personalInfo.city || null,
-            latitude: null,
-            longitude: null,
+            latitude: coordinates.latitude,
+            longitude: coordinates.longitude,
             genero: generoMap[gender],
             avatarId: null,
         };
