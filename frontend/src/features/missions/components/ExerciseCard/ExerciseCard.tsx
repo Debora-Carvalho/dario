@@ -12,14 +12,20 @@ import {
     FiWind,
     FiZap,
     FiMove,
+    FiPlay,
 } from 'react-icons/fi';
 
-import type { Exercise, ExerciseCategory, ExerciseDifficulty } from '../../types/exercise.types';
+import type {
+    Exercise,
+    ExerciseCategory,
+    ExerciseDifficulty,
+} from '../../../../types/exercise.types';
 
 import './ExerciseCard.css';
 
 interface ExerciseCardProps {
     exercise: Exercise;
+    onStart: (exercise: Exercise) => void;
     onWatchVideo: (exercise: Exercise) => void;
     onEdit?: (exercise: Exercise) => void;
     onDelete?: (exercise: Exercise) => void;
@@ -40,6 +46,7 @@ const categoryIcons: Record<ExerciseCategory, React.ReactNode> = {
 
 export default function ExerciseCard({
     exercise,
+    onStart,
     onWatchVideo,
     onEdit,
     onDelete,
@@ -65,6 +72,7 @@ export default function ExerciseCard({
                             <FiClock aria-hidden="true" />
                             {exercise.duration} min
                         </span>
+
                         <span>
                             <FiActivity aria-hidden="true" />
                             {exercise.bodyRegions.join(', ')}
@@ -78,15 +86,26 @@ export default function ExerciseCard({
                     </div>
                 </div>
 
-                <button
-                    type="button"
-                    className="exercise-expand-button"
-                    onClick={() => setExpanded((previous) => !previous)}
-                    aria-expanded={expanded}
-                    aria-label={expanded ? 'Recolher exercício' : 'Expandir exercício'}
-                >
-                    {expanded ? <FiChevronUp /> : <FiChevronDown />}
-                </button>
+                <div className="exercise-card-header-actions">
+                    <button
+                        type="button"
+                        className="exercise-start-button"
+                        onClick={() => onStart(exercise)}
+                    >
+                        <FiPlay aria-hidden="true" />
+                        Iniciar
+                    </button>
+
+                    <button
+                        type="button"
+                        className="exercise-expand-button"
+                        onClick={() => setExpanded((previous) => !previous)}
+                        aria-expanded={expanded}
+                        aria-label={expanded ? 'Recolher exercício' : 'Expandir exercício'}
+                    >
+                        {expanded ? <FiChevronUp /> : <FiChevronDown />}
+                    </button>
+                </div>
             </div>
 
             {expanded && (

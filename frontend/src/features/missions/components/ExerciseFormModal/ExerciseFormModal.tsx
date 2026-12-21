@@ -1,23 +1,20 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { FiX, FiGlobe, FiLock } from 'react-icons/fi';
-
 import Button from '../../../../components/ui/Button/Button';
 import Input from '../../../../components/ui/Input/Input';
-
 import type {
     Exercise,
     ExerciseCategory,
     ExerciseDifficulty,
     ExerciseVisibility,
     BodyRegion,
-} from '../../types/exercise.types';
-
+} from '../../../../types/exercise.types';
 import './ExerciseFormModal.css';
 
 interface ExerciseFormModalProps {
     exercise: Exercise | null;
     onClose: () => void;
-    onSave: (exercise: Exercise) => void;
+    onSave: (exercise: Exercise) => Promise<void>;
 }
 
 interface ExerciseFormData {
@@ -67,11 +64,19 @@ export default function ExerciseFormModal(props: ExerciseFormModalProps) {
 
 function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormModalProps) {
     const [formData, setFormData] = useState<ExerciseFormData>(() => getInitialFormData(exercise));
+    const [isSaving, setIsSaving] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    function handleClose() {
+        if (!isSaving) {
+            onClose();
+        }
+    }
 
     useEffect(() => {
         function handleKeyDown(event: KeyboardEvent) {
             if (event.key === 'Escape') {
-                onClose();
+                handleClose();
             }
         }
 
@@ -80,13 +85,14 @@ function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormMod
         return () => {
             document.removeEventListener('keydown', handleKeyDown);
         };
-    }, [onClose]);
+    }, [isSaving, onClose]);
 
     function updateField<K extends keyof ExerciseFormData>(field: K, value: ExerciseFormData[K]) {
         setFormData((previous) => ({
             ...previous,
             [field]: value,
         }));
+        setError(null);
     }
 
     function toggleRegion(region: BodyRegion) {
@@ -96,10 +102,15 @@ function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormMod
                 ? previous.selectedRegions.filter((item) => item !== region)
                 : [...previous.selectedRegions, region],
         }));
+        setError(null);
     }
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+
+        if (isSaving || formData.selectedRegions.length === 0) {
+            return;
+        }
 
         const newExercise: Exercise = {
             id: exercise?.id ?? crypto.randomUUID(),
@@ -119,8 +130,19 @@ function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormMod
             createdAt: exercise?.createdAt ?? new Date().toISOString().slice(0, 10),
         };
 
-        onSave(newExercise);
-        onClose();
+        setIsSaving(true);
+        setError(null);
+
+        try {
+            await onSave(newExercise);
+            onClose();
+        } catch {
+            setError(
+                'Não foi possível salvar o exercício. Verifique sua conexão e tente novamente.'
+            );
+        } finally {
+            setIsSaving(false);
+        }
     }
 
     return (
@@ -128,7 +150,7 @@ function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormMod
             className="exercise-form-overlay"
             onClick={(event) => {
                 if (event.target === event.currentTarget) {
-                    onClose();
+                    handleClose();
                 }
             }}
         >
@@ -150,7 +172,8 @@ function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormMod
                     <Button
                         variant="ghost"
                         className="exercise-form-close"
-                        onClick={onClose}
+                        onClick={handleClose}
+                        disabled={isSaving}
                         icon={<FiX aria-hidden="true" />}
                         aria-label="Fechar formulário"
                     >
@@ -165,7 +188,7 @@ function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormMod
                         value={formData.title}
                         onChange={(event) => updateField('title', event.target.value)}
                         placeholder="Ex.: Alongamento de pernas"
-                        maxLength={100}
+                        maxLength={120}
                         required
                     />
 
@@ -250,6 +273,7 @@ function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormMod
                                         type="checkbox"
                                         checked={formData.selectedRegions.includes(region)}
                                         onChange={() => toggleRegion(region)}
+                                        disabled={isSaving}
                                     />
                                     {region}
                                 </label>
@@ -292,6 +316,7 @@ function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormMod
                                     value="PUBLIC"
                                     checked={formData.visibility === 'PUBLIC'}
                                     onChange={() => updateField('visibility', 'PUBLIC')}
+                                    disabled={isSaving}
                                 />
 
                                 <FiGlobe aria-hidden="true" />
@@ -314,6 +339,7 @@ function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormMod
                                     value="PRIVATE"
                                     checked={formData.visibility === 'PRIVATE'}
                                     onChange={() => updateField('visibility', 'PRIVATE')}
+                                    disabled={isSaving}
                                 />
 
                                 <FiLock aria-hidden="true" />
@@ -325,12 +351,19 @@ function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormMod
                         </div>
                     </fieldset>
 
+                    {error && (
+                        <div className="exercise-form-error" role="alert">
+                            {error}
+                        </div>
+                    )}
+
                     <div className="exercise-form-actions">
                         <Button
                             type="button"
                             variant="outline"
                             className="exercise-form-cancel"
-                            onClick={onClose}
+                            onClick={handleClose}
+                            disabled={isSaving}
                         >
                             Cancelar
                         </Button>
@@ -339,9 +372,13 @@ function ExerciseFormModalContent({ exercise, onClose, onSave }: ExerciseFormMod
                             type="submit"
                             variant="primary"
                             className="exercise-form-submit"
-                            disabled={formData.selectedRegions.length === 0}
+                            disabled={isSaving || formData.selectedRegions.length === 0}
                         >
-                            {exercise ? 'Salvar alterações' : 'Adicionar exercício'}
+                            {isSaving
+                                ? 'Salvando...'
+                                : exercise
+                                  ? 'Salvar alterações'
+                                  : 'Adicionar exercício'}
                         </Button>
                     </div>
                 </form>

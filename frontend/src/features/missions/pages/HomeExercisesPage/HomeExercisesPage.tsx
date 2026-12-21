@@ -1,42 +1,29 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { FiPlus, FiSearch, FiSliders } from 'react-icons/fi';
 
 import ExerciseCard from '../../components/ExerciseCard/ExerciseCard';
 import ExerciseFilterModal from '../../components/ExerciseFilterModal/ExerciseFilterModal';
 import ExerciseFormModal from '../../components/ExerciseFormModal/ExerciseFormModal';
 import ExerciseVideoModal from '../../components/ExerciseVideoModal/ExerciseVideoModal';
-import { exercises as initialExercises } from '../../data/exercises';
 
-import type { Exercise, ExerciseCategory } from '../../types/exercise.types';
+import type { Exercise, ExerciseCategory, ExerciseInput } from '../../../../types/exercise.types';
 
+import useAuth from '../../../../hooks/useAuth';
+import useExercises from '../../../../hooks/useExercises';
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 
 import './HomeExercisesPage.css';
 
-const STORAGE_KEY = 'dario-user-exercises';
-
-function loadExercises(): Exercise[] {
-    try {
-        const savedExercises = localStorage.getItem(STORAGE_KEY);
-
-        if (savedExercises) {
-            const parsedExercises: unknown = JSON.parse(savedExercises);
-
-            if (Array.isArray(parsedExercises)) {
-                return [...initialExercises, ...parsedExercises];
-            }
-        }
-    } catch {
-        return initialExercises;
-    }
-
-    return initialExercises;
-}
-
 export default function HomeExercisesPage() {
     useDocumentTitle('Exercícios em casa');
 
-    const [allExercises, setAllExercises] = useState<Exercise[]>(loadExercises);
+    const { usuario } = useAuth();
+
+    const [startingExercise, setStartingExercise] = useState<Exercise | null>(null);
+
+    const { exercises, loading, error, criarExercicio, atualizarExercicio, excluirExercicio } =
+        useExercises(usuario?.id);
+
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState<'Todos' | ExerciseCategory>('Todos');
 
@@ -45,17 +32,12 @@ export default function HomeExercisesPage() {
 
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [isFilterOpen, setIsFilterOpen] = useState(false);
-
-    useEffect(() => {
-        const userExercises = allExercises.filter((exercise) => exercise.createdBy !== null);
-
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(userExercises));
-    }, [allExercises]);
+    const [operationError, setOperationError] = useState<string | null>(null);
 
     const filteredExercises = useMemo(() => {
         const normalizedSearch = searchTerm.trim().toLocaleLowerCase('pt-BR');
 
-        return allExercises.filter((exercise) => {
+        return exercises.filter((exercise) => {
             const matchesCategory =
                 selectedCategory === 'Todos' || exercise.category === selectedCategory;
 
@@ -70,38 +52,60 @@ export default function HomeExercisesPage() {
 
             return matchesCategory && searchableContent.includes(normalizedSearch);
         });
-    }, [allExercises, searchTerm, selectedCategory]);
+    }, [exercises, searchTerm, selectedCategory]);
 
-    function handleSaveExercise(exercise: Exercise) {
-        setAllExercises((previous) => {
-            const alreadyExists = previous.some((item) => item.id === exercise.id);
+    async function handleSaveExercise(exercise: Exercise) {
+        const dados: ExerciseInput = {
+            title: exercise.title,
+            description: exercise.description,
+            category: exercise.category,
+            duration: exercise.duration,
+            difficulty: exercise.difficulty,
+            materials: exercise.materials,
+            bodyRegions: exercise.bodyRegions,
+            videoUrl: exercise.videoUrl,
+            visibility: exercise.visibility,
+        };
 
-            if (alreadyExists) {
-                return previous.map((item) => (item.id === exercise.id ? exercise : item));
-            }
+        if (editingExercise) {
+            await atualizarExercicio(editingExercise.id, dados);
+        } else {
+            await criarExercicio(dados);
+        }
 
-            return [...previous, exercise];
-        });
-
-        setEditingExercise(null);
+        setOperationError(null);
+        handleCloseForm();
     }
 
     function handleEditExercise(exercise: Exercise) {
+        setOperationError(null);
         setEditingExercise(exercise);
         setIsFormOpen(true);
     }
 
-    function handleDeleteExercise(exercise: Exercise) {
+    async function handleDeleteExercise(exercise: Exercise) {
         const confirmed = window.confirm(`Tem certeza de que deseja excluir "${exercise.title}"?`);
 
         if (!confirmed) return;
 
-        setAllExercises((previous) => previous.filter((item) => item.id !== exercise.id));
+        setOperationError(null);
+
+        try {
+            await excluirExercicio(exercise.id);
+        } catch {
+            setOperationError('Não foi possível excluir o exercício. Tente novamente.');
+        }
     }
 
     function handleCloseForm() {
         setIsFormOpen(false);
         setEditingExercise(null);
+    }
+
+    function handleOpenForm() {
+        setOperationError(null);
+        setEditingExercise(null);
+        setIsFormOpen(true);
     }
 
     return (
@@ -144,15 +148,23 @@ export default function HomeExercisesPage() {
                     </button>
                 </div>
 
-                <button
-                    type="button"
-                    className="exercise-add-button"
-                    onClick={() => setIsFormOpen(true)}
-                >
+                <button type="button" className="exercise-add-button" onClick={handleOpenForm}>
                     <FiPlus aria-hidden="true" />
                     Adicionar exercício
                 </button>
             </div>
+
+            {operationError && (
+                <div className="home-exercises-error" role="alert">
+                    {operationError}
+                </div>
+            )}
+
+            {error && (
+                <div className="home-exercises-error" role="alert">
+                    {error}
+                </div>
+            )}
 
             <div className="home-exercises-results">
                 <div className="home-exercises-results-header">
@@ -166,12 +178,17 @@ export default function HomeExercisesPage() {
                     </span>
                 </div>
 
-                {filteredExercises.length > 0 ? (
+                {loading ? (
+                    <div className="home-exercises-empty">
+                        <p>Carregando exercícios...</p>
+                    </div>
+                ) : filteredExercises.length > 0 ? (
                     <div className="home-exercises-list">
                         {filteredExercises.map((exercise) => (
                             <ExerciseCard
                                 key={exercise.id}
                                 exercise={exercise}
+                                onStart={setStartingExercise}
                                 onWatchVideo={setSelectedExercise}
                                 onEdit={
                                     exercise.createdBy !== null ? handleEditExercise : undefined

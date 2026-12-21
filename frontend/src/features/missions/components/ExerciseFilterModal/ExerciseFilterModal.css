@@ -97,7 +97,7 @@
 
 .exercise-filter-options > button.selected {
     background: var(--color-background-nav);
-    color: var(--color-primary);
+    color: var(--color-text-nav);
 }
 
 .exercise-filter-options > button > svg {
@@ -130,7 +130,12 @@
 
 .exercise-filter-clear {
     background: var(--color-background-nav);
+    color: #fff;
+}
+.exercise-form-filter-close {
+    background-color: transparent !important;
     color: var(--color-text);
+    border-radius: 25px;
 }
 
 .exercise-filter-apply {

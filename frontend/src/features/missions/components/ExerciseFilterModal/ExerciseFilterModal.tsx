@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { FiX, FiWind, FiTool, FiZap, FiMove, FiCheck } from 'react-icons/fi';
 
-import type { ExerciseCategory } from '../../types/exercise.types';
+import type { ExerciseCategory } from '../../../../types/exercise.types';
 
 import './ExerciseFilterModal.css';
 
@@ -59,7 +59,12 @@ export default function ExerciseFilterModal({
                         <h2 id="exercise-filter-title">Filtrar exercícios</h2>
                     </div>
 
-                    <button type="button" onClick={onClose} aria-label="Fechar filtros">
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="exercise-form-filter-close"
+                        aria-label="Fechar filtros"
+                    >
                         <FiX />
                     </button>
                 </header>

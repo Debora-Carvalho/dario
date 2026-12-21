@@ -212,7 +212,7 @@
 
 .exercise-edit-button {
     background: var(--color-background-nav);
-    color: var(--color-text);
+    color: var(--color-text-nav);
 }
 
 .exercise-edit-button:hover {
@@ -269,6 +269,45 @@
     color: #526b91;
 }
 
+.exercise-card-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.exercise-start-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--color-primary);
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.exercise-start-button:hover {
+    background: var(--color-primary-hover);
+}
+
+.exercise-start-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+.exercise-start-button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
     .exercise-card {
         padding: 17px;
@@ -299,6 +338,20 @@
     .exercise-card-actions {
         align-items: stretch;
         flex-direction: column;
+    }
+
+    .exercise-card-header {
+        align-items: flex-start;
+    }
+
+    .exercise-card-header-actions {
+        gap: 7px;
+    }
+
+    .exercise-start-button {
+        min-height: 36px;
+        padding: 8px 11px;
+        font-size: 12px;
     }
 
     .exercise-video-button {
