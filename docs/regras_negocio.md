@@ -17,6 +17,14 @@ Este documento descreve regras que estão aplicadas nos serviços, controllers o
 - Uma missão concluída pode ser desfeita para o estado pendente; nessa operação, a movimentação de XP correspondente é desativada.
 - Atribuições de missões são associadas ao usuário proprietário.
 - O resumo de XP é calculado a partir das movimentações registradas; o backend também permite consultar o histórico.
+- O total de missões concluídas no resumo corresponde às atribuições que permanecem com status concluído.
+
+## Resumo da Home
+
+- O endpoint de resumo retorna o total de XP ativo, a quantidade de atribuições de missão concluídas e a sequência atual de dias ativos do usuário.
+- A sequência só permanece ativa se o dia mais recente com atividade for hoje ou ontem.
+- A contagem retrocede pelas datas consecutivas; ao encontrar uma lacuna, a sequência é interrompida.
+- O cálculo usa o fuso `America/Sao_Paulo`.
 
 ## Exercícios e atividades físicas
 

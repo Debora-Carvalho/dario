@@ -1,5 +1,6 @@
 package br.com.dario.repository;
 
+import br.com.dario.enums.StatusMissao;
 import br.com.dario.model.UsuarioMissao;
 import java.time.LocalDate;
 import java.util.List;
@@ -20,4 +21,6 @@ public interface UsuarioMissaoRepository extends JpaRepository<UsuarioMissao, In
       UUID usuarioId, LocalDate dataAtribuicao, Integer missaoId);
 
   List<UsuarioMissao> findByUsuarioId(UUID usuarioId);
+
+  long countByUsuarioIdAndStatus(UUID usuarioId, StatusMissao status);
 }

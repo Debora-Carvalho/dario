@@ -1,35 +1,41 @@
 import { FiAward, FiCheckCircle, FiTrendingUp } from 'react-icons/fi';
 
 import { useTheme } from '../../../../hooks/useTheme';
+import useHomeSummary from '../../../../hooks/useHomeSummary';
 
 import rollerSkatingDoodleLight from '../../../../assets/illustrations/light/RollerSkatingDoodle.svg';
 import rollerSkatingDoodleDark from '../../../../assets/illustrations/dark/RollerSkatingDoodle.svg';
 
 import './HomeResults.css';
 
-const results = [
-    {
-        id: 'xp',
-        label: 'XP total',
-        value: '120',
-        icon: <FiAward />,
-    },
-    {
-        id: 'missions',
-        label: 'Missões concluídas',
-        value: '12',
-        icon: <FiCheckCircle />,
-    },
-    {
-        id: 'streak',
-        label: 'Sequência de dias',
-        value: '5',
-        icon: <FiTrendingUp />,
-    },
-];
-
 export default function HomeResults() {
     const { theme } = useTheme();
+    const { summary, loading, error, recarregar } = useHomeSummary();
+
+    const results = [
+        {
+            id: 'xp',
+            label: 'XP total',
+            value: summary ? new Intl.NumberFormat('pt-BR').format(summary.xpTotal) : '—',
+            icon: <FiAward />,
+        },
+        {
+            id: 'missions',
+            label: 'Missões concluídas',
+            value: summary
+                ? new Intl.NumberFormat('pt-BR').format(summary.missoesConcluidas)
+                : '—',
+            icon: <FiCheckCircle />,
+        },
+        {
+            id: 'streak',
+            label: 'Sequência de dias',
+            value: summary
+                ? new Intl.NumberFormat('pt-BR').format(summary.sequenciaDias)
+                : '—',
+            icon: <FiTrendingUp />,
+        },
+    ];
 
     return (
         <section className="home-results">
@@ -41,7 +47,7 @@ export default function HomeResults() {
                     />
                 </div>
 
-                <div className="home-results-cards">
+                <div className="home-results-cards" aria-busy={loading}>
                     {results.map((result) => (
                         <article className="home-result-card" key={result.id}>
                             <span className="home-result-icon">{result.icon}</span>
@@ -53,6 +59,15 @@ export default function HomeResults() {
                     ))}
                 </div>
             </div>
+
+            {error && (
+                <div className="home-results-error" role="alert">
+                    <span>{error}</span>
+                    <button type="button" onClick={recarregar}>
+                        Tentar novamente
+                    </button>
+                </div>
+            )}
         </section>
     );
 }

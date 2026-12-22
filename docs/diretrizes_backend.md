@@ -34,7 +34,7 @@ As migrations SQL ficam em `backend/src/main/resources/db/migration/`. O Flyway 
 
 | Módulo | Base das rotas | Comportamentos implementados |
 |---|---|---|
-| Autenticação e usuários | `/api/auth`, `/api/usuarios` | Login, cadastro e operações de perfil |
+| Autenticação, usuários e resumo da Home | `/api/auth`, `/api/usuarios` | Login, cadastro, operações de perfil e resumo de progresso |
 | Missões | `/api/missoes`, `/api/usuarios/{usuarioId}/missoes` | Catálogo, atribuições diárias e atualização de status |
 | Exercícios e atividade física | `/api/usuarios/{usuarioId}/exercicios`, `/api/usuarios/{usuarioId}/atividades-fisicas` | Gerenciamento de exercícios e registros de atividades |
 | Meditação | `/api/meditacoes`, `/api/usuarios/{usuarioId}/meditacoes` | Catálogo e histórico de realizações |
@@ -67,3 +67,5 @@ Os testes ficam em `backend/src/test/java/` e incluem testes de controllers e se
 ```
 
 A documentação OpenAPI local fica em `http://localhost:8080/swagger-ui/index.html`.
+
+O resumo exibido na Home é retornado por `GET /api/usuarios/{usuarioId}/resumo`, protegido para o proprietário do perfil ou um administrador.

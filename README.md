@@ -52,7 +52,7 @@ O DARIO se relaciona principalmente às seguintes ODSs da Agenda 2030:
 - **Meditação guiada:** sessões com temporizador, orientação visual de respiração, controles de início/pausa e faixas de áudio; conclusão registrada pela API.
 - **Eventos e campanhas:** calendário de eventos, filtros e gerenciamento de eventos próprios; campanhas de saúde são exibidas na página.
 - **Mapa:** busca e filtro de locais de saúde e bem-estar, com resultados e marcadores em mapa interativo.
-- **Progresso e gamificação:** registro de XP e dias ativos no backend, incluindo atividades válidas como missões concluídas, exercícios registrados e meditações finalizadas.
+- **Progresso e gamificação:** a Home consulta no backend o XP total, o total de missões concluídas e a sequência atual de dias ativos. O backend concede XP por missões, exercícios, meditações e sessões educativas concluídas; missões, atividades físicas e meditações também registram dias ativos.
 
 ### DARIO Responde
 

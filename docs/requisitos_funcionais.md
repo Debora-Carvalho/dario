@@ -15,6 +15,7 @@ Este documento registra os fluxos disponíveis na aplicação React e na API Spr
 - Saudação personalizada pelo horário e nome do usuário.
 - Mascote com estado visual relacionado à conclusão das missões diárias.
 - Seleção de sentimento na interface inicial.
+- Exibição de XP total, quantidade de missões concluídas e sequência atual de dias ativos, carregados da API.
 
 ## Missões e gamificação
 

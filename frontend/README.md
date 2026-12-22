@@ -21,6 +21,6 @@ npm run build
 npm run lint
 ```
 
-O frontend usa Axios para consumir a API e envia o token JWT nas requisições autenticadas. O DARIO Responde ainda não possui uma página/fluxo de quiz no frontend.
+O frontend usa Axios para consumir a API e envia o token JWT nas requisições autenticadas. A Home carrega da API os indicadores de XP total, missões concluídas e sequência de dias ativos. O DARIO Responde ainda não possui uma página/fluxo de quiz no frontend.
 
 O deploy do frontend é feito na Vercel. Consulte o [README principal](../README.md) para os links publicados e a apresentação do projeto.

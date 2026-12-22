@@ -35,4 +35,6 @@ Os testes automatizados usam JUnit e Mockito.
 
 Swagger UI local: [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html).
 
+O resumo da Home está disponível em `GET /api/usuarios/{usuarioId}/resumo` e retorna XP total, missões concluídas e sequência atual de dias ativos.
+
 Consulte também a [documentação técnica do backend](../docs/diretrizes_backend.md) e o [README principal](../README.md).
