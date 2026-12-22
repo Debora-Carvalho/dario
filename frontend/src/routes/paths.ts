@@ -12,7 +12,6 @@ const paths = {
     chat: '/dario-responde',
     register: '/cadastro',
     login: '/login',
-    profile: '/perfil',
     profileEdit: '/perfil/editar',
     help: '/ajuda',
     terms: '/termos-condicoes',

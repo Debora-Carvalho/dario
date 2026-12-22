@@ -3,6 +3,7 @@ import { FiHome } from 'react-icons/fi';
 
 import useDocumentTitle from '../../../hooks/useDocumentTitle';
 import { useTheme } from '../../../hooks/useTheme';
+import paths from '../../../routes/paths';
 
 import MessyDoodleLight from '../../../assets/illustrations/light/MessyDoodle.svg';
 import MessyDoodleDark from '../../../assets/illustrations/dark/MessyDoodle.svg';
@@ -36,7 +37,7 @@ export default function NotFoundPage() {
                         pode voltar ao início e continuar sua jornada de autocuidado.
                     </p>
 
-                    <Link to="/inicio" className="not-found-button">
+                    <Link to={paths.home} className="not-found-button">
                         <FiHome aria-hidden="true" />
                         <span>Voltar para o início</span>
                     </Link>

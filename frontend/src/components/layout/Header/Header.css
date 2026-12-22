@@ -191,7 +191,7 @@
     }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
     .app-header {
         padding: 12px 5%;
     }

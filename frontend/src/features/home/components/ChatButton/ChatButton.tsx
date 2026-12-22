@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 
+import paths from '../../../../routes/paths';
 import chatIcon from '../../../../assets/img/icon-dario-chat.png';
 
 import './ChatButton.css';
@@ -7,7 +8,7 @@ import './ChatButton.css';
 export default function ChatButton() {
     return (
         <Link
-            to="/dario-responde"
+            to={paths.chat}
             className="chat-button"
             aria-label="Entrar no DARIO Responde"
             title="Entrar no Chat"

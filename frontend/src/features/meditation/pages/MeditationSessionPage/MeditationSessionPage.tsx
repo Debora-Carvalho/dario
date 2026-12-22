@@ -23,6 +23,7 @@ import './MeditationSessionPage.css';
 
 export default function MeditationSessionPage() {
     const { sessionId } = useParams();
+    const navigate = useNavigate();
     const { meditations, loading, error, recarregar } = useMeditations();
 
     useDocumentTitle('Sessão de Meditação');
@@ -59,7 +60,7 @@ export default function MeditationSessionPage() {
                 <div className="meditation-session-error">
                     <h1>Sessão não encontrada</h1>
                     <p>Não conseguimos localizar essa sessão de meditação.</p>
-                    <button type="button" onClick={() => window.history.back()}>
+                    <button type="button" onClick={() => void navigate(paths.meditation)}>
                         Voltar às sessões
                     </button>
                 </div>

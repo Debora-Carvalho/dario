@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation as useRouteLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 import {
@@ -25,6 +25,7 @@ import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useLocation from '../../../../hooks/useLocation';
 import useAuth from '../../../../hooks/useAuth';
 import useToast from '../../../../hooks/useToast';
+import paths from '../../../../routes/paths';
 
 import AvatarSelectionModal, {
     type AvatarOption,
@@ -163,10 +164,27 @@ function obterMensagemErroExclusao(error: unknown): string {
     return 'Ocorreu um erro ao excluir sua conta. Tente novamente.';
 }
 
+function obterCaminhoDeRetorno(state: unknown): string {
+    if (typeof state !== 'object' || state === null || !('returnTo' in state)) {
+        return paths.home;
+    }
+
+    const returnTo = state.returnTo;
+
+    return typeof returnTo === 'string' &&
+        returnTo.startsWith('/') &&
+        !returnTo.startsWith('//') &&
+        returnTo !== paths.profileEdit
+        ? returnTo
+        : paths.home;
+}
+
 export default function EditProfilePage() {
     useDocumentTitle('Editar perfil');
 
     const navigate = useNavigate();
+    const routeLocation = useRouteLocation();
+    const caminhoDeRetorno = obterCaminhoDeRetorno(routeLocation.state);
 
     const { usuario, atualizarPerfil, excluirConta, loading: authLoading } = useAuth();
 
@@ -284,7 +302,7 @@ export default function EditProfilePage() {
     }
 
     function handleCancel() {
-        navigate(-1);
+        navigate(caminhoDeRetorno);
     }
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -340,7 +358,7 @@ export default function EditProfilePage() {
 
             success('Suas informações foram atualizadas com sucesso!', 'Perfil atualizado');
 
-            navigate(-1);
+            navigate(caminhoDeRetorno);
         } catch (err) {
             showError(obterMensagemErro(err), 'Erro ao atualizar perfil');
         } finally {
@@ -358,7 +376,7 @@ export default function EditProfilePage() {
 
             success('Sua conta foi excluída permanentemente.', 'Conta excluída');
 
-            navigate('/');
+            navigate(paths.welcome);
         } catch (err) {
             showError(obterMensagemErroExclusao(err), 'Erro ao excluir conta');
         } finally {

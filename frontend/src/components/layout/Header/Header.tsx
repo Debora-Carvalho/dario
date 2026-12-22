@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
     FiCalendar,
     FiBarChart2,
     FiHome,
     FiMap,
+    FiMessageCircle,
     FiMenu,
     FiMoon,
     FiSun,
@@ -28,11 +29,12 @@ import logoDarioDark from '../../../assets/img/logo-dark.png';
 import './Header.css';
 
 const navigationItems = [
-    { label: 'Início', path: '/inicio', icon: FiHome, end: true },
+    { label: 'Início', path: paths.home, icon: FiHome, end: true },
     { label: 'Painel', path: paths.dashboard, icon: FiBarChart2 },
-    { label: 'Missões', path: '/missoes', icon: FiTarget },
-    { label: 'Mapa', path: '/mapa', icon: FiMap },
-    { label: 'Eventos', path: '/eventos', icon: FiCalendar },
+    { label: 'Missões', path: paths.missions, icon: FiTarget },
+    { label: 'Mapa', path: paths.map, icon: FiMap },
+    { label: 'Eventos', path: paths.events, icon: FiCalendar },
+    { label: 'Chat', path: paths.chat, icon: FiMessageCircle },
 ];
 
 export default function Header() {
@@ -42,6 +44,7 @@ export default function Header() {
     const { theme, toggleTheme } = useTheme();
     const { usuario, logout } = useAuth();
 
+    const location = useLocation();
     const navigate = useNavigate();
 
     const avatar = avatarService.buscarAvatar(usuario?.avatarId);
@@ -56,7 +59,7 @@ export default function Header() {
 
     const handleEditProfile = () => {
         handleCloseProfile();
-        navigate(paths.profileEdit);
+        navigate(paths.profileEdit, { state: { returnTo: location.pathname } });
     };
 
     const handleLogout = () => {
@@ -69,7 +72,7 @@ export default function Header() {
         <header className="app-header">
             <div className="header-container">
                 <Link
-                    to="/inicio"
+                    to={paths.home}
                     className="header-logo"
                     onClick={closeMenu}
                     aria-label="DARIO - Página inicial"
@@ -127,7 +130,7 @@ export default function Header() {
                     </button>
 
                     <Link
-                        to="/ajuda"
+                        to={paths.help}
                         className="header-icon-button"
                         aria-label="Ajuda"
                         title="Ajuda"

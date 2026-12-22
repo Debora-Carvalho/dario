@@ -10,6 +10,7 @@ import Button from '../../../../components/ui/Button/Button';
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useAuth from '../../../../hooks/useAuth';
 import { useTheme } from '../../../../hooks/useTheme';
+import paths from '../../../../routes/paths';
 
 import ReadingSideDoodle from '../../../../assets/illustrations/light/ReadingSideDoodle.svg';
 import logoDarioLight from '../../../../assets/img/logo-light.png';
@@ -42,7 +43,7 @@ export default function LoginPage() {
                 senha,
             });
 
-            navigate('/inicio', { replace: true });
+            navigate(paths.home, { replace: true });
         } catch (error) {
             if (axios.isAxiosError(error)) {
                 if (error.response?.status === 401) {
@@ -143,7 +144,8 @@ export default function LoginPage() {
 
                         <footer className="login-footer">
                             <p>
-                                Ainda não tem uma conta? <Link to="/cadastro">Cadastre-se</Link>
+                                Ainda não tem uma conta?{' '}
+                                <Link to={paths.register}>Cadastre-se</Link>
                             </p>
                         </footer>
                     </div>

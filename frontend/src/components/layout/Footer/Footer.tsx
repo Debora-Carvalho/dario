@@ -6,13 +6,14 @@ import paths from '../../../routes/paths';
 import './Footer.css';
 
 const footerLinks = [
-    { label: 'Início', path: '/inicio' },
+    { label: 'Início', path: paths.home },
     { label: 'Painel', path: paths.dashboard },
-    { label: 'Missões', path: '/missoes' },
-    { label: 'Mapa', path: '/mapa' },
-    { label: 'Eventos', path: '/eventos' },
-    { label: 'Termos e Condições de uso', path: '/termos-condicoes' },
-    { label: 'Política de Privacidade', path: '/politica-privacidade' },
+    { label: 'Missões', path: paths.missions },
+    { label: 'Mapa', path: paths.map },
+    { label: 'Eventos', path: paths.events },
+    { label: 'DARIO Responde', path: paths.chat },
+    { label: 'Termos e Condições de uso', path: paths.terms },
+    { label: 'Política de Privacidade', path: paths.privacy },
 ];
 
 export default function Footer() {
@@ -20,7 +21,7 @@ export default function Footer() {
         <footer className="app-footer">
             <div className="footer-container">
                 <div className="footer-brand">
-                    <Link to="/inicio" aria-label="DARIO - Página inicial">
+                    <Link to={paths.home} aria-label="DARIO - Página inicial">
                         <img src={logoDario} alt="DARIO" />
                     </Link>
                 </div>
