@@ -30,11 +30,15 @@
 
 O **DARIO** é uma plataforma digital de saúde pública voltada ao autocuidado, à prevenção e à construção de hábitos saudáveis. O projeto parte de um desafio cotidiano: é difícil incorporar e manter esses hábitos sem estímulos e ferramentas acessíveis que apoiem a continuidade.
 
-A proposta é tornar esse cuidado mais interativo por meio de missões, atividades de bem-estar, acompanhamento de progresso e conteúdos educativos. A gamificação — com pontos de experiência (XP) e registro de atividades — busca incentivar a participação sem substituir orientações ou atendimento profissional de saúde.
+### Justificativa
+
+Combater o sedentarismo e apoiar a adoção de hábitos saudáveis é importante para a prevenção de doenças crônicas não transmissíveis (DCNT), um desafio persistente para a saúde pública. Segundo o Ministério da Saúde, as DCNT foram responsáveis por **54,7% dos óbitos registrados no Brasil em 2019**. O [Vigitel Brasil 2023](https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/vigitel/vigitel-brasil-2023-vigilancia-de-fatores-de-risco-e-protecao-para-doencas-cronicas-por-inquerito-telefonico/view), realizado com adultos das capitais brasileiras e do Distrito Federal, apontou que **61,4% tinham excesso de peso**, **24,3% tinham obesidade**, **21,4% consumiam cinco ou mais porções diárias de frutas e hortaliças** e **40,6% praticavam ao menos 150 minutos semanais de atividade física no tempo livre**.
+
+Esses indicadores reforçam a importância de iniciativas acessíveis de promoção da saúde, prevenção e educação que ajudem as pessoas a incorporar o movimento e outros cuidados à rotina.
+
+O DARIO responde a esse desafio reunindo missões, atividades de bem-estar, conteúdos educativos e acompanhamento individual. A gamificação, com pontos de experiência (XP) e registros de atividade, busca incentivar a continuidade do autocuidado sem substituir orientações ou atendimento profissional de saúde.
 
 **Objetivo:** promover a conscientização sobre saúde preventiva e apoiar mudanças positivas na rotina, tornando o autocuidado mais acessível e contínuo.
-
-**Autoria:** projeto desenvolvido individualmente por **Débora Carvalho**.
 
 ### Objetivos de Desenvolvimento Sustentável (ODS)
 
@@ -56,7 +60,21 @@ O DARIO se relaciona principalmente às seguintes ODSs da Agenda 2030:
 - **Progresso e gamificação:** a Home consulta no backend o XP total, o total de missões concluídas e a sequência atual de dias ativos. O backend concede XP por missões, exercícios, meditações e sessões educativas concluídas; missões, atividades físicas e meditações também registram dias ativos.
 - **Painel de resultados (`/painel`):** exibe XP acumulado, missões concluídas, dias ativos e sequência atual. Inclui um gráfico de evolução mensal dos últimos seis meses e a distribuição histórica por autocuidado, exercícios, hidratação, meditações e alimentação. A contagem de conquistas é representada pelo total de missões concluídas.
 
-O painel carrega seus indicadores e gráficos da API autenticada `GET /api/usuarios/{usuarioId}/painel`. A Home consulta o resumo em `GET /api/usuarios/{usuarioId}/resumo`.
+### Screenshots
+
+<img src=".github/assets/screenshots/screenshot-1.png" alt="Landing page" width="100%" />
+
+<img src=".github/assets/screenshots/screenshot-2.png" alt="Página de início" width="100%" />
+
+<img src=".github/assets/screenshots/screenshot-3.png" alt="Painel com principais resultados" width="100%" />
+
+<img src=".github/assets/screenshots/screenshot-4.png" alt="Missões diárias" width="100%" />
+
+<img src=".github/assets/screenshots/screenshot-5.png" alt="Mapa" width="100%" />
+
+<img src=".github/assets/screenshots/screenshot-6.png" alt="Chat - DARIO Responde" width="100%" />
+
+<img src=".github/assets/screenshots/screenshot-7.png" alt="Tela de editar perfil" width="100%" />
 
 <h2>
   <img src=".github/assets/icon_tecnologias.png" width="25" alt="" />
@@ -80,22 +98,65 @@ O painel carrega seus indicadores e gráficos da API autenticada `GET /api/usuar
 
 ```text
 dario/
-├── .github/assets/       # Banner e ícones usados na documentação
-├── backend/              # API Java com Spring Boot
-│   └── src/
-│       ├── main/java/    # Controllers, services, repositories, DTOs e models
-│       ├── main/resources/db/migration/  # Migrations Flyway
-│       └── test/java/    # Testes automatizados
-├── docs/                 # Requisitos, regras de negócio e diretrizes
-└── frontend/             # Aplicação React + TypeScript
-    └── src/
-        ├── features/     # Funcionalidades e páginas
-        ├── components/   # Componentes reutilizáveis
-        ├── contexts/     # Estado compartilhado
-        └── services/     # Integração com a API
+├── .github/
+│   ├── assets/                       # Banner, ícones e imagens da documentação
+│   └── workflows/
+│       └── keep-render-alive.yml     # Ping periódico para manter a API no Render ativa
+├── backend/                          # API Java com Spring Boot
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/br/com/dario/
+│   │   │   │   ├── config/           # Segurança, JWT, CORS e OpenAPI
+│   │   │   │   ├── controller/       # Endpoints REST
+│   │   │   │   ├── dto/              # Contratos de requisição e resposta
+│   │   │   │   ├── enums/            # Categorias e estados do domínio
+│   │   │   │   ├── exception/        # Exceções e tratamento de erros
+│   │   │   │   ├── model/            # Entidades persistidas
+│   │   │   │   ├── repository/       # Acesso a dados com Spring Data JPA
+│   │   │   │   └── service/          # Regras de negócio
+│   │   │   └── resources/
+│   │   │       └── db/migration/     # Migrations do banco via Flyway
+│   │   └── test/java/                # Testes automatizados com JUnit e Mockito
+│   ├── mvnw                          # Maven Wrapper (Unix)
+│   ├── mvnw.cmd                      # Maven Wrapper (Windows)
+│   └── pom.xml                       # Dependências e configuração Maven
+├── docs/                             # Documentação funcional e técnica
+│   ├── diretrizes_backend.md
+│   ├── modulo_educativo.md
+│   ├── regras_negocio.md
+│   └── requisitos_funcionais.md
+├── frontend/                         # Aplicação React + TypeScript
+│   ├── public/                       # Arquivos públicos
+│   ├── src/
+│   │   ├── assets/                   # Ilustrações, avatares, imagens e áudios
+│   │   ├── components/               # Componentes compartilhados (layout e UI)
+│   │   ├── contexts/                 # Estado compartilhado da aplicação
+│   │   ├── features/                 # Funcionalidades agrupadas por domínio
+│   │   │   ├── auth/                 # Cadastro, login e autenticação
+│   │   │   ├── chat/                 # DARIO Responde
+│   │   │   ├── dashboard/            # Painel de resultados
+│   │   │   ├── events/               # Eventos e campanhas
+│   │   │   ├── home/                 # Página inicial
+│   │   │   ├── map/                  # Mapa de saúde e bem-estar
+│   │   │   ├── meditation/           # Meditação guiada
+│   │   │   ├── missions/             # Missões e exercícios
+│   │   │   ├── notFound/             # Página de rota não encontrada
+│   │   │   ├── policies/             # Ajuda, termos e privacidade
+│   │   │   ├── profile/              # Perfil do usuário
+│   │   │   └── welcome/              # Página pública de apresentação
+│   │   ├── hooks/                    # Hooks reutilizáveis
+│   │   ├── routes/                   # Rotas e controle de acesso
+│   │   ├── services/                 # Integração HTTP com a API
+│   │   ├── styles/                   # Estilos e temas globais
+│   │   └── types/                    # Tipos TypeScript compartilhados
+│   ├── vercel.json                   # Fallback SPA para rotas do React Router
+│   ├── package.json                  # Dependências e scripts do frontend
+│   └── vite.config.ts                # Configuração do Vite
+├── LICENSE                           # Termos de uso do projeto
+└── README.md                         # Apresentação e instruções do projeto
 ```
 
-O backend organiza a aplicação em camadas: **controllers** recebem as requisições HTTP, **services** concentram as regras de negócio, **repositories** acessam os dados e **DTOs** definem os contratos da API. As migrations versionam o schema do banco.
+O backend organiza a aplicação em camadas: **controllers** recebem as requisições HTTP, **services** concentram as regras de negócio, **repositories** acessam os dados e **DTOs** definem os contratos da API. As migrations versionam o schema do banco. No frontend, cada funcionalidade fica agrupada em `features/`, enquanto `components/`, `hooks/`, `contexts/` e `services/` concentram elementos reutilizados entre elas.
 
 <h2>
   <img src=".github/assets/icon_requisitos.png" width="25" alt="" />
