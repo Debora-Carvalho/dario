@@ -9,8 +9,6 @@ import {
     FiWind,
 } from 'react-icons/fi';
 
-import coffeeIllustration from '../../../../assets/illustrations/light/CoffeeDoddle.svg';
-
 const features = [
     {
         title: 'Missões diárias',
@@ -84,10 +82,6 @@ export default function WelcomeFeatures() {
                             key={feature.title}
                             style={{ animationDelay: `${index * 70}ms` }}
                         >
-                            <div className="welcome-feature-illustration">
-                                <img src={coffeeIllustration} alt="" loading="lazy" />
-                            </div>
-
                             <div className="welcome-feature-icon">
                                 <FeatureIcon aria-hidden="true" />
                             </div>
