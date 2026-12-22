@@ -41,7 +41,7 @@ A proposta é tornar esse cuidado mais interativo por meio de missões, atividad
 O DARIO se relaciona principalmente às seguintes ODSs da Agenda 2030:
 
 - **ODS 3 — Saúde e Bem-Estar:** as missões, os registros de atividades físicas, as sessões de meditação e o mapa de serviços de saúde e espaços de bem-estar apoiam a promoção da saúde e hábitos saudáveis.
-- **ODS 4 — Educação de Qualidade:** o backend já disponibiliza conteúdos educativos e sessões interativas sobre saúde, com perguntas, alternativas e explicações. Essa contribuição está relacionada à educação em saúde; a interface do DARIO Responde ainda está em desenvolvimento.
+- **ODS 4 — Educação de Qualidade:** o DARIO Responde oferece conversas educativas guiadas sobre saúde, com conteúdos, perguntas, alternativas e explicações, apoiando o acesso à educação em saúde.
 - **ODS 11 — Cidades e Comunidades Sustentáveis:** o mapa permite localizar serviços de saúde e espaços públicos de lazer próximos às coordenadas do usuário, facilitando a descoberta de recursos locais.
 
 ### Funcionalidades implementadas
@@ -52,12 +52,11 @@ O DARIO se relaciona principalmente às seguintes ODSs da Agenda 2030:
 - **Meditação guiada:** sessões com temporizador, orientação visual de respiração, controles de início/pausa e faixas de áudio; conclusão registrada pela API.
 - **Eventos e campanhas:** calendário de eventos, filtros e gerenciamento de eventos próprios; campanhas de saúde são exibidas na página.
 - **Mapa:** busca e filtro de locais de saúde e bem-estar, com resultados e marcadores em mapa interativo.
+- **DARIO Responde:** chat educativo guiado por conteúdos sobre mitos e verdades ou prevenção e saúde. A pessoa escolhe um conteúdo, acompanha mensagens, responde às alternativas e recebe explicações; ao concluir a sessão, ganha 25 XP.
 - **Progresso e gamificação:** a Home consulta no backend o XP total, o total de missões concluídas e a sequência atual de dias ativos. O backend concede XP por missões, exercícios, meditações e sessões educativas concluídas; missões, atividades físicas e meditações também registram dias ativos.
-- **Painel de resultados:** exibe XP, missões concluídas, dias ativos e sequência atual, além da evolução mensal das atividades (últimos seis meses) e sua distribuição por categoria.
+- **Painel de resultados (`/painel`):** exibe XP acumulado, missões concluídas, dias ativos e sequência atual. Inclui um gráfico de evolução mensal dos últimos seis meses e a distribuição histórica por autocuidado, exercícios, hidratação, meditações e alimentação. A contagem de conquistas é representada pelo total de missões concluídas.
 
-### DARIO Responde
-
-Na API, é possível consultar e gerenciar conteúdos educativos, iniciar sessões, responder perguntas, avançar pelas etapas e concluir atividades com registro de XP. A interface do quiz no frontend está em desenvolvimento.
+O painel carrega seus indicadores e gráficos da API autenticada `GET /api/usuarios/{usuarioId}/painel`. A Home consulta o resumo em `GET /api/usuarios/{usuarioId}/resumo`.
 
 <h2>
   <img src=".github/assets/icon_tecnologias.png" width="25" alt="" />

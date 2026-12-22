@@ -1,21 +1,20 @@
 # DARIO Responde — implementação atual
 
-O backend possui um módulo educativo que conduz sessões a partir de conteúdos e etapas previamente cadastrados. A experiência de quiz no frontend ainda está em desenvolvimento.
+O DARIO Responde é uma experiência de chat educativo guiado, disponível na aplicação web em `/dario-responde` e apoiada pelo módulo educativo do backend. As conversas são conduzidas por conteúdos e etapas previamente cadastrados; não são respostas livres de um chatbot generativo.
 
 ## Conteúdos e etapas
 
 Cada conteúdo educativo armazena título, descrição, categoria, tipo, fonte, URL da fonte e disponibilidade. As etapas de um conteúdo são ordenadas e podem ser mensagens, perguntas ou finalizações. Perguntas oferecem alternativas e cada alternativa pode apontar para a próxima etapa.
 
-## Fluxo de uma sessão
+## Experiência implementada
 
-1. O usuário autenticado inicia uma sessão para um conteúdo disponível.
-2. A API carrega a primeira etapa cadastrada.
-3. Etapas do tipo mensagem avançam pelo endpoint de avanço.
-4. Para uma pergunta, a API retorna as alternativas disponíveis. O usuário envia uma resposta vinculada à etapa atual.
-5. A resposta é registrada e o fluxo segue para a próxima etapa configurada.
-6. Ao atingir a etapa de finalização, a sessão é concluída e uma movimentação de 25 XP é registrada uma única vez.
+- A pessoa escolhe uma categoria — Mitos e Verdades ou Prevenção e Saúde — e um conteúdo educativo disponível.
+- A conversa apresenta as mensagens do conteúdo e permite avançar pelas etapas.
+- Nas perguntas, a pessoa seleciona uma alternativa e recebe feedback com a explicação cadastrada.
+- A interface exibe a fonte do conteúdo quando ela está disponível.
+- Ao concluir a sessão, o usuário recebe 25 XP, uma única vez.
 
-A API valida a propriedade da sessão, impede respostas duplicadas para uma pergunta da mesma sessão e confirma que a alternativa enviada pertence à etapa atual.
+O backend valida a propriedade da sessão, impede respostas duplicadas para uma pergunta da mesma sessão e confirma que a alternativa enviada pertence à etapa atual.
 
 ## Endpoints disponíveis
 
@@ -26,4 +25,4 @@ A API valida a propriedade da sessão, impede respostas duplicadas para uma perg
 - `POST /api/educacao/sessoes/{sessaoId}/respostas`: registra a resposta da pergunta atual.
 - `POST /api/educacao/sessoes/{sessaoId}/avancar`: avança uma etapa de mensagem.
 
-As operações de sessão são associadas ao usuário autenticado. O fluxo de quiz disponível ao usuário na interface web ainda não está implementado.
+As operações de sessão são associadas ao usuário autenticado. O gerenciamento de conteúdos educativos é restrito a administradores.
