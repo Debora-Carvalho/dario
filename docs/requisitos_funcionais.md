@@ -16,6 +16,8 @@ Este documento registra os fluxos disponíveis na aplicação React e na API Spr
 - Mascote com estado visual relacionado à conclusão das missões diárias.
 - Seleção de sentimento na interface inicial.
 - Exibição de XP total, quantidade de missões concluídas e sequência atual de dias ativos, carregados da API.
+- Página autenticada `/painel` com XP acumulado, missões concluídas, dias ativos e sequência atual.
+- Gráfico de evolução mensal das atividades registradas nos últimos seis meses e distribuição histórica por categorias registradas no backend.
 
 ## Missões e gamificação
 

@@ -9,6 +9,7 @@ import EditProfilePage from '../features/profile/pages/EditProfilePage/EditProfi
 
 import WelcomePage from '../features/welcome/pages/WelcomePage/WelcomePage';
 import HomePage from '../features/home/pages/HomePage/HomePage';
+import DashboardPage from '../features/dashboard/pages/DashboardPage/DashboardPage';
 
 import MissionsPage from '../features/missions/pages/MissionsPage/MissionsPage';
 import DailyMissionsPage from '../features/missions/pages/DailyMissionsPage/DailyMissionsPage';
@@ -52,7 +53,7 @@ export default function AppRoutes() {
                     <Route element={<ProtectedRoute />}>
                         <Route element={<MainLayout />}>
                             <Route path={paths.home} element={<HomePage />} />
-                            <Route path={paths.dashboard} element={<HomePage />} />
+                            <Route path={paths.dashboard} element={<DashboardPage />} />
                             <Route path={paths.missions} element={<MissionsPage />} />
                             <Route path={paths.dailyMissions} element={<DailyMissionsPage />} />
                             <Route path={paths.homeExercises} element={<HomeExercisesPage />} />

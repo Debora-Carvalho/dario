@@ -21,10 +21,13 @@ Este documento descreve regras que estão aplicadas nos serviços, controllers o
 
 ## Resumo da Home
 
-- O endpoint de resumo retorna o total de XP ativo, a quantidade de atribuições de missão concluídas e a sequência atual de dias ativos do usuário.
+- O endpoint de resumo retorna o total de XP ativo, a quantidade de atribuições de missão concluídas, o total de dias ativos registrados e a sequência atual de dias ativos do usuário.
 - A sequência só permanece ativa se o dia mais recente com atividade for hoje ou ontem.
 - A contagem retrocede pelas datas consecutivas; ao encontrar uma lacuna, a sequência é interrompida.
 - O cálculo usa o fuso `America/Sao_Paulo`.
+- O painel apresenta a contagem total de dias ativos, a evolução mensal dos últimos seis meses e a distribuição histórica por categoria.
+- A evolução mensal considera missões concluídas pela data de atribuição, atividades físicas pela data de registro e meditações pela data de realização; datas futuras não entram na série.
+- A distribuição considera missões concluídas (incluindo categorias de autocuidado, exercícios, hidratação e alimentação), atividades físicas e meditações registradas.
 
 ## Exercícios e atividades físicas
 

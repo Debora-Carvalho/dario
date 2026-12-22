@@ -54,6 +54,7 @@ class ResumoHomeServiceTest {
 
     assertEquals(340L, resumo.xpTotal());
     assertEquals(12L, resumo.missoesConcluidas());
+    assertEquals(4L, resumo.diasAtivos());
     assertEquals(3, resumo.sequenciaDias());
   }
 

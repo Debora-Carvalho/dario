@@ -25,7 +25,7 @@ public class ResumoHomeController {
   @PreAuthorize("@authorizationService.isOwnerOrAdmin(#p0, authentication)")
   @Operation(
       summary = "Consultar resumo da Home",
-      description = "Retorna XP total, missões concluídas e sequência atual de dias ativos.")
+      description = "Retorna XP total, missões concluídas, total de dias ativos e sequência atual.")
   public ResponseEntity<ResumoHomeResponse> buscarResumo(@PathVariable UUID usuarioId) {
     return ResponseEntity.ok(resumoHomeService.buscarResumo(usuarioId));
   }

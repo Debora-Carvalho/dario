@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 
 import logoDario from '../../../assets/img/logo-dark.png';
+import paths from '../../../routes/paths';
 
 import './Footer.css';
 
 const footerLinks = [
     { label: 'Início', path: '/inicio' },
+    { label: 'Painel', path: paths.dashboard },
     { label: 'Missões', path: '/missoes' },
     { label: 'Mapa', path: '/mapa' },
     { label: 'Eventos', path: '/eventos' },

@@ -1,0 +1,211 @@
+.dashboard-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-chart-card {
+    min-width: 0;
+    padding: 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 22px;
+    box-shadow: 0 8px 22px rgb(38 51 41 / 5%);
+}
+
+.dashboard-chart-heading {
+    margin-bottom: 24px;
+}
+
+.dashboard-chart-heading h2 {
+    margin: 0 0 5px;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.dashboard-chart-heading p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+.dashboard-monthly-chart {
+    height: 240px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: end;
+    gap: 12px;
+    padding: 0 2px;
+}
+
+.dashboard-month-column {
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.dashboard-month-column > strong {
+    color: var(--color-text-secondary);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.dashboard-bar-track {
+    width: min(100%, 38px);
+    height: 165px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--color-background);
+    border-radius: 12px 12px 5px 5px;
+}
+
+.dashboard-bar {
+    width: 100%;
+    min-height: 0;
+    display: block;
+    background: var(--color-primary);
+    border-radius: 11px 11px 4px 4px;
+    transition: height 0.25s ease;
+}
+
+.dashboard-month-label {
+    color: var(--color-text-secondary);
+    font-size: 0.7rem;
+    text-transform: capitalize;
+}
+
+.dashboard-distribution {
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 3vw, 40px);
+}
+
+.dashboard-donut {
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.dashboard-donut-center {
+    width: 116px;
+    height: 116px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-radius: 50%;
+}
+
+.dashboard-donut-center svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary);
+}
+
+.dashboard-donut-center strong {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.dashboard-donut-center span {
+    color: var(--color-text-secondary);
+    font-size: 0.65rem;
+}
+
+.dashboard-legend {
+    min-width: 125px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dashboard-legend li {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-secondary);
+    font-size: 0.74rem;
+}
+
+.dashboard-legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.dashboard-legend-label {
+    white-space: nowrap;
+}
+
+.dashboard-legend strong {
+    color: var(--color-text);
+    font-size: 0.73rem;
+}
+
+@media (max-width: 1000px) {
+    .dashboard-charts {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-distribution {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-chart-card {
+        padding: 19px 15px;
+        border-radius: 18px;
+    }
+
+    .dashboard-monthly-chart {
+        height: 210px;
+        gap: 7px;
+    }
+
+    .dashboard-bar-track {
+        height: 140px;
+    }
+
+    .dashboard-distribution {
+        min-height: 0;
+        flex-direction: column;
+        gap: 22px;
+        padding: 10px 0;
+    }
+
+    .dashboard-donut {
+        width: 175px;
+        height: 175px;
+    }
+
+    .dashboard-donut-center {
+        width: 108px;
+        height: 108px;
+    }
+
+    .dashboard-legend {
+        width: min(100%, 260px);
+    }
+}

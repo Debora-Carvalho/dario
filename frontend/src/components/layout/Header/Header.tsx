@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
     FiCalendar,
+    FiBarChart2,
     FiHome,
     FiMap,
     FiMenu,
@@ -28,6 +29,7 @@ import './Header.css';
 
 const navigationItems = [
     { label: 'Início', path: '/inicio', icon: FiHome, end: true },
+    { label: 'Painel', path: paths.dashboard, icon: FiBarChart2 },
     { label: 'Missões', path: '/missoes', icon: FiTarget },
     { label: 'Mapa', path: '/mapa', icon: FiMap },
     { label: 'Eventos', path: '/eventos', icon: FiCalendar },

@@ -52,7 +52,7 @@ public class ResumoHomeService {
             .toList();
 
     return new ResumoHomeResponse(
-        xpTotal, missoesConcluidas, calcularSequenciaAtual(diasAtivos, hoje));
+        xpTotal, missoesConcluidas, diasAtivos.size(), calcularSequenciaAtual(diasAtivos, hoje));
   }
 
   static int calcularSequenciaAtual(List<LocalDate> diasAtivosDesc, LocalDate hoje) {
