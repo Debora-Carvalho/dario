@@ -1,15 +1,38 @@
-# DARIO
+# Backend DARIO
 
-Dario - Plataforma para autocuidado e incentivo à práticas de saúde e bem-estar.
+API REST da plataforma DARIO, implementada em Java 25 com Spring Boot 4.2.0. A API usa PostgreSQL, Neon, Spring Data JPA, Flyway, Spring Security, JWT e BCrypt. Os endpoints estão organizados em controllers, services, repositories, models e DTOs.
 
-Problema identificado
+## Configuração local
 
-A dificuldade de incorporar e manter hábitos saudáveis na rotina cotidiana, associada à falta de estímulos e ferramentas acessíveis que incentivem o autocuidado e a prevenção.
+Configure estas variáveis de ambiente antes de iniciar a aplicação:
 
-Solução proposta
+```text
+DB_URL=jdbc:postgresql://<host>:5432/<database>?sslmode=require
+DB_USERNAME=<username>
+DB_PASSWORD=<password>
+JWT_SECRET=<secret>
+```
 
-Uma plataforma digital gamificada que incentiva a adoção de hábitos saudáveis por meio de missões diárias, atividades físicas, meditação guiada, educação em saúde e acompanhamento do progresso individual.
+Na pasta `backend`, inicie a API:
 
-Objetivo
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-Promover a conscientização sobre saúde preventiva e estimular mudanças positivas nos hábitos cotidianos, tornando o autocuidado mais acessível, interativo e contínuo.
+Por padrão, a API atende em `http://localhost:8080`. O Flyway executa as migrations na inicialização e o Hibernate valida o schema. Use um banco de desenvolvimento.
+
+## Testes
+
+Com o banco de desenvolvimento e as variáveis configuradas:
+
+```powershell
+.\mvnw.cmd test
+```
+
+Os testes automatizados usam JUnit e Mockito.
+
+## Documentação da API
+
+Swagger UI local: [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html).
+
+Consulte também a [documentação técnica do backend](../docs/diretrizes_backend.md) e o [README principal](../README.md).

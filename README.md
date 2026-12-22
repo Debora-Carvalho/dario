@@ -10,14 +10,14 @@
 
 <p align="center">
   <a href="https://dario-saude.vercel.app/">
-    <img src="https://img.shields.io/badge/Acessar%20plataforma-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Acessar plataforma na Vercel" />
+    <img src="https://img.shields.io/badge/Acessar%20plataforma-Vercel-c07e14?style=for-the-badge&logo=vercel&logoColor=white" alt="Acessar plataforma na Vercel" />
   </a>
-  <a href="https://sua-api.com/swagger-ui/index.html">
-    <img src="https://img.shields.io/badge/API-Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" alt="Documentação da API no Swagger" />
+  <a href="https://dario-api-mwk6.onrender.com/swagger-ui/index.html">
+    <img src="https://img.shields.io/badge/API-Swagger-c07e14?style=for-the-badge&logo=swagger&logoColor=black" alt="Documentação da API no Swagger" />
   </a>
 </p>
 
-**Respositório do Github:** https://github.com/Debora-Carvalho/dario
+**Repositório do GitHub:** https://github.com/Debora-Carvalho/dario
 
 **Link de acesso à Plataforma:** https://dario-saude.vercel.app/
 
@@ -36,9 +36,15 @@ A proposta é tornar esse cuidado mais interativo por meio de missões, atividad
 
 **Autoria:** projeto desenvolvido individualmente por **Débora Carvalho**.
 
-### Funcionalidades implementadas
+### Objetivos de Desenvolvimento Sustentável (ODS)
 
-As funcionalidades abaixo foram verificadas na aplicação e/ou na API. Os documentos de requisitos descrevem também ideias futuras; elas não são consideradas entregues só por estarem especificadas.
+O DARIO se relaciona principalmente às seguintes ODSs da Agenda 2030:
+
+- **ODS 3 — Saúde e Bem-Estar:** as missões, os registros de atividades físicas, as sessões de meditação e o mapa de serviços de saúde e espaços de bem-estar apoiam a promoção da saúde e hábitos saudáveis.
+- **ODS 4 — Educação de Qualidade:** o backend já disponibiliza conteúdos educativos e sessões interativas sobre saúde, com perguntas, alternativas e explicações. Essa contribuição está relacionada à educação em saúde; a interface do DARIO Responde ainda está em desenvolvimento.
+- **ODS 11 — Cidades e Comunidades Sustentáveis:** o mapa permite localizar serviços de saúde e espaços públicos de lazer próximos às coordenadas do usuário, facilitando a descoberta de recursos locais.
+
+### Funcionalidades implementadas
 
 - **Conta e perfil:** cadastro, autenticação com token JWT e edição de informações do usuário; seleção de avatar e alternância de tema na interface.
 - **Missões diárias:** consulta das missões do dia e atualização de status (concluída, parcial ou ignorada), com XP associado à conclusão.
@@ -48,15 +54,9 @@ As funcionalidades abaixo foram verificadas na aplicação e/ou na API. Os docum
 - **Mapa:** busca e filtro de locais de saúde e bem-estar, com resultados e marcadores em mapa interativo.
 - **Progresso e gamificação:** registro de XP e dias ativos no backend, incluindo atividades válidas como missões concluídas, exercícios registrados e meditações finalizadas.
 
-### DARIO Responde — em desenvolvimento
+### DARIO Responde
 
-A API já contém a estrutura de conteúdos educativos e sessões: permite iniciar uma sessão, avançar pelas etapas, enviar respostas e receber o resultado educativo. **A experiência interativa do quiz no frontend ainda está em desenvolvimento**; portanto, o DARIO Responde não é apresentado aqui como uma funcionalidade concluída e disponível na interface.
-
-O quiz foi pensado como uma experiência guiada sobre saúde pública, prevenção e hábitos saudáveis, com perguntas e explicações previamente cadastradas — não como um chatbot de respostas livres.
-
-### Escopo que não deve ser confundido com funcionalidades entregues
-
-Os requisitos também mencionam hidratação como diário independente, desafios comunitários, painel comunitário, diretório de instituições de saúde e catálogo de receitas. Esses itens não foram incluídos na lista de funcionalidades implementadas acima, pois ainda não estão disponíveis como fluxos completos na aplicação.
+Na API, é possível consultar e gerenciar conteúdos educativos, iniciar sessões, responder perguntas, avançar pelas etapas e concluir atividades com registro de XP. A interface do quiz no frontend está em desenvolvimento.
 
 <h2>
   <img src=".github/assets/icon_tecnologias.png" width="25" alt="" />
@@ -179,7 +179,7 @@ Com o backend em execução, a documentação interativa da API está disponíve
 
 **Swagger UI:** [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
 
-**API publicada:** [adicionar link do Swagger em produção](https://sua-api.com/swagger-ui/index.html)
+**API publicada:** [https://dario-api-mwk6.onrender.com/swagger-ui/index.html](https://dario-api-mwk6.onrender.com/swagger-ui/index.html)
 
 <h2>
   <img src=".github/assets/icon_sobre.png" width="25" alt="" />
@@ -188,9 +188,9 @@ Com o backend em execução, a documentação interativa da API está disponíve
 
 Os links abaixo podem ser ajustados para os perfis e o portfólio da autora:
 
-[![GitHub](https://img.shields.io/badge/GitHub-Debora--Carvalho-181717?style=for-the-badge&logo=github)](https://github.com/Debora-Carvalho)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Adicione%20seu%20perfil-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/seu-perfil)
-[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-Adicione%20seu%20site-6C5CE7?style=for-the-badge&logo=google-chrome&logoColor=white)](https://seu-portfolio.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Debora--Carvalho-c07e14?style=for-the-badge&logo=github)](https://github.com/Debora-Carvalho)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Acessar%20perfil-c07e14?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/debora-vieira-carvalho-45a478205/)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-Acessar%20site-c07e14?style=for-the-badge)](https://portfolio-deboracarvalho-dev.vercel.app/)
 
 <h2>
   <img src=".github/assets/icon_software_license.png" width="25" alt="" />
