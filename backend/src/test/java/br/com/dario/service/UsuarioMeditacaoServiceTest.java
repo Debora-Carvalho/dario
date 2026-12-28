@@ -79,7 +79,7 @@ class UsuarioMeditacaoServiceTest {
     assertNotNull(response.getDataRealizacao());
 
     verify(usuarioMeditacaoRepository).save(any(UsuarioMeditacao.class));
-    verify(movimentacaoXpService).registrar(usuario, OrigemXp.MEDITACAO, 1, 20);
+    verify(movimentacaoXpService).registrar(usuario, OrigemXp.MEDITACAO, 1, 10);
     verify(usuarioDiaAtividadeService).registrarDiaAtivo(usuarioId);
   }
 
@@ -99,7 +99,7 @@ class UsuarioMeditacaoServiceTest {
         .save(any(UsuarioMeditacao.class));
 
     verify(movimentacaoXpService, org.mockito.Mockito.times(2))
-        .registrar(usuario, OrigemXp.MEDITACAO, 1, 20);
+        .registrar(usuario, OrigemXp.MEDITACAO, 1, 10);
 
     verify(usuarioDiaAtividadeService, org.mockito.Mockito.times(2)).registrarDiaAtivo(usuarioId);
   }
@@ -154,7 +154,7 @@ class UsuarioMeditacaoServiceTest {
 
     org.mockito.Mockito.doThrow(new IllegalStateException("Falha ao conceder XP"))
         .when(movimentacaoXpService)
-        .registrar(usuario, OrigemXp.MEDITACAO, 1, 20);
+        .registrar(usuario, OrigemXp.MEDITACAO, 1, 10);
 
     assertThrows(
         IllegalStateException.class, () -> usuarioMeditacaoService.registrar(usuarioId, 1));

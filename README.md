@@ -51,12 +51,12 @@ O DARIO se relaciona principalmente às seguintes ODSs da Agenda 2030:
 ### Funcionalidades implementadas
 
 - **Conta e perfil:** cadastro, autenticação com token JWT e edição de informações do usuário; seleção de avatar e alternância de tema na interface.
-- **Missões diárias:** consulta das missões do dia e atualização de status (concluída, parcial ou ignorada), com XP associado à conclusão.
-- **Exercícios e atividade física:** consulta e gerenciamento de exercícios, incluindo visibilidade, e registro de atividades físicas realizadas.
-- **Meditação guiada:** sessões com temporizador, orientação visual de respiração, controles de início/pausa e faixas de áudio; conclusão registrada pela API.
+- **Missões diárias:** consulta das missões do dia e atualização de status (concluída, parcial ou ignorada); cada missão concede de 5 a 20 XP ao ser concluída.
+- **Exercícios e atividade física:** consulta e gerenciamento de exercícios, incluindo visibilidade, e registro de atividades físicas realizadas, com 15 XP por execução.
+- **Meditação guiada:** sessões com temporizador, orientação visual de respiração, controles de início/pausa e faixas de áudio; cada sessão concluída e registrada concede 10 XP.
 - **Eventos e campanhas:** calendário de eventos, filtros e gerenciamento de eventos próprios; campanhas de saúde são exibidas na página.
 - **Mapa:** busca e filtro de locais de saúde e bem-estar, com resultados e marcadores em mapa interativo.
-- **DARIO Responde:** chat educativo guiado por conteúdos sobre mitos e verdades ou prevenção e saúde. A pessoa escolhe um conteúdo, acompanha mensagens, responde às alternativas e recebe explicações; ao concluir a sessão, ganha 25 XP.
+- **DARIO Responde:** chat educativo guiado por conteúdos sobre mitos e verdades ou prevenção e saúde. A pessoa escolhe um conteúdo, acompanha mensagens, responde às alternativas e recebe explicações; ao concluir a sessão, ganha 10 XP.
 - **Registro diário de sentimentos:** a pessoa pode registrar ou atualizar o sentimento do dia na Home. O painel mostra o sentimento mais registrado, o menos registrado e um calendário mensal com indicação positiva, negativa ou neutra para cada dia.
 - **Progresso e gamificação:** a Home consulta no backend o XP total, o total de missões concluídas e a sequência atual de dias ativos. O backend concede XP por missões, exercícios, meditações e sessões educativas concluídas; missões, atividades físicas e meditações também registram dias ativos.
 - **Painel de resultados (`/painel`):** exibe XP acumulado, missões concluídas, dias ativos e sequência atual. Inclui um gráfico de evolução mensal dos últimos seis meses e a distribuição histórica por autocuidado, exercícios, hidratação, meditações e alimentação. A contagem de conquistas é representada pelo total de missões concluídas.

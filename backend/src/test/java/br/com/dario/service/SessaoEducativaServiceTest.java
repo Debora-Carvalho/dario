@@ -235,7 +235,7 @@ class SessaoEducativaServiceTest {
     assertTrue(response.xpConcedido());
     assertNotNull(response.concluidaEm());
 
-    verify(movimentacaoXpService).registrar(usuario, OrigemXp.EDUCACAO, 10, 25);
+    verify(movimentacaoXpService).registrar(usuario, OrigemXp.EDUCACAO, 10, 10);
   }
 
   @Test
@@ -274,7 +274,7 @@ class SessaoEducativaServiceTest {
   }
 
   @Test
-  void deveRegistrarRespostaEConcluirSessaoComVinteECincoXp() {
+  void deveRegistrarRespostaEConcluirSessaoComDezXp() {
     prepararBuscaSessao();
     configurarFinalizacao();
 
@@ -305,7 +305,7 @@ class SessaoEducativaServiceTest {
     assertNotNull(sessao.getConcluidaEm());
 
     verify(respostaEducativaRepository).save(any(RespostaEducativa.class));
-    verify(movimentacaoXpService).registrar(usuario, OrigemXp.EDUCACAO, 10, 25);
+    verify(movimentacaoXpService).registrar(usuario, OrigemXp.EDUCACAO, 10, 10);
     verify(sessaoEducativaRepository).save(sessao);
   }
 

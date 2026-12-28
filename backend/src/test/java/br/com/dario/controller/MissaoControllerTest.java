@@ -48,7 +48,7 @@ class MissaoControllerTest {
         "Caminhada diária",
         "Faça uma caminhada de pelo menos 20 minutos.",
         CategoriaMissao.EXERCICIO,
-        50,
+        15,
         true);
   }
 
@@ -81,7 +81,7 @@ class MissaoControllerTest {
                       "titulo": "Caminhada diária",
                       "descricao": "Faça uma caminhada de pelo menos 20 minutos.",
                       "categoria": "EXERCICIO",
-                      "xp": 50,
+                      "xp": 15,
                       "disponivel": true
                     }
                     """))
@@ -89,7 +89,7 @@ class MissaoControllerTest {
         .andExpect(jsonPath("$.id").value(1))
         .andExpect(jsonPath("$.titulo").value("Caminhada diária"))
         .andExpect(jsonPath("$.categoria").value("EXERCICIO"))
-        .andExpect(jsonPath("$.xp").value(50));
+        .andExpect(jsonPath("$.xp").value(15));
 
     verify(missaoService).criar(any(CriarMissaoRequest.class), eq(USUARIO_ID), eq(false));
   }
@@ -111,7 +111,7 @@ class MissaoControllerTest {
                       "titulo": "Caminhada diária",
                       "descricao": "Faça uma caminhada de pelo menos 20 minutos.",
                       "categoria": "EXERCICIO",
-                      "xp": 50,
+                      "xp": 15,
                       "disponivel": true
                     }
                     """))
@@ -134,6 +134,26 @@ class MissaoControllerTest {
                       "descricao": "",
                       "categoria": null,
                       "xp": 0,
+                      "disponivel": true
+                    }
+                    """))
+        .andExpect(status().isBadRequest());
+  }
+
+  @Test
+  void naoDeveCadastrarMissaoComXpForaDaFaixaPermitida() throws Exception {
+    mockMvc
+        .perform(
+            post("/api/missoes")
+                .with(autenticacaoUsuario())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    """
+                    {
+                      "titulo": "Caminhada diária",
+                      "descricao": "Faça uma caminhada de pelo menos 20 minutos.",
+                      "categoria": "EXERCICIO",
+                      "xp": 21,
                       "disponivel": true
                     }
                     """))
@@ -199,7 +219,7 @@ class MissaoControllerTest {
                       "titulo": "Caminhada diária",
                       "descricao": "Faça uma caminhada de pelo menos 20 minutos.",
                       "categoria": "EXERCICIO",
-                      "xp": 50,
+                      "xp": 15,
                       "disponivel": true
                     }
                     """))
@@ -235,6 +255,22 @@ class MissaoControllerTest {
     verify(missaoService)
         .atualizarParcial(
             eq(1), any(AtualizarMissaoParcialRequest.class), eq(USUARIO_ID), eq(false));
+  }
+
+  @Test
+  void naoDeveAtualizarParcialmenteMissaoComXpForaDaFaixaPermitida() throws Exception {
+    mockMvc
+        .perform(
+            patch("/api/missoes/1")
+                .with(autenticacaoUsuario())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    """
+                    {
+                      "xp": 4
+                    }
+                    """))
+        .andExpect(status().isBadRequest());
   }
 
   @Test

@@ -59,7 +59,7 @@ class UsuarioMissaoServiceTest {
   }
 
   private Missao criarMissao(Integer id, CategoriaMissao categoria) {
-    Missao missao = new Missao("Missão " + categoria, "Descrição da missão.", categoria, 50);
+    Missao missao = new Missao("Missão " + categoria, "Descrição da missão.", categoria, 15);
 
     missao.setId(id);
 
@@ -206,7 +206,7 @@ class UsuarioMissaoServiceTest {
     assertEquals(1, response.id());
 
     verify(usuarioMissaoRepository).save(atribuicao);
-    verify(movimentacaoXpService).registrar(usuario, OrigemXp.MISSAO, 1, 50);
+    verify(movimentacaoXpService).registrar(usuario, OrigemXp.MISSAO, 1, 15);
     verify(usuarioDiaAtividadeService).registrarDiaAtivo(usuarioId);
     verify(movimentacaoXpService, never()).desativar(any(), any(), any());
   }
@@ -298,7 +298,7 @@ class UsuarioMissaoServiceTest {
 
     assertEquals(StatusMissao.CONCLUIDA, response.status());
 
-    verify(movimentacaoXpService).registrar(usuario, OrigemXp.MISSAO, 1, 50);
+    verify(movimentacaoXpService).registrar(usuario, OrigemXp.MISSAO, 1, 15);
     verify(usuarioDiaAtividadeService).registrarDiaAtivo(usuarioId);
     verify(movimentacaoXpService, never()).desativar(any(), any(), any());
   }

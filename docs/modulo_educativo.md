@@ -12,7 +12,7 @@ Cada conteúdo educativo armazena título, descrição, categoria, tipo, fonte, 
 - A conversa apresenta as mensagens do conteúdo e permite avançar pelas etapas.
 - Nas perguntas, a pessoa seleciona uma alternativa e recebe feedback com a explicação cadastrada.
 - A interface exibe a fonte do conteúdo quando ela está disponível.
-- Ao concluir a sessão, o usuário recebe 25 XP, uma única vez.
+- Ao concluir a sessão, o usuário recebe 10 XP, uma única vez.
 
 O backend valida a propriedade da sessão, impede respostas duplicadas para uma pergunta da mesma sessão e confirma que a alternativa enviada pertence à etapa atual.
 

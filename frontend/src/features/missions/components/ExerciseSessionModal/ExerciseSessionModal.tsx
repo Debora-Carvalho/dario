@@ -182,7 +182,7 @@ export default function ExerciseSessionModal({
                                     <FiRefreshCw />
                                 </span>
                                 <strong>Exercício concluído!</strong>
-                                <span>+25 XP</span>
+                                <span>+15 XP</span>
                             </div>
                         ) : (
                             <ExerciseTimer time={formattedTime} />

@@ -178,7 +178,7 @@ export default function ChatPage() {
 
                                     {chat.sessao.xpConcedido && (
                                         <div className="dario-chat-xp">
-                                            <strong>+25 XP</strong>
+                                            <strong>+10 XP</strong>
                                             <span>Experiência conquistada</span>
                                         </div>
                                     )}

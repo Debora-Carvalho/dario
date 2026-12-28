@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class UsuarioMeditacaoService {
 
-  private static final int XP_POR_MEDITACAO = 20;
+  private static final int XP_POR_MEDITACAO = 10;
 
   private final UsuarioMeditacaoRepository usuarioMeditacaoRepository;
   private final MeditacaoRepository meditacaoRepository;
@@ -42,7 +42,9 @@ public class UsuarioMeditacaoService {
   }
 
   @Transactional
-  @CacheEvict(cacheNames = {"painel-resultados", "resumo-home"}, key = "#usuarioId")
+  @CacheEvict(
+      cacheNames = {"painel-resultados", "resumo-home"},
+      key = "#usuarioId")
   public UsuarioMeditacaoResponse registrar(UUID usuarioId, Integer meditacaoId) {
 
     Usuario usuario =

@@ -33,7 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class SessaoEducativaService {
 
-  private static final int XP_POR_SESSAO = 25;
+  private static final int XP_POR_SESSAO = 10;
 
   private final SessaoEducativaRepository sessaoEducativaRepository;
   private final ConteudoEducativoRepository conteudoEducativoRepository;

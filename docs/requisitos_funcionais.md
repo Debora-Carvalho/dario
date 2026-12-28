@@ -26,6 +26,7 @@ Este documento registra os fluxos disponíveis na aplicação React e na API Spr
 - Consulta das missões atribuídas ao usuário para o dia.
 - Atualização do estado para concluída, parcial ou ignorada.
 - Concessão de XP ao concluir uma missão e desativação da respectiva movimentação quando a conclusão é desfeita.
+- Pontuação de missões variável entre 5 e 20 XP.
 - Registro de dias ativos para missões concluídas.
 - Armazenamento do histórico de movimentações e consulta do resumo de XP no backend.
 
@@ -35,14 +36,14 @@ Este documento registra os fluxos disponíveis na aplicação React e na API Spr
 - Cadastro, edição, atualização parcial e desativação dos exercícios próprios.
 - Configuração de visibilidade pública ou privada.
 - Registro e consulta de atividades físicas realizadas a partir de exercícios disponíveis.
-- Concessão de XP e registro do dia ativo ao registrar atividade física.
+- Concessão de 15 XP e registro do dia ativo ao registrar atividade física.
 
 ## Meditação guiada
 
 - Catálogo de sessões de meditação ativas.
 - Sessão guiada com temporizador, orientação visual de respiração e controles para iniciar, pausar, retomar e encerrar.
 - Reprodução de faixas de áudio ambiente.
-- Registro e consulta do histórico de meditações; a conclusão registrada concede XP e registra um dia ativo.
+- Registro e consulta do histórico de meditações; cada conclusão registrada concede 10 XP e registra um dia ativo.
 
 ## Eventos e campanhas de saúde
 
@@ -62,7 +63,7 @@ Este documento registra os fluxos disponíveis na aplicação React e na API Spr
 
 - API para consultar conteúdos educativos, iniciar uma sessão, avançar mensagens, enviar respostas e consultar sessões do usuário.
 - Fluxos compostos por etapas e alternativas que podem direcionar para a próxima etapa.
-- Conclusão da sessão com registro de XP.
+- Conclusão da sessão com registro de 10 XP, uma única vez por sessão.
 - A interface interativa do DARIO Responde no frontend está em desenvolvimento; não há uma rota de quiz publicada na aplicação web.
 
 ## Registros de atividade

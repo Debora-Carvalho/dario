@@ -4,7 +4,8 @@ import br.com.dario.enums.CategoriaMissao;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import jakarta.validation.constraints.AssertTrue;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 
@@ -18,7 +19,9 @@ public class AtualizarMissaoParcialRequest {
 
   private CategoriaMissao categoria;
 
-  @Positive private Integer xp;
+  @Min(5)
+  @Max(20)
+  private Integer xp;
 
   private Boolean disponivel;
 
@@ -77,9 +80,9 @@ public class AtualizarMissaoParcialRequest {
   }
 
   @JsonIgnore
-  @AssertTrue(message = "O XP deve ser maior que zero.")
+  @AssertTrue(message = "O XP deve estar entre 5 e 20.")
   public boolean isXpValido() {
-    return !xpEnviado || (xp != null && xp > 0);
+    return !xpEnviado || (xp != null && xp >= 5 && xp <= 20);
   }
 
   @JsonIgnore

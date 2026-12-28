@@ -113,7 +113,7 @@ function MeditationSessionContent({ session }: MeditationSessionContentProps) {
             await usuarioMeditacaoService.registrar(usuario.id, session.id);
             invalidateDashboardCache(usuario.id);
 
-            success('Você concluiu sua sessão e recebeu 20 XP!', 'Meditação concluída');
+            success('Você concluiu sua sessão e recebeu 10 XP!', 'Meditação concluída');
         } catch {
             completionAttempted.current = false;
             setRegistrationFailed(true);

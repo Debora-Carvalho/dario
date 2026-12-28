@@ -14,6 +14,8 @@ Este documento descreve regras que estão aplicadas nos serviços, controllers o
 
 - A primeira consulta diária atribui missões disponíveis ao usuário, mantendo as atribuições daquele dia.
 - A conclusão de uma missão cria uma movimentação de XP e registra o dia ativo.
+- Cada missão concede entre 5 e 20 XP, conforme a pontuação definida para ela.
+- A atualização das pontuações não altera movimentações de XP já registradas.
 - Uma missão concluída pode ser desfeita para o estado pendente; nessa operação, a movimentação de XP correspondente é desativada.
 - Atribuições de missões são associadas ao usuário proprietário.
 - O resumo de XP é calculado a partir das movimentações registradas; o backend também permite consultar o histórico.
@@ -33,12 +35,12 @@ Este documento descreve regras que estão aplicadas nos serviços, controllers o
 
 - Exercícios podem ser públicos ou privados. Usuários consultam exercícios públicos e os próprios; somente o proprietário pode atualizar ou desativar seu exercício.
 - A atividade física é registrada a partir de um exercício ativo que seja público ou pertença ao usuário.
-- Cada atividade física registrada concede 25 XP e registra um dia ativo.
+- Cada atividade física registrada concede 15 XP e registra um dia ativo.
 
 ## Meditação
 
 - Somente meditações ativas podem ser registradas como realizadas.
-- Cada registro de meditação concede 20 XP e registra um dia ativo.
+- Cada registro de meditação concede 10 XP e registra um dia ativo.
 - O histórico pode ser consultado por usuário, data ou período.
 
 ## Dias ativos
@@ -73,4 +75,4 @@ Este documento descreve regras que estão aplicadas nos serviços, controllers o
 - Uma sessão pertence ao usuário autenticado e a um conteúdo educativo disponível.
 - A sessão percorre as etapas cadastradas. Mensagens são avançadas pelo endpoint próprio; respostas são aceitas somente para a pergunta atual e para uma opção daquela etapa.
 - Uma pergunta só pode receber uma resposta por sessão.
-- Ao chegar à etapa final, a sessão é concluída e gera uma movimentação de 25 XP uma única vez.
+- Ao chegar à etapa final, a sessão é concluída e gera uma movimentação de 10 XP uma única vez.

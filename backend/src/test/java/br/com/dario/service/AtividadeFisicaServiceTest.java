@@ -91,9 +91,9 @@ class AtividadeFisicaServiceTest {
     assertEquals(10, response.exercicioId());
     assertEquals("Caminhada", response.nomeExercicio());
     assertEquals(20, response.duracaoMinutos());
-    assertEquals(25, response.xp());
+    assertEquals(15, response.xp());
 
-    verify(movimentacaoXpService).registrar(usuario, OrigemXp.EXERCICIO, 1, 25);
+    verify(movimentacaoXpService).registrar(usuario, OrigemXp.EXERCICIO, 1, 15);
 
     verify(usuarioDiaAtividadeService).registrarDiaAtivo(usuarioId);
   }

@@ -55,7 +55,7 @@ class MissaoServiceTest {
             "Caminhada diária",
             "Faça uma caminhada de pelo menos 20 minutos.",
             CategoriaMissao.EXERCICIO,
-            50);
+            15);
 
     missao.setId(1);
 
@@ -67,7 +67,7 @@ class MissaoServiceTest {
         "Caminhada diária",
         "Faça uma caminhada de pelo menos 20 minutos.",
         CategoriaMissao.EXERCICIO,
-        50,
+        15,
         true);
   }
 
@@ -83,7 +83,7 @@ class MissaoServiceTest {
     assertNotNull(response);
     assertEquals("Caminhada diária", response.titulo());
     assertEquals(CategoriaMissao.EXERCICIO, response.categoria());
-    assertEquals(50, response.xp());
+    assertEquals(15, response.xp());
     assertTrue(response.disponivel());
 
     verify(usuarioRepository).findById(usuarioId);
@@ -208,7 +208,7 @@ class MissaoServiceTest {
             "Corrida diária",
             "Faça uma corrida de pelo menos 30 minutos.",
             CategoriaMissao.EXERCICIO,
-            80,
+            20,
             true);
 
     when(missaoRepository.findById(1)).thenReturn(Optional.of(missao));
@@ -220,7 +220,7 @@ class MissaoServiceTest {
 
     assertEquals("Corrida diária", response.titulo());
     assertEquals("Faça uma corrida de pelo menos 30 minutos.", response.descricao());
-    assertEquals(80, response.xp());
+    assertEquals(20, response.xp());
     assertTrue(response.disponivel());
 
     verify(missaoRepository).save(missao);
@@ -238,7 +238,7 @@ class MissaoServiceTest {
 
     AtualizarMissaoRequest request =
         new AtualizarMissaoRequest(
-            "Nova missão", "Nova descrição.", CategoriaMissao.EXERCICIO, 80, true);
+            "Nova missão", "Nova descrição.", CategoriaMissao.EXERCICIO, 20, true);
 
     when(missaoRepository.findById(1)).thenReturn(Optional.of(missao));
 
@@ -254,7 +254,7 @@ class MissaoServiceTest {
 
     AtualizarMissaoRequest request =
         new AtualizarMissaoRequest(
-            "Nova missão", "Nova descrição.", CategoriaMissao.EXERCICIO, 80, true);
+            "Nova missão", "Nova descrição.", CategoriaMissao.EXERCICIO, 20, true);
 
     when(missaoRepository.findById(1)).thenReturn(Optional.of(missao));
 
@@ -276,7 +276,7 @@ class MissaoServiceTest {
 
     AtualizarMissaoRequest request =
         new AtualizarMissaoRequest(
-            "Nova missão", "Nova descrição.", CategoriaMissao.EXERCICIO, 80, true);
+            "Nova missão", "Nova descrição.", CategoriaMissao.EXERCICIO, 20, true);
 
     when(missaoRepository.findById(1)).thenReturn(Optional.of(missao));
 
@@ -308,7 +308,7 @@ class MissaoServiceTest {
     assertEquals("Caminhada de 30 minutos", response.titulo());
     assertEquals(missao.getDescricao(), response.descricao());
     assertEquals(CategoriaMissao.EXERCICIO, response.categoria());
-    assertEquals(50, response.xp());
+    assertEquals(15, response.xp());
 
     verify(missaoRepository).save(missao);
   }
@@ -351,7 +351,7 @@ class MissaoServiceTest {
   void naoDeveAtualizarMissaoInexistente() {
     AtualizarMissaoRequest request =
         new AtualizarMissaoRequest(
-            "Nova missão", "Descrição da missão.", CategoriaMissao.AUTOCUIDADO, 30, true);
+            "Nova missão", "Descrição da missão.", CategoriaMissao.AUTOCUIDADO, 20, true);
 
     when(missaoRepository.findById(99)).thenReturn(Optional.empty());
 

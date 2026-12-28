@@ -20,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class AtividadeFisicaService {
 
-  private static final int XP_POR_EXECUCAO = 25;
+  private static final int XP_POR_EXECUCAO = 15;
   private static final ZoneId FUSO_HORARIO = ZoneId.of("America/Sao_Paulo");
 
   private final AtividadeFisicaRepository atividadeFisicaRepository;

@@ -121,7 +121,7 @@ export default function useEducationalChat() {
                 }
 
                 if (novaSessao.status === 'CONCLUIDA') {
-                    success('Sessão concluída! Você recebeu 25 XP.');
+                    success('Sessão concluída! Você recebeu 10 XP.');
                 }
             } catch {
                 setConteudoSelecionado(null);
@@ -196,7 +196,7 @@ export default function useEducationalChat() {
             }
 
             if (atualizada.status === 'CONCLUIDA') {
-                success('Sessão concluída! Você recebeu 25 XP.');
+                success('Sessão concluída! Você recebeu 10 XP.');
             }
         } catch {
             showError('Não foi possível avançar na sessão.');
@@ -218,7 +218,7 @@ export default function useEducationalChat() {
         }
 
         if (proximaSessao.status === 'CONCLUIDA') {
-            success('Sessão concluída! Você recebeu 25 XP.');
+            success('Sessão concluída! Você recebeu 10 XP.');
         }
     }, [proximaSessao, adicionarMensagem, success]);
 
