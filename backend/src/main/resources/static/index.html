@@ -1,195 +1,200 @@
 <!doctype html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-            name="description"
-            content="DARIO: plataforma de autocuidado e incentivo a hábitos saudáveis."
-        />
-        <meta name="theme-color" content="#477b58" />
-        <title>DARIO | API de saúde e bem-estar</title>
-        <style>
-            :root {
-                color-scheme: light;
-                font-family:
-                    "Nunito Sans", Nunito, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-                    sans-serif;
-                color: #263329;
-                background: #f8f5ec;
-                font-synthesis: none;
-                text-rendering: optimizeLegibility;
-                -webkit-font-smoothing: antialiased;
-            }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DARIO: plataforma de autocuidado e incentivo a hábitos saudáveis."
+    />
+    <meta name="theme-color" content="#477b58" />
+    <title>DARIO | API de saúde e bem-estar</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          "Nunito Sans",
+          Nunito,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: #263329;
+        background: #f8f5ec;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
 
-            * {
-                box-sizing: border-box;
-            }
+      * {
+        box-sizing: border-box;
+      }
 
-            body {
-                min-width: 320px;
-                min-height: 100vh;
-                min-height: 100svh;
-                display: grid;
-                place-items: center;
-                margin: 0;
-                padding: 24px;
-                background:
-                    radial-gradient(ellipse at 10% 10%, rgb(71 123 88 / 10%), transparent 35%),
-                    #f8f5ec;
-            }
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        margin: 0;
+        padding: 24px;
+        background-color: #1f3123;
+      }
 
-            main {
-                width: min(100%, 620px);
-                padding: clamp(32px, 7vw, 64px);
-                border: 1px solid #e5e0d3;
-                border-radius: 28px;
-                background: #fffdf7;
-                box-shadow: 0 20px 60px rgb(38 51 41 / 9%);
-                text-align: center;
-            }
+      main {
+        width: min(100%, 620px);
+        padding: clamp(32px, 7vw, 64px);
+        border: 1px solid #e5e0d3;
+        border-radius: 28px;
+        background: #fffdf7;
+        box-shadow: 0 20px 60px rgb(38 51 41 / 9%);
+        text-align: center;
+      }
 
-            .brand {
-                display: inline-flex;
-                align-items: center;
-                gap: 10px;
-                margin-bottom: 28px;
-                color: #263329;
-                font-size: 1.25rem;
-                font-weight: 900;
-                letter-spacing: 0.08em;
-            }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 28px;
+        color: #263329;
+        font-size: 1.25rem;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+      }
 
-            .brand-mark {
-                width: 13px;
-                height: 13px;
-                border-radius: 50% 50% 45% 15%;
-                background: #477b58;
-                box-shadow: 8px -3px 0 #9dc89a;
-                transform: rotate(-35deg);
-            }
+      .brand-mark {
+        width: 13px;
+        height: 13px;
+        border-radius: 50% 50% 45% 15%;
+        background: #477b58;
+        box-shadow: 8px -3px 0 #9dc89a;
+        transform: rotate(-35deg);
+      }
 
-            .eyebrow {
-                margin: 0 0 10px;
-                color: #477b58;
-                font-size: 0.75rem;
-                font-weight: 900;
-                letter-spacing: 0.14em;
-                text-transform: uppercase;
-            }
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #477b58;
+        font-size: 0.75rem;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
 
-            h1 {
-                margin: 0;
-                font-size: clamp(2rem, 6vw, 3.2rem);
-                line-height: 1.12;
-                letter-spacing: -0.04em;
-            }
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 6vw, 3.2rem);
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+      }
 
-            .description {
-                max-width: 430px;
-                margin: 18px auto 30px;
-                color: #667067;
-                font-size: 1rem;
-                line-height: 1.7;
-            }
+      .description {
+        max-width: 430px;
+        margin: 18px auto 30px;
+        color: #667067;
+        font-size: 1rem;
+        line-height: 1.7;
+      }
 
-            .actions {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 12px;
-            }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
 
-            .button {
-                min-height: 50px;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                padding: 0 22px;
-                border: 2px solid #477b58;
-                border-radius: 14px;
-                color: #fff;
-                background: #477b58;
-                font: inherit;
-                font-weight: 800;
-                text-decoration: none;
-                transition:
-                    background 160ms ease,
-                    color 160ms ease,
-                    transform 160ms ease;
-            }
+      .button {
+        min-height: 50px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 22px;
+        border: 2px solid #477b58;
+        border-radius: 14px;
+        color: #fff;
+        background: #477b58;
+        font: inherit;
+        font-weight: 800;
+        text-decoration: none;
+        transition:
+          background 160ms ease,
+          color 160ms ease,
+          transform 160ms ease;
+      }
 
-            .button:hover {
-                transform: translateY(-2px);
-                background: #396747;
-            }
+      .button:hover {
+        transform: translateY(-2px);
+        background: #396747;
+      }
 
-            .button.secondary {
-                color: #396747;
-                background: transparent;
-            }
+      .button.secondary {
+        color: #396747;
+        background: transparent;
+      }
 
-            .button.secondary:hover {
-                color: #fff;
-                background: #477b58;
-            }
+      .button.secondary:hover {
+        color: #fff;
+        background: #477b58;
+      }
 
-            .button:focus-visible {
-                outline: 3px solid #c28a31;
-                outline-offset: 4px;
-            }
+      .button:focus-visible {
+        outline: 3px solid #c28a31;
+        outline-offset: 4px;
+      }
 
-            footer {
-                margin-top: 28px;
-                color: #778078;
-                font-size: 0.78rem;
-            }
+      footer {
+        margin-top: 28px;
+        color: #778078;
+        font-size: 0.78rem;
+      }
 
-            @media (max-width: 480px) {
-                main {
-                    border-radius: 22px;
-                }
+      @media (max-width: 480px) {
+        main {
+          border-radius: 22px;
+        }
 
-                .actions {
-                    flex-direction: column;
-                }
+        .actions {
+          flex-direction: column;
+        }
 
-                .button {
-                    width: 100%;
-                }
-            }
+        .button {
+          width: 100%;
+        }
+      }
 
-            @media (prefers-reduced-motion: reduce) {
-                *,
-                *::before,
-                *::after {
-                    scroll-behavior: auto !important;
-                    transition-duration: 0.01ms !important;
-                }
-            }
-        </style>
-    </head>
-    <body>
-        <main>
-            <div class="brand" aria-label="DARIO">
-                <span class="brand-mark" aria-hidden="true"></span>
-                <span>DARIO</span>
-            </div>
-            <p class="eyebrow">Saúde, bem-estar e autocuidado</p>
-            <h1>Pequenos passos fazem a diferença.</h1>
-            <p class="description">
-                Esta é a API da plataforma DARIO. Acesse a aplicação para cuidar dos seus hábitos ou
-                consulte a documentação técnica da API.
-            </p>
-            <div class="actions">
-                <a class="button" href="https://dario-saude.vercel.app/">
-                    Acessar a aplicação
-                </a>
-                <a class="button secondary" href="/swagger-ui/index.html">
-                    Documentação Swagger
-                </a>
-            </div>
-            <footer>DARIO — autocuidado um dia de cada vez.</footer>
-        </main>
-    </body>
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand" aria-label="DARIO">
+        <span>DARIO</span>
+      </div>
+      <p class="eyebrow">Saúde, bem-estar e autocuidado</p>
+      <h1>Pequenos passos fazem a diferença.</h1>
+      <p class="description">
+        Esta é a API da plataforma DARIO. Acesse a aplicação ou consulte a
+        documentação técnica da API.
+      </p>
+      <div class="actions">
+        <a class="button" href="https://dario-saude.vercel.app/">
+          Acessar a aplicação
+        </a>
+        <a
+          class="button secondary"
+          href="https://dario-api-mwk6.onrender.com/swagger-ui/index.html"
+        >
+          Documentação Swagger
+        </a>
+      </div>
+      <footer>DARIO - O compromisso diário com você mesmo.</footer>
+    </main>
+  </body>
 </html>

@@ -38,7 +38,13 @@ public class SecurityConfig {
         .authorizeHttpRequests(
             authorization ->
                 authorization
-                    .requestMatchers(HttpMethod.GET, "/")
+                    .requestMatchers(
+                        request ->
+                            HttpMethod.GET.matches(request.getMethod())
+                                && (request.getRequestURI().equals(request.getContextPath())
+                                    || request
+                                        .getRequestURI()
+                                        .equals(request.getContextPath() + "/")))
                     .permitAll()
                     .requestMatchers("/api/auth/**")
                     .permitAll()
