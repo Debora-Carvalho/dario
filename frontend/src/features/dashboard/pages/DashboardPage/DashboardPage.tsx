@@ -8,6 +8,7 @@ import rollerSkatingDoodleLight from '../../../../assets/illustrations/light/Rol
 import rollerSkatingDoodleDark from '../../../../assets/illustrations/dark/RollerSkatingDoodle.svg';
 
 import ActivityCharts from '../../components/ActivityCharts/ActivityCharts';
+import FeelingResults from '../../components/FeelingResults/FeelingResults';
 
 import './DashboardPage.css';
 
@@ -98,10 +99,13 @@ export default function DashboardPage() {
             )}
 
             {dashboard && !error ? (
-                <ActivityCharts
-                    monthlyActivities={dashboard.evolucaoAtividades}
-                    categoryTotals={dashboard.distribuicaoAtividades}
-                />
+                <>
+                    <ActivityCharts
+                        monthlyActivities={dashboard.evolucaoAtividades}
+                        categoryTotals={dashboard.distribuicaoAtividades}
+                    />
+                    <FeelingResults />
+                </>
             ) : (
                 !error && (
                     <div className="dashboard-loading" role="status" aria-live="polite">

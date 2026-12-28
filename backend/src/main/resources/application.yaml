@@ -22,7 +22,7 @@ spring:
 
   cache:
     type: caffeine
-    cache-names: locais-mapa
+    cache-names: locais-mapa,resumo-home,painel-resultados,sentimento-hoje,sentimentos-usuario
     caffeine:
       spec: maximumSize=500,expireAfterWrite=30m
 

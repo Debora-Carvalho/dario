@@ -18,6 +18,8 @@ Este documento registra os fluxos disponíveis na aplicação React e na API Spr
 - Exibição de XP total, quantidade de missões concluídas e sequência atual de dias ativos, carregados da API.
 - Página autenticada `/painel` com XP acumulado, missões concluídas, dias ativos e sequência atual.
 - Gráfico de evolução mensal das atividades registradas nos últimos seis meses e distribuição histórica por categorias registradas no backend.
+- Registro diário do sentimento selecionado na Home, com atualização do registro do mesmo dia ao confirmar uma alternativa diferente.
+- Resumo mensal no painel com sentimento mais registrado, sentimento menos registrado e calendário dos sentimentos por dia.
 
 ## Missões e gamificação
 

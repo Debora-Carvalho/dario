@@ -47,6 +47,13 @@ Este documento descreve regras que estão aplicadas nos serviços, controllers o
 - A data é obtida no fuso `America/Sao_Paulo`.
 - A persistência evita duplicar o registro de um mesmo usuário na mesma data.
 
+## Sentimentos
+
+- A seleção do sentimento na Home é registrada uma vez por usuário e por dia no fuso `America/Sao_Paulo`.
+- Confirmar outro sentimento no mesmo dia atualiza o registro existente; não cria um novo registro.
+- Sentimentos podem ser positivos, negativos ou neutros e são apresentados nessa classificação no painel.
+- O painel mensal considera apenas os registros do mês atual e identifica o sentimento mais e o menos registrados.
+
 ## Eventos e campanhas
 
 - O usuário pode alterar ou desativar os próprios eventos.

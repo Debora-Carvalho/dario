@@ -22,6 +22,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -48,6 +49,7 @@ public class PainelService {
     this.usuarioMeditacaoRepository = usuarioMeditacaoRepository;
   }
 
+  @Cacheable(cacheNames = "painel-resultados", key = "#usuarioId")
   public PainelResponse buscarPainel(UUID usuarioId) {
     ResumoHomeResponse indicadores = resumoHomeService.buscarResumo(usuarioId);
     LocalDate hoje = LocalDate.now(FUSO_HORARIO);

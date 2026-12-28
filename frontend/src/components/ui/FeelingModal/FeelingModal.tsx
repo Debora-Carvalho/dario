@@ -9,11 +9,12 @@ import './FeelingModal.css';
 interface FeelingModalProps {
     selectedFeeling: Feeling | null;
     onClose: () => void;
-    onConfirm: (feeling: Feeling) => void;
+    onConfirm: (feeling: Feeling) => Promise<void>;
 }
 
 export default function FeelingModal({ selectedFeeling, onClose, onConfirm }: FeelingModalProps) {
     const [draftFeeling, setDraftFeeling] = useState<Feeling | null>(selectedFeeling);
+    const [saving, setSaving] = useState(false);
 
     useEffect(() => {
         const handleEscape = (event: KeyboardEvent) => {
@@ -29,11 +30,18 @@ export default function FeelingModal({ selectedFeeling, onClose, onConfirm }: Fe
         };
     }, [onClose]);
 
-    const confirmFeeling = () => {
+    const confirmFeeling = async () => {
         if (!draftFeeling) return;
 
-        onConfirm(draftFeeling);
-        onClose();
+        try {
+            setSaving(true);
+            await onConfirm(draftFeeling);
+            onClose();
+        } catch {
+            // O erro já é exibido pela página e o modal permanece aberto.
+        } finally {
+            setSaving(false);
+        }
     };
 
     return (
@@ -83,7 +91,12 @@ export default function FeelingModal({ selectedFeeling, onClose, onConfirm }: Fe
                 </div>
 
                 <div className="feeling-modal-actions">
-                    <button type="button" className="feeling-cancel-button" onClick={onClose}>
+                    <button
+                        type="button"
+                        className="feeling-cancel-button"
+                        onClick={onClose}
+                        disabled={saving}
+                    >
                         Cancelar
                     </button>
 
@@ -91,9 +104,9 @@ export default function FeelingModal({ selectedFeeling, onClose, onConfirm }: Fe
                         type="button"
                         className="feeling-confirm-button"
                         onClick={confirmFeeling}
-                        disabled={!draftFeeling}
+                        disabled={!draftFeeling || saving}
                     >
-                        Confirmar
+                        {saving ? 'Salvando...' : 'Confirmar'}
                     </button>
                 </div>
             </div>

@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,6 +36,7 @@ public class ResumoHomeService {
     this.movimentacaoXpService = movimentacaoXpService;
   }
 
+  @Cacheable(cacheNames = "resumo-home", key = "#usuarioId")
   public ResumoHomeResponse buscarResumo(UUID usuarioId) {
     if (!usuarioRepository.existsById(usuarioId)) {
       throw new RecursoNaoEncontradoException("Usuário não encontrado.");

@@ -1,13 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FiChevronRight, FiSmile } from 'react-icons/fi';
 
 import useDocumentTitle from '../../../../hooks/useDocumentTitle';
 import useAuth from '../../../../hooks/useAuth';
 import useMissions from '../../../../hooks/useMissions';
+import useToast from '../../../../hooks/useToast';
+import sentimentoService from '../../../../services/sentimentoService';
+import { invalidateDashboardCache } from '../../../../hooks/useDashboard';
+import { invalidatePainelSentimentosCache } from '../../../../hooks/usePainelSentimentos';
 
 import Mascot from '../../../../components/ui/Mascot/Mascot';
 import FeelingModal from '../../../../components/ui/FeelingModal/FeelingModal';
-import type { Feeling } from '../../../../components/ui/FeelingModal/feelings';
+import { getFeelingById, type Feeling } from '../../../../components/ui/FeelingModal/feelings';
 
 import HomeResults from '../../components/HomeResults/HomeResults';
 import HomeMissionSummary from '../../components/HomeMissionSummary/HomeMissionSummary';
@@ -29,9 +33,44 @@ export default function HomePage() {
 
     const { usuario } = useAuth();
     const { completedCount, loading } = useMissions();
+    const { success, error: showError } = useToast();
 
-    const [selectedFeeling, setSelectedFeeling] = useState<Feeling | null>(null);
+    const [loadedFeeling, setLoadedFeeling] = useState<{
+        usuarioId: string;
+        feeling: Feeling | null;
+    } | null>(null);
     const [isFeelingModalOpen, setIsFeelingModalOpen] = useState(false);
+
+    useEffect(() => {
+        if (!usuario?.id) {
+            return;
+        }
+
+        let active = true;
+
+        sentimentoService
+            .buscarHoje(usuario.id)
+            .then((sentimento) => {
+                if (active) {
+                    setLoadedFeeling({
+                        usuarioId: usuario.id,
+                        feeling: sentimento ? getFeelingById(sentimento.sentimento) : null,
+                    });
+                }
+            })
+            .catch(() => {
+                if (active) {
+                    setLoadedFeeling({ usuarioId: usuario.id, feeling: null });
+                }
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [usuario?.id]);
+
+    const selectedFeeling =
+        usuario?.id && loadedFeeling?.usuarioId === usuario.id ? loadedFeeling.feeling : null;
 
     const greeting = getGreeting();
     const userName = usuario?.nome?.trim().split(/\s+/)[0];
@@ -48,8 +87,22 @@ export default function HomePage() {
         setIsFeelingModalOpen(false);
     };
 
-    const handleConfirmFeeling = (feeling: Feeling) => {
-        setSelectedFeeling(feeling);
+    const handleConfirmFeeling = async (feeling: Feeling) => {
+        if (!usuario?.id) {
+            showError('Não foi possível identificar o usuário autenticado.');
+            throw new Error('Usuário não identificado.');
+        }
+
+        try {
+            await sentimentoService.cadastrarOuAtualizar(usuario.id, feeling.id);
+            setLoadedFeeling({ usuarioId: usuario.id, feeling });
+            invalidateDashboardCache(usuario.id);
+            invalidatePainelSentimentosCache(usuario.id);
+            success('Seu sentimento de hoje foi registrado.', 'Sentimento registrado');
+        } catch {
+            showError('Não foi possível registrar seu sentimento. Tente novamente.');
+            throw new Error('Falha ao registrar sentimento.');
+        }
     };
 
     return (
