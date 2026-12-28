@@ -8,6 +8,7 @@ import MeditationTimer from '../../components/MeditationTimer/MeditationTimer';
 import MeditationAudioPlayer from '../../components/MeditationAudioPlayer/MeditationAudioPlayer';
 
 import useMeditations from '../../../../hooks/useMeditations';
+import { invalidateDashboardCache } from '../../../../hooks/useDashboard';
 import usuarioMeditacaoService from '../../../../services/usuarioMeditacaoService';
 import type { MeditationSession } from '../../../../types/meditation.types';
 
@@ -110,6 +111,7 @@ function MeditationSessionContent({ session }: MeditationSessionContentProps) {
 
         try {
             await usuarioMeditacaoService.registrar(usuario.id, session.id);
+            invalidateDashboardCache(usuario.id);
 
             success('Você concluiu sua sessão e recebeu 20 XP!', 'Meditação concluída');
         } catch {

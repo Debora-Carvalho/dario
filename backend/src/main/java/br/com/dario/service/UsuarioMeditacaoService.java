@@ -12,6 +12,7 @@ import br.com.dario.repository.UsuarioRepository;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,6 +42,7 @@ public class UsuarioMeditacaoService {
   }
 
   @Transactional
+  @CacheEvict(cacheNames = {"painel-resultados", "resumo-home"}, key = "#usuarioId")
   public UsuarioMeditacaoResponse registrar(UUID usuarioId, Integer meditacaoId) {
 
     Usuario usuario =

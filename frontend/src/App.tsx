@@ -4,6 +4,7 @@ import { AuthProvider } from './contexts/AuthProvider';
 import { MissionsProvider } from './contexts/MissionsProvider';
 import MapProvider from './contexts/MapProvider';
 import ToastProvider from './contexts/ToastProvider';
+import VLibrasWidget from './components/ui/VLibrasWidget/VLibrasWidget';
 
 export default function App() {
     return (
@@ -13,6 +14,7 @@ export default function App() {
                     <MissionsProvider>
                         <MapProvider>
                             <AppRoutes />
+                            <VLibrasWidget />
                         </MapProvider>
                     </MissionsProvider>
                 </AuthProvider>

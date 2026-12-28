@@ -3,7 +3,11 @@ import { FiHelpCircle, FiX } from 'react-icons/fi';
 
 import usePainelSentimentos from '../../../../hooks/usePainelSentimentos';
 import { getFeelingById, type Feeling } from '../../../../components/ui/FeelingModal/feelings';
+import { useTheme } from '../../../../hooks/useTheme';
 import type { SentimentoResponse, SentimentoResumo } from '../../../../types/sentimento.types';
+
+import lovingDoodleLight from '../../../../assets/illustrations/light/LovingDoodle.svg';
+import lovingDoodleDark from '../../../../assets/illustrations/dark/LovingDoodle.svg';
 
 import './FeelingResults.css';
 
@@ -67,6 +71,7 @@ function FeelingCard({ title, summary }: { title: string; summary: SentimentoRes
 
 export default function FeelingResults() {
     const { painel, loading, error, recarregar } = usePainelSentimentos();
+    const { theme } = useTheme();
     const [selectedDay, setSelectedDay] = useState<SelectedDay | null>(null);
 
     useEffect(() => {
@@ -146,67 +151,95 @@ export default function FeelingResults() {
 
             {painel && !error && (
                 <>
-                    <div className="feeling-summary-grid">
-                        <FeelingCard
-                            title="Sentimento mais registrado"
-                            summary={painel.maisRegistrado}
-                        />
-                        <FeelingCard
-                            title="Sentimento menos registrado"
-                            summary={painel.menosRegistrado}
-                        />
-                    </div>
+                    <div className="feeling-results-layout">
+                        <div className="feeling-results-content">
+                            <div className="feeling-summary-grid">
+                                <FeelingCard
+                                    title="Sentimento mais registrado"
+                                    summary={painel.maisRegistrado}
+                                />
+                                <FeelingCard
+                                    title="Sentimento menos registrado"
+                                    summary={painel.menosRegistrado}
+                                />
+                            </div>
 
-                    <div className="feeling-calendar">
-                        <div className="feeling-weekdays" aria-hidden="true">
-                            {['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map((label, index) => (
-                                <span key={`${label}-${index}`}>{label}</span>
-                            ))}
+                            <div className="feeling-calendar">
+                                <div className="feeling-calendar-toolbar">
+                                    <div className="feeling-weekdays" aria-hidden="true">
+                                        {['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map((label, index) => (
+                                            <span key={`${label}-${index}`}>{label}</span>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="feeling-calendar-grid">
+                                    {Array.from({
+                                        length: new Date(year, month - 1, 1).getDay(),
+                                    }).map((_, index) => (
+                                        <span
+                                            key={`empty-${index}`}
+                                            className="feeling-day empty"
+                                            aria-hidden="true"
+                                        />
+                                    ))}
+
+                                    {Array.from(
+                                        { length: daysInMonth },
+                                        (_, index) => index + 1
+                                    ).map((day) => {
+                                        const date = `${painel.mes}-${String(day).padStart(2, '0')}`;
+                                        const registro = registrosPorDia.get(date);
+
+                                        const className = registro
+                                            ? `feeling-day ${registro.tipo.toLowerCase()}`
+                                            : 'feeling-day none';
+
+                                        return (
+                                            <button
+                                                key={date}
+                                                type="button"
+                                                className={className}
+                                                onClick={() => openDay(day)}
+                                                aria-label={
+                                                    registro
+                                                        ? `${day}: ${registro.label}, ${
+                                                              registro.tipo === 'POSITIVO'
+                                                                  ? 'positivo'
+                                                                  : registro.tipo === 'NEGATIVO'
+                                                                    ? 'negativo'
+                                                                    : 'neutro'
+                                                          }`
+                                                        : `${day}: nenhum sentimento registrado`
+                                                }
+                                            >
+                                                <span>{day}</span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+
+                                <div
+                                    className="feeling-calendar-legend"
+                                    aria-label="Legenda dos sentimentos"
+                                >
+                                    <span>
+                                        <i className="positive" aria-hidden="true" />
+                                        Positivo
+                                    </span>
+                                    <span>
+                                        <i className="negative" aria-hidden="true" />
+                                        Negativo
+                                    </span>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className="feeling-calendar-grid">
-                            {Array.from({
-                                length: new Date(year, month - 1, 1).getDay(),
-                            }).map((_, index) => (
-                                <span
-                                    key={`empty-${index}`}
-                                    className="feeling-day empty"
-                                    aria-hidden="true"
-                                />
-                            ))}
-
-                            {Array.from({ length: daysInMonth }, (_, index) => index + 1).map(
-                                (day) => {
-                                    const date = `${painel.mes}-${String(day).padStart(2, '0')}`;
-                                    const registro = registrosPorDia.get(date);
-
-                                    const className = registro
-                                        ? `feeling-day ${registro.tipo.toLowerCase()}`
-                                        : 'feeling-day none';
-
-                                    return (
-                                        <button
-                                            key={date}
-                                            type="button"
-                                            className={className}
-                                            onClick={() => openDay(day)}
-                                            aria-label={
-                                                registro
-                                                    ? `${day}: ${registro.label}, ${
-                                                          registro.tipo === 'POSITIVO'
-                                                              ? 'positivo'
-                                                              : registro.tipo === 'NEGATIVO'
-                                                                ? 'negativo'
-                                                                : 'neutro'
-                                                      }`
-                                                    : `${day}: nenhum sentimento registrado`
-                                            }
-                                        >
-                                            <span>{day}</span>
-                                        </button>
-                                    );
-                                }
-                            )}
+                        <div className="feeling-results-illustration">
+                            <img
+                                src={theme === 'light' ? lovingDoodleLight : lovingDoodleDark}
+                                alt="Ilustração representando carinho e bem-estar"
+                            />
                         </div>
                     </div>
                 </>
