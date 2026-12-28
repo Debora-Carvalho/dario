@@ -22,8 +22,8 @@ const benefits = [
         icon: FiCalendar,
     },
     {
-        title: 'Aprenda brincando',
-        description: 'Descubra informações sobre saúde de um jeito leve e interativo.',
+        title: 'Aprenda de forma interativa',
+        description: 'Explore informações sobre saúde de um jeito leve e interativo.',
         icon: FiSmile,
     },
     {
