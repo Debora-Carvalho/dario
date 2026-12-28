@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
     FiCalendar,
     FiBarChart2,
+    FiFileText,
     FiHome,
+    FiLock,
     FiMap,
     FiMessageCircle,
     FiMenu,
@@ -25,6 +27,8 @@ import avatarService from '../../../services/avatarService';
 
 import logoDarioLight from '../../../assets/img/logo-light.png';
 import logoDarioDark from '../../../assets/img/logo-dark.png';
+import darioLogoLight from '../../../assets/img/dario-logo-light.png';
+import darioLogoDark from '../../../assets/img/dario-logo-dark.png';
 
 import './Header.css';
 
@@ -37,9 +41,16 @@ const navigationItems = [
     { label: 'Chat', path: paths.chat, icon: FiMessageCircle },
 ];
 
+const mobileInformationItems = [
+    { label: 'Ajuda', path: paths.help, icon: TbHelp },
+    { label: 'Termos e Condições', path: paths.terms, icon: FiFileText },
+    { label: 'Política de Privacidade', path: paths.privacy, icon: FiLock },
+];
+
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [profileOpen, setProfileOpen] = useState(false);
+    const headerRef = useRef<HTMLElement>(null);
 
     const { theme, toggleTheme } = useTheme();
     const { usuario, logout } = useAuth();
@@ -48,6 +59,28 @@ export default function Header() {
     const navigate = useNavigate();
 
     const avatar = avatarService.buscarAvatar(usuario?.avatarId);
+
+    useEffect(() => {
+        function handleOutsideClick(event: MouseEvent) {
+            if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+                setMenuOpen(false);
+            }
+        }
+
+        function handleKeyDown(event: KeyboardEvent) {
+            if (event.key === 'Escape') {
+                setMenuOpen(false);
+            }
+        }
+
+        document.addEventListener('mousedown', handleOutsideClick);
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.removeEventListener('mousedown', handleOutsideClick);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, []);
 
     const closeMenu = () => {
         setMenuOpen(false);
@@ -69,7 +102,7 @@ export default function Header() {
     };
 
     return (
-        <header className="app-header">
+        <header className="app-header" ref={headerRef}>
             <div className="header-container">
                 <Link
                     to={paths.home}
@@ -77,13 +110,20 @@ export default function Header() {
                     onClick={closeMenu}
                     aria-label="DARIO - Página inicial"
                 >
-                    <img src={theme === 'light' ? logoDarioLight : logoDarioDark} alt="DARIO" />
+                    <img
+                        className="header-logo-desktop"
+                        src={theme === 'light' ? logoDarioLight : logoDarioDark}
+                        alt="DARIO"
+                    />
                 </Link>
 
                 <button
                     type="button"
                     className="header-mobile-toggle"
-                    onClick={() => setMenuOpen((previous) => !previous)}
+                    onClick={() => {
+                        setProfileOpen(false);
+                        setMenuOpen((previous) => !previous);
+                    }}
                     aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
                     aria-expanded={menuOpen}
                     aria-controls="header-navigation"
@@ -102,6 +142,26 @@ export default function Header() {
                                 key={path}
                                 to={path}
                                 end={end}
+                                onClick={closeMenu}
+                                className={({ isActive }) =>
+                                    `header-nav-link ${isActive ? 'active' : ''}`
+                                }
+                            >
+                                <Icon aria-hidden="true" />
+                                <span>{label}</span>
+                            </NavLink>
+                        ))}
+                    </div>
+
+                    <div
+                        className="header-mobile-information"
+                        role="group"
+                        aria-label="Ajuda e informações"
+                    >
+                        {mobileInformationItems.map(({ label, path, icon: Icon }) => (
+                            <NavLink
+                                key={path}
+                                to={path}
                                 onClick={closeMenu}
                                 className={({ isActive }) =>
                                     `header-nav-link ${isActive ? 'active' : ''}`
@@ -131,7 +191,7 @@ export default function Header() {
 
                     <Link
                         to={paths.help}
-                        className="header-icon-button"
+                        className="header-icon-button header-help-button"
                         aria-label="Ajuda"
                         title="Ajuda"
                     >
@@ -142,7 +202,10 @@ export default function Header() {
                         <button
                             type="button"
                             className="header-avatar"
-                            onClick={() => setProfileOpen((previous) => !previous)}
+                            onClick={() => {
+                                setMenuOpen(false);
+                                setProfileOpen((previous) => !previous);
+                            }}
                             aria-label="Abrir perfil"
                             aria-expanded={profileOpen}
                         >

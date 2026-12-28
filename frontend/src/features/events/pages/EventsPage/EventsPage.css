@@ -465,10 +465,11 @@
 }
 
 .selected-day-list,
+.selected-day-content,
 .upcoming-events-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
 }
 
 .event-item {

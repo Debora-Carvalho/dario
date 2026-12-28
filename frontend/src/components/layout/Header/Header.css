@@ -43,6 +43,10 @@
     border: 1px solid var(--color-border-nav);
 }
 
+.header-mobile-information {
+    display: none;
+}
+
 .header-nav-link {
     display: inline-flex;
     align-items: center;
@@ -155,8 +159,8 @@
     display: none;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 44px !important;
+    height: 44px !important;
     border: none;
     border-radius: 13px;
     background: var(--color-background-nav);
@@ -197,21 +201,29 @@
     }
 
     .header-container {
-        grid-template-columns: 1fr auto auto;
-        gap: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 0;
     }
 
     .header-logo {
-        font-size: 27px;
+        order: 2;
+        flex: 0 0 auto;
+    }
+
+    .header-logo .header-logo-desktop {
+        display: none;
     }
 
     .header-mobile-toggle {
         display: inline-flex;
-        grid-column: 2;
     }
 
     .header-actions {
-        grid-column: 3;
+        order: 3;
+        flex: 1 1 0;
+        min-width: 0;
+        justify-content: flex-end;
         gap: 6px;
     }
 
@@ -219,7 +231,7 @@
         color: var(--color-text);
     }
 
-    .header-theme-button {
+    .header-help-button {
         display: none;
     }
 
@@ -260,6 +272,16 @@
         gap: 5px;
         padding: 0;
         background: transparent;
+        border: none;
+    }
+
+    .header-mobile-information {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--color-border);
     }
 
     .header-nav-link {
@@ -271,26 +293,5 @@
 
     .header-nav-link.active {
         background: var(--color-background-nav);
-    }
-}
-
-@media (max-width: 600px) {
-    .header-logo img {
-        width: 105px;
-        max-height: 45px;
-    }
-}
-
-@media (max-width: 380px) {
-    .header-container {
-        gap: 7px;
-    }
-
-    .header-logo {
-        font-size: 24px;
-    }
-
-    .header-actions {
-        gap: 3px;
     }
 }
