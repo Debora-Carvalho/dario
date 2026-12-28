@@ -8,11 +8,6 @@ import rollerSkatingDoodleDark from '../../../../assets/illustrations/dark/Rolle
 
 import './HomeResults.css';
 
-function formatStreak(quantity: number): string {
-    const formattedQuantity = new Intl.NumberFormat('pt-BR').format(quantity);
-    return `${formattedQuantity} ${quantity === 1 ? 'dia' : 'dias'}`;
-}
-
 export default function HomeResults() {
     const { theme } = useTheme();
     const { summary, loading, error, recarregar } = useHomeSummary();
@@ -33,7 +28,7 @@ export default function HomeResults() {
         {
             id: 'streak',
             label: 'Sequência de dias',
-            value: summary ? formatStreak(summary.sequenciaDias) : '—',
+            value: summary ? new Intl.NumberFormat('pt-BR').format(summary.sequenciaDias) : '—',
             icon: <FiTrendingUp />,
         },
     ];
