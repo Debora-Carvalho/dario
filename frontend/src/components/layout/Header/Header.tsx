@@ -27,8 +27,6 @@ import avatarService from '../../../services/avatarService';
 
 import logoDarioLight from '../../../assets/img/logo-light.png';
 import logoDarioDark from '../../../assets/img/logo-dark.png';
-import darioLogoLight from '../../../assets/img/dario-logo-light.png';
-import darioLogoDark from '../../../assets/img/dario-logo-dark.png';
 
 import './Header.css';
 
