@@ -13,6 +13,11 @@ import './DashboardPage.css';
 
 const numberFormatter = new Intl.NumberFormat('pt-BR');
 
+function formatStreak(quantity: number): string {
+    const formattedQuantity = numberFormatter.format(quantity);
+    return `${formattedQuantity} ${quantity === 1 ? 'dia' : 'dias'}`;
+}
+
 export default function DashboardPage() {
     useDocumentTitle('Seus resultados');
 
@@ -45,7 +50,7 @@ export default function DashboardPage() {
         {
             id: 'streak',
             label: 'Sequência atual',
-            value: indicators ? `${numberFormatter.format(indicators.sequenciaDias)} dias` : '—',
+            value: indicators ? formatStreak(indicators.sequenciaDias) : '—',
             unit: 'Dias consecutivos ativos',
             icon: <FiTrendingUp aria-hidden="true" />,
         },
