@@ -29,6 +29,16 @@ class SecurityConfigTest {
   }
 
   @Test
+  void deveServirArquivoDaPaginaInicialSemAutenticacao() throws Exception {
+    mockMvc.perform(get("/index.html")).andExpect(status().isOk());
+  }
+
+  @Test
+  void deveServirLogoSemAutenticacao() throws Exception {
+    mockMvc.perform(get("/logo-light.png")).andExpect(status().isOk());
+  }
+
+  @Test
   void deveManterApiProtegidaSemAutenticacao() throws Exception {
     mockMvc.perform(get("/api/usuarios")).andExpect(status().isUnauthorized());
   }
@@ -39,6 +49,16 @@ class SecurityConfigTest {
     @GetMapping("/")
     String paginaInicial() {
       return "DARIO";
+    }
+
+    @GetMapping("/index.html")
+    String arquivoPaginaInicial() {
+      return "DARIO";
+    }
+
+    @GetMapping("/logo-light.png")
+    String logo() {
+      return "logo";
     }
   }
 }

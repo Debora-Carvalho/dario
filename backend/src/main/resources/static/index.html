@@ -53,23 +53,15 @@
       }
 
       .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
+        display: flex;
+        justify-content: center;
         margin-bottom: 28px;
-        color: #263329;
-        font-size: 1.25rem;
-        font-weight: 900;
-        letter-spacing: 0.08em;
       }
 
-      .brand-mark {
-        width: 13px;
-        height: 13px;
-        border-radius: 50% 50% 45% 15%;
-        background: #477b58;
-        box-shadow: 8px -3px 0 #9dc89a;
-        transform: rotate(-35deg);
+      .brand img {
+        display: block;
+        width: min(100%, 320px);
+        height: auto;
       }
 
       .eyebrow {
@@ -175,10 +167,11 @@
   <body>
     <main>
       <div class="brand" aria-label="DARIO">
-        <span>DARIO</span>
+        <img src="./logo-light.png" alt="DARIO - logotipo" />
       </div>
-      <p class="eyebrow">Saúde, bem-estar e autocuidado</p>
-      <h1>Pequenos passos fazem a diferença.</h1>
+
+      <p class="eyebrow">DARIO API 1.0.0</h1>
+
       <p class="description">
         Esta é a API da plataforma DARIO. Acesse a aplicação ou consulte a
         documentação técnica da API.

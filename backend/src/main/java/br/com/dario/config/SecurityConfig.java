@@ -44,7 +44,13 @@ public class SecurityConfig {
                                 && (request.getRequestURI().equals(request.getContextPath())
                                     || request
                                         .getRequestURI()
-                                        .equals(request.getContextPath() + "/")))
+                                        .equals(request.getContextPath() + "/")
+                                    || request
+                                        .getRequestURI()
+                                        .equals(request.getContextPath() + "/index.html")
+                                    || request
+                                        .getRequestURI()
+                                        .equals(request.getContextPath() + "/logo-light.png")))
                     .permitAll()
                     .requestMatchers("/api/auth/**")
                     .permitAll()
