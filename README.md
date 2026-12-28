@@ -44,9 +44,9 @@ O DARIO responde a esse desafio reunindo missões, atividades de bem-estar, cont
 
 O DARIO se relaciona principalmente às seguintes ODSs da Agenda 2030:
 
-- **ODS 3 — Saúde e Bem-Estar:** as missões, os registros de atividades físicas, as sessões de meditação e o mapa de serviços de saúde e espaços de bem-estar apoiam a promoção da saúde e hábitos saudáveis.
-- **ODS 4 — Educação de Qualidade:** o DARIO Responde oferece conversas educativas guiadas sobre saúde, com conteúdos, perguntas, alternativas e explicações, apoiando o acesso à educação em saúde.
-- **ODS 11 — Cidades e Comunidades Sustentáveis:** o mapa permite localizar serviços de saúde e espaços públicos de lazer próximos às coordenadas do usuário, facilitando a descoberta de recursos locais.
+- **ODS 3 - Saúde e Bem-Estar:** as missões, os registros de atividades físicas, as sessões de meditação e o mapa de serviços de saúde e espaços de bem-estar apoiam a promoção da saúde e hábitos saudáveis.
+- **ODS 4 - Educação de Qualidade:** o DARIO Responde oferece conversas educativas guiadas sobre saúde, com conteúdos, perguntas, alternativas e explicações, apoiando o acesso à educação em saúde.
+- **ODS 11 - Cidades e Comunidades Sustentáveis:** o mapa permite localizar serviços de saúde e espaços públicos de lazer próximos às coordenadas do usuário, facilitando a descoberta de recursos locais.
 
 ### Funcionalidades implementadas
 
@@ -248,7 +248,7 @@ Com o backend em execução, a documentação interativa da API está disponíve
   Contato
 </h2>
 
-Os links abaixo podem ser ajustados para os perfis e o portfólio da autora:
+Em caso de dúvidas ou sugestões, fique à vontade para entrar em contato com a desenvolvedora:
 
 [![GitHub](https://img.shields.io/badge/GitHub-Debora--Carvalho-c07e14?style=for-the-badge&logo=github)](https://github.com/Debora-Carvalho)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Acessar%20perfil-c07e14?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/debora-vieira-carvalho-45a478205/)

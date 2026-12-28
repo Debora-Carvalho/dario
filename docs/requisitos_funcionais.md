@@ -1,4 +1,4 @@
-# DARIO — Funcionalidades implementadas
+# DARIO - Funcionalidades implementadas
 
 Este documento registra os fluxos disponíveis na aplicação React e na API Spring Boot. Cada item abaixo corresponde a comportamento presente no código.
 
@@ -59,7 +59,7 @@ Este documento registra os fluxos disponíveis na aplicação React e na API Spr
 - Pesquisa dos locais apresentados por nome ou endereço.
 - Busca externa com OpenStreetMap Overpass, limitada a um raio configurável de 1 a 20 km.
 
-## Conteúdos educativos — DARIO Responde
+## Conteúdos educativos - DARIO Responde
 
 - API para consultar conteúdos educativos, iniciar uma sessão, avançar mensagens, enviar respostas e consultar sessões do usuário.
 - Fluxos compostos por etapas e alternativas que podem direcionar para a próxima etapa.
